@@ -41,13 +41,14 @@ async function current(page){
 test('the road east from the far shore leads into the royal gate town and its arrival scene',{timeout:90000},async t=>{
   const page=await open(t,introSave(undefined,'undersea',{x:42,y:4}));
   await press(page,'ArrowRight');
-  let sawArt=false;
+  let sawArt=false,sawSamurai=false;
   for(let i=0;i<80;i++){
     await page.waitForTimeout(100);if(!await page.locator('.dialogue-box').count())continue;
-    const art=page.locator('.story-art');if(await art.count()&&/gate-queue/.test(await art.getAttribute('style')??''))sawArt=true;
+    const art=page.locator('.story-art');const style=await art.count()?await art.getAttribute('style')??'':'';if(/gate-queue/.test(style))sawArt=true;if(/samurai-landing/.test(style)){if(!sawSamurai&&shots)await page.screenshot({path:`${shots}/samurai-landing.png`});sawSamurai=true;}
     if(sawArt&&shots&&i<40)await page.screenshot({path:`${shots}/royal-arrival.png`});
     await page.locator('.dialogue-text > span').click();
   }
+  assert.ok(sawSamurai,'the samurai splits the ground on landing');
   assert.ok(sawArt,'the arrival scene shows the gate queue art');
   const s=await saved(page);assert.equal(s.area,'royalGate');assert.equal(s.quests['royal-gate-intro'].step,'meet-haven');
   assert.equal(await page.locator('.top-location').innerText(),'王都の関所街');

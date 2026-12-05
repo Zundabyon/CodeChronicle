@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / 7eaf454 + current working tree",
+  "snapshot": "2026-12-05 / 76b3071 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 665,
+  "count": 667,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -23,7 +23,7 @@
     "作問の仕組み": 5,
     "保存・復元": 4,
     "公開": 1,
-    "制作・運用": 126,
+    "制作・運用": 127,
     "動き・演出": 8,
     "図書館": 5,
     "地図・移動": 3,
@@ -35,7 +35,7 @@
     "教材・学習": 86,
     "検証": 14,
     "物語": 1,
-    "物語・進行": 19,
+    "物語・進行": 20,
     "状態・保存": 4,
     "画像・素材": 95,
     "画面・表現・操作": 25,
@@ -63,7 +63,7 @@
     "narrative": {
       "label": "物語・進行",
       "guide": "docs/production/narrative.md",
-      "count": 34
+      "count": 35
     },
     "learning": {
       "label": "教材・学習",
@@ -88,7 +88,7 @@
     "operations": {
       "label": "制作・運用",
       "guide": "docs/production/operations.md",
-      "count": 156
+      "count": 157
     }
   },
   "files": [
@@ -303,6 +303,14 @@
     {
       "path": "docs/art/chapter-four-intro-v1.md",
       "bytes": 20142,
+      "suffix": ".md",
+      "group": "制作・運用",
+      "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
+      "genre": "operations"
+    },
+    {
+      "path": "docs/art/chapter-four-samurai-landing.md",
+      "bytes": 5418,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -558,7 +566,7 @@
     },
     {
       "path": "docs/production/chapter-three-plan.md",
-      "bytes": 15098,
+      "bytes": 15189,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -3167,6 +3175,14 @@
     {
       "path": "public/prologue/chapter-four/gate-queue.png",
       "bytes": 1118147,
+      "suffix": ".png",
+      "group": "物語・進行",
+      "role": "物語・進行に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "narrative"
+    },
+    {
+      "path": "public/prologue/chapter-four/samurai-landing.png",
+      "bytes": 1107635,
       "suffix": ".png",
       "group": "物語・進行",
       "role": "物語・進行に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -6034,7 +6050,7 @@
     },
     {
       "path": "src/quests/chapterScenes.ts",
-      "bytes": 37315,
+      "bytes": 37383,
       "suffix": ".ts",
       "group": "クエスト",
       "role": "第二章の導入・発見・結末の会話を定義する。",
@@ -7041,7 +7057,7 @@
     },
     {
       "path": "tests/e2e/royal-gate-intro.test.mjs",
-      "bytes": 5236,
+      "bytes": 5475,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",

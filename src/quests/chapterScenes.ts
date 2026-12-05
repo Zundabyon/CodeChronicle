@@ -285,7 +285,7 @@ const samuraiLanding:StoryLine[]=[
   {...narrator('侍は裂け目へ身を沈めた。大地が軋みながら閉じ、あとには一本の線だけが残った。'),shake:true},
   hero('……あれが、四天王。今の俺じゃ、まるで歯が立たない。……強くなる。もっと、もっと知識を取り戻して。'),
 ];
-export const royalGateArrival:StoryLine[]=[...samuraiLanding,...fx({art:'chapter-four/gate-queue'},[
+export const royalGateArrival:StoryLine[]=[samuraiLanding[0],...fx({art:'chapter-four/samurai-landing'},samuraiLanding.slice(1)),...fx({art:'chapter-four/gate-queue'},[
   narrator('浜辺から街道を東へ。やがて、高い城壁に囲まれた大きな街が見えてきた。商業王国の王都だ。'),
   narrator('門前町の通りは、ひどく寂れていた。店の戸は閉ざされ、壁には「知識を持つ者を差し出せ」という手配書が何枚も貼られている。'),
   narrator('城門の前には、うつろな目をした人々の長い行列。誰も口をきかず、ただ、のろのろと前へ詰めていく。'),
