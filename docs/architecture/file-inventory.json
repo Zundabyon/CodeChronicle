@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / fc9b5a0 + current working tree",
+  "snapshot": "2026-12-05 / d6dbff5 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -790,7 +790,7 @@
     },
     {
       "path": "docs/production/presentation.md",
-      "bytes": 8346,
+      "bytes": 8467,
       "suffix": ".md",
       "group": "画面・表現・操作",
       "role": "画面・表現・操作に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -3222,7 +3222,7 @@
     },
     {
       "path": "public/prologue/chapter-four/samurai-landing.png",
-      "bytes": 1113945,
+      "bytes": 1106865,
       "suffix": ".png",
       "group": "物語・進行",
       "role": "物語・進行に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -4056,7 +4056,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 99932,
+      "bytes": 100077,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
@@ -5250,7 +5250,7 @@
     },
     {
       "path": "src/audio/bgmBank.ts",
-      "bytes": 13066,
+      "bytes": 13759,
       "suffix": ".ts",
       "group": "画面・表現・操作",
       "role": "画面・表現・操作に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5626,7 +5626,7 @@
     },
     {
       "path": "src/dev/FlagSwitches.tsx",
-      "bytes": 12374,
+      "bytes": 13080,
       "suffix": ".tsx",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7049,7 +7049,7 @@
     },
     {
       "path": "tests/e2e/backstage-menu.test.mjs",
-      "bytes": 12986,
+      "bytes": 14129,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",

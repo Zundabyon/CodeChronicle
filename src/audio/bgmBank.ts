@@ -125,6 +125,13 @@ const bank = {
     {notes: accompany(['C','C','Bdim','G','C','Ab','Fm','G'], 2, 'pulse')},
     {notes: rep('40/4 88/2@.4 60/2@.6 40/4 88/2@.4 60/2@.6', 8)},
   ]},
+  // 第四章 四天王・機巧侍ステータス戦：都節音階（D Eb G A Bb）の和風旋律と、太鼓のように重い打楽器。
+  bossSamurai: {bpm: 144, bars: 8, volume: 0.6, channels: [
+    {duty: 0.25, notes: 'D5/4 Eb5/2 G5/2 A5/6 r/2 Bb5/2 A5/2 G5/2 Eb5/2 D5/8 D5/2 D5/2 Eb5/2 G5/2 A5/4 D6/4 C6/2 Bb5/2 A5/4 G5/8 D6/4 Eb6/2 D6/2 Bb5/4 A5/4 G5/2 A5/2 Bb5/4 A5/2 G5/2 Eb5/4 D5/2 Eb5/2 G5/2 A5/2 Bb5/2 D6/2 Eb6/4 D6/12 r/4'},
+    {duty: 0.5, volume: 0.16, notes: accompany(['Dm','Eb','Dm','Gm','Dm','Gm','Eb','Dm'], 4, 'arp')},
+    {notes: accompany(['Dm','Eb','Dm','Gm','Dm','Gm','Eb','Dm'], 2, 'pulse')},
+    {notes: rep('30/4 30/2 r/2 70/2@.6 r/2 30/2 30/2', 8)},
+  ]},
   // 第三章 序幕「海底の古道」：水中の静けさ・泡・遠い反響。
   undersea: {bpm: 76, bars: 8, volume: 0.65, channels: [
     {duty: 0.125, volume: 0.35, notes: 'E5/8 A5/4 G5/4 F5/12 r/4 E5/4 G5/4 C6/8 B5/8 G5/4 D5/4 C5/4 E5/4 A5/8 A5/4 C6/4 F5/8 D5/8 F5/4 A5/4 G#5/12 r/4'},
@@ -143,7 +150,7 @@ export type BgmName = keyof typeof bank;
 export const bgmBank = Object.fromEntries(Object.entries(bank).map(([k, v]) => [k, normalizeSong(v as RawSong)])) as Record<BgmName, Song>;
 
 /** 場面から曲名を選ぶ。戦闘・遭遇は敵で、探索は場所で決める。 */
-const enemyBgm: Record<string, BgmName> = {graphius: 'graphius', 'ranger-read': 'rangerNozomi', 'ranger-create': 'rangerTsukune', 'ranger-update': 'rangerNurie', 'ranger-delete': 'rangerKeshi', hedoro: 'bossHedoro', clown: 'bossClown', samurai: 'graphius'};
+const enemyBgm: Record<string, BgmName> = {graphius: 'graphius', 'ranger-read': 'rangerNozomi', 'ranger-create': 'rangerTsukune', 'ranger-update': 'rangerNurie', 'ranger-delete': 'rangerKeshi', hedoro: 'bossHedoro', clown: 'bossClown', samurai: 'bossSamurai'};
 export function sceneBgm({phase, area, environment, enemyId, boss}: {phase: string; area: string; environment?: string; enemyId?: string; boss?: boolean}): BgmName {
   if (phase === 'battle' || phase === 'encounter') return enemyBgm[enemyId ?? ''] ?? (boss ? 'bossGuardian' : 'battle');
   if (['title','prologue','setup','clear'].includes(phase)) return 'title';

@@ -1,3 +1,4 @@
+import { rangerBattles } from '../quests/rangerBattles';
 import { storyStages, type StoryStage } from '../story';
 import { questDefinition } from '../quests/definitions';
 import type { QuestStates } from '../quests/types';
@@ -5,7 +6,7 @@ import { designerBox as box } from './DesignerShell';
 import { lessonReadIds } from '../world/dungeonLessons';
 
 type FlagSave={story:StoryStage;completed:boolean;bossDefeated:boolean;quests:QuestStates;level:number;hp:number;mp:number;gold:number;xp:number;defeated:string[];openedChests:string[];dailyRewardDate:string;readBooks:string[]};
-type Props={save:FlagSave;onChange:(fn:(s:FlagSave)=>Partial<FlagSave>,message:string)=>void;onResetLearning:()=>void;onClose:()=>void};
+type Props={save:FlagSave;onChange:(fn:(s:FlagSave)=>Partial<FlagSave>,message:string)=>void;onResetLearning:()=>void;onClose:()=>void;/** Starts one story boss battle right away (debug); the save's progress is left as it is. */onBossBattle:(enemyId:string)=>void};
 
 const storyLabels:Record<StoryStage,[string,string]>={
   breakfast:['朝食前','旅籠でハンナと朝食をとる前'],mayor:['村長の話','村長の家で話を聞く前'],ruins:['遺跡へ','忘却の遺跡で守護者に挑む'],
@@ -60,7 +61,7 @@ const sideQuests:[string,string,string][]=[
 const stepOrder=(step:string,quest=LEDGER)=>step===''?-1:step===DONE?Infinity:questDefinition(quest)!.steps.findIndex(s=>s.id===step);
 const maxHp=(l:number)=>20+(l-1)*5,maxMp=(l:number)=>3+Math.floor((l-1)/2);
 
-export function FlagSwitches({save,onChange,onResetLearning,onClose}:Props) {
+export function FlagSwitches({save,onChange,onResetLearning,onClose,onBossBattle}:Props) {
   const ledger=save.quests[LEDGER]?.step??'';
   const setStory=(stage:StoryStage)=>{
     if(storyStages.indexOf(stage)<storyStages.indexOf(save.story)&&!confirm(`第一章を「${storyLabels[stage][0]}」に戻します。よろしいですか？`))return;
@@ -124,6 +125,11 @@ export function FlagSwitches({save,onChange,onResetLearning,onClose}:Props) {
         {sideQuests.map(([id,label,note])=>row(save.quests[id]?.step===DONE,label,note,()=>{
           const on=save.quests[id]?.step!==DONE;
           onChange(s=>{const quests={...s.quests};if(on)quests[id]={step:DONE};else delete quests[id];return {quests,...(on?{completed:true}:{})};},`${label}を${on?'クリア済み':'未開始'}にしました`);},'switch'))}
+      </section>
+      <section style={box} aria-label="ボス戦だけ遊ぶ">
+        <h3 style={{marginTop:0}}>ボス戦だけ遊ぶ</h3>
+        <p style={{fontSize:12,color:'#b8aec8',margin:'0 0 6px'}}>進行はそのままで、ボス戦だけを今すぐ始める。勝つと、その章のボス戦の段階にいる場合だけ進行が進む。</p>
+        {Object.entries(rangerBattles).map(([id,{enemy}])=>action(enemy.name,`必殺技・問題・BGMを確認（${id}）`,()=>onBossBattle(id)))}
       </section>
       <section style={box} aria-label="よく使うスイッチ">
         <h3 style={{marginTop:0}}>6. よく使うスイッチ</h3>

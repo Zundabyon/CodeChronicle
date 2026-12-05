@@ -45,6 +45,7 @@ BGM：`music.ts` が曲データ（BPM・1小節の拍・小節数・ループ�
 | 記録卿グラフィウス戦 | graphius |
 | 第三章 序幕ボス ヘドロの主・スパゲッティ | bossHedoro（曲のみ。敵ID決定後に sceneBgm へ追加） |
 | 第三章 序幕 海底の古道（地下道） | undersea（曲のみ。マップ追加後に sceneBgm へ追加） |
+| 第四章 四天王 機巧侍ステータス戦（samurai） | bossSamurai（都節音階の和風旋律と太鼓） |
 | 戦闘勝利 | victory を1回鳴らし、終わったら場面の曲へ戻る |
 
 選び方は `bgmBank.ts` の `sceneBgm()`（phase・area・環境・敵）で、[music.test](../../tests/music.test.mjs)が確認する。

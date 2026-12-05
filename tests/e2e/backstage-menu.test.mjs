@@ -168,3 +168,16 @@ test('進行スイッチで後の章を選ぶと前の章がすべてクリア�
   assert.equal(s.quests['royal-gate-intro'].step,'complete');assert.equal(s.quests['cursed-book'].step,'complete');
   assert.ok(s.readBooks.includes('lesson:undersea-review-read'));assert.ok(s.level>=10);
 });
+
+test('進行スイッチの「ボス戦だけ遊ぶ」で、進行を変えずに機巧侍戦を始められる',async t=>{
+  const page=await open(t,{...base,story:'rescued',completed:true,bossDefeated:true,area:'village',pos:{x:11,y:17},quests:{'village-ledger':{step:'battle-c'}},openedChests:['dungeon:19,5'],defeated:['boss']});
+  await page.getByRole('button',{name:/続きから/}).click();
+  await page.locator('.world-viewport').focus();await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'▶ デバッグ：進行スイッチ'}).click();
+  const dialog=page.getByRole('dialog',{name:'進行スイッチ'});
+  await dialog.getByRole('button',{name:/機巧侍ステータス/}).click();
+  await page.locator('.question-card').waitFor();
+  assert.match(await page.locator('.battle-stage, .question-card').first().innerText().catch(()=>'')+await page.content(),/機巧侍ステータス/);
+  assert.equal(await page.getByRole('dialog',{name:'進行スイッチ'}).count(),0,'the switch panel closes');
+  assert.equal((await saved(page)).quests['village-ledger'].step,'battle-c','progress is left as it is');
+});
