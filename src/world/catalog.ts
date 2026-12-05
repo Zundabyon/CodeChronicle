@@ -147,6 +147,7 @@ export const characterChips = {
   'ranger-update':person('ranger-update','ヌリエ・ジェイド'), 'ranger-delete':person('ranger-delete','ケシ・パープル'),
   hedoro:person('hedoro','ヘドロの主・スパゲッティ'),
   clown:person('clown','道化師エヌコイールイーチ'),
+  samurai:person('samurai','機巧侍ステータス'),
   slime:enemy('slime','スライム'), bat:enemy('bat','コウモリ'), ghost:enemy('ghost','幽霊'),
   shadow:enemy('shadow','影'), memory:enemy('memory','記憶'), guardian:enemy('guardian','守護者'),
   crab:enemy('crab','カニ'), wolf:enemy('wolf','狼'), treant:enemy('treant','木の魔物'),

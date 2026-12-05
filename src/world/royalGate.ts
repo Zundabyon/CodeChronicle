@@ -55,6 +55,9 @@ for(const enemy of royalGateFolk)characters.push({id:enemy.id,role:'enemy',chip:
 const [bossX,bossY]=layout.boss.approach;
 characters.push({id:royalGateBossNpcId,role:'npc',chip:'clown',x:bossX,y:bossY-1,npc:{id:royalGateBossNpcId,name:'道化師エヌコイールイーチ',x:bossX,y:bossY-1,face:'clown',
   lines:['お一人様ずつ、ご案内〜！ 順番は守ってね！']}});
+// After the clown, the samurai drops onto the same gate cells (quest samurai-gate).
+characters.push({id:'samurai',role:'npc',chip:'samurai',x:bossX,y:bossY-1,npc:{id:'samurai',name:'機巧侍ステータス',x:bossX,y:bossY-1,face:'samurai',
+  lines:['……200。名乗れ。話はそれからよ。']}});
 const [signX,signY]=layout.sign.position;
 props.push({id:'royal-castle-sign',chip:'signboard',x:signX,y:signY});
 events.push({id:'royal-castle-sign-interact',x:signX,y:signY,trigger:'interact',label:'立て看板を読む',action:{kind:'lesson',id:'sign-royal-castle',required:false}});

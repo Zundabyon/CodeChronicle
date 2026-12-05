@@ -30,11 +30,19 @@ async function open(t,save){
 const saved=page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
 async function advance(page){for(let i=0;i<80&&await page.locator('.dialogue-box').count();i++)await page.locator('.dialogue-text > span').click();}
 async function press(page,keyName,times=1){for(let i=0;i<times;i++)await page.keyboard.press(keyName);}
-async function current(page){
+async function current(page,mod='clownBattleQuestions'){
   await page.locator('.question-card h3').waitFor();
   const prompt=await page.locator('.question-card h3').innerText(),options=await page.locator('.options button').allInnerTexts();
-  return page.evaluate(async ({prompt,options})=>{const {clownBattleQuestions}=await import('/src/clownBattleQuestions.ts');
-    return clownBattleQuestions.find(q=>q.prompt===prompt&&options.some(text=>text.includes(q.options[0])));},{prompt,options});
+  return page.evaluate(async ({prompt,options,mod})=>{const set=Object.values(await import(`/src/${mod}.ts`)).find(Array.isArray);
+    return set.find(q=>q.prompt===prompt&&options.some(text=>text.includes(q.options[0])));},{prompt,options,mod});
+}
+async function fight(page,mod){
+  for(let i=0;i<7;i++){
+    const q=await current(page,mod);assert.ok(q,`the boss draws from ${mod}`);
+    await page.locator('.options button').nth(await answerAt(page,'.options button',q)).click();
+    if(i===6){await page.getByRole('button',{name:/戦闘を終える/}).click();break;}
+    await page.getByRole('button',{name:/次の問題へ/}).click();
+  }
 }
 
 
@@ -61,14 +69,24 @@ test('beating the clown clears the gate and the intro',{timeout:120000},async t=
   await page.keyboard.press('Enter');await page.locator('.dialogue-box').waitFor();
   assert.match(await page.locator('.dialogue-box').innerText(),/列|道化|順番/);
   await advance(page);
-  for(let i=0;i<7;i++){
-    const q=await current(page);assert.ok(q,'the clown draws from the clown set');
-    await page.locator('.options button').nth(await answerAt(page,'.options button',q)).click();
-    if(i===6){await page.getByRole('button',{name:/戦闘を終える/}).click();break;}
-    await page.getByRole('button',{name:/次の問題へ/}).click();
-  }
+  await fight(page,'clownBattleQuestions');
   await page.locator('.dialogue-box').waitFor();await advance(page);
   const s=await saved(page);assert.equal(s.quests['royal-gate-intro'].step,'complete');
+  assert.equal(s.quests['samurai-gate']?.step,'defeat-samurai','the samurai drops onto the gate right after the clown');
   await press(page,'ArrowUp',2);
-  assert.equal((await saved(page)).pos.y,8,'the gate cells open once the clown is gone');
+  assert.equal((await saved(page)).pos.y,10,'the samurai blocks the gate');
+});
+
+test('beating the samurai opens the castle gate',{timeout:120000},async t=>{
+  const save=introSave('complete','royalGate',{x:30,y:11});save.quests['samurai-gate']={step:'defeat-samurai'};
+  const page=await open(t,save);
+  await press(page,'ArrowUp');
+  await page.keyboard.press('Enter');await page.locator('.dialogue-box').waitFor();
+  assert.match(await page.locator('.dialogue-box').innerText(),/401|名乗/);
+  await advance(page);
+  await fight(page,'samuraiBattleQuestions');
+  await page.locator('.dialogue-box').waitFor();await advance(page);
+  assert.equal((await saved(page)).quests['samurai-gate'].step,'complete');
+  await press(page,'ArrowUp',2);
+  assert.equal((await saved(page)).pos.y,8,'the gate cells open once the samurai is gone');
 });

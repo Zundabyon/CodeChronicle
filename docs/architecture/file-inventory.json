@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / 76b3071 + current working tree",
+  "snapshot": "2026-12-05 / fc9b5a0 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 667,
+  "count": 675,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -18,7 +18,7 @@
     "ゲーム進行": 1,
     "世界の定義": 10,
     "世界・場所": 59,
-    "人物・生物": 110,
+    "人物・生物": 117,
     "会話・操作": 6,
     "作問の仕組み": 5,
     "保存・復元": 4,
@@ -32,7 +32,7 @@
     "戦闘表示": 11,
     "探索画面": 7,
     "教材・共通データ": 4,
-    "教材・学習": 86,
+    "教材・学習": 87,
     "検証": 14,
     "物語": 1,
     "物語・進行": 20,
@@ -53,7 +53,7 @@
     "characters": {
       "label": "人物・生物",
       "guide": "docs/production/characters.md",
-      "count": 151
+      "count": 158
     },
     "motion": {
       "label": "動き・演出",
@@ -68,7 +68,7 @@
     "learning": {
       "label": "教材・学習",
       "guide": "docs/production/learning.md",
-      "count": 110
+      "count": 111
     },
     "gameplay": {
       "label": "ゲームルール",
@@ -310,7 +310,7 @@
     },
     {
       "path": "docs/art/chapter-four-samurai-landing.md",
-      "bytes": 5418,
+      "bytes": 22873,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -2928,6 +2928,14 @@
       "genre": "characters"
     },
     {
+      "path": "public/portraits/chapter-four/face-samurai.png",
+      "bytes": 457959,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
       "path": "public/portraits/chapter-four/standing-clown-down.png",
       "bytes": 213510,
       "suffix": ".png",
@@ -2954,6 +2962,38 @@
     {
       "path": "public/portraits/chapter-four/standing-clown-surprised.png",
       "bytes": 248095,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
+      "path": "public/portraits/chapter-four/standing-samurai-down.png",
+      "bytes": 217455,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
+      "path": "public/portraits/chapter-four/standing-samurai-normal.png",
+      "bytes": 267893,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
+      "path": "public/portraits/chapter-four/standing-samurai-propose.png",
+      "bytes": 273534,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
+      "path": "public/portraits/chapter-four/standing-samurai-surprised.png",
+      "bytes": 252228,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -3182,7 +3222,7 @@
     },
     {
       "path": "public/prologue/chapter-four/samurai-landing.png",
-      "bytes": 1107635,
+      "bytes": 1113945,
       "suffix": ".png",
       "group": "物語・進行",
       "role": "物語・進行に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -3752,6 +3792,22 @@
       "genre": "characters"
     },
     {
+      "path": "public/sprites/samurai-64.png",
+      "bytes": 6748,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
+      "path": "public/sprites/samurai-right.png",
+      "bytes": 1783170,
+      "suffix": ".png",
+      "group": "人物・生物",
+      "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "characters"
+    },
+    {
       "path": "public/sprites/scholar-64.png",
       "bytes": 3650,
       "suffix": ".png",
@@ -3961,7 +4017,7 @@
     },
     {
       "path": "seed.game.sql",
-      "bytes": 1315165,
+      "bytes": 1341554,
       "suffix": ".sql",
       "group": "状態・保存",
       "role": "状態・保存に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -4000,7 +4056,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 99685,
+      "bytes": 99932,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
@@ -4434,7 +4490,7 @@
     },
     {
       "path": "src/CharacterPortrait.tsx",
-      "bytes": 4090,
+      "bytes": 4495,
       "suffix": ".tsx",
       "group": "探索画面",
       "role": "会話用の顔・立ち絵を人物に対応づけて表示する。",
@@ -5036,7 +5092,7 @@
     },
     {
       "path": "src/WorldCharacter.tsx",
-      "bytes": 1183,
+      "bytes": 1193,
       "suffix": ".tsx",
       "group": "探索画面",
       "role": "主人公・住民・騎士の方向と歩行状態を描画する。",
@@ -5194,7 +5250,7 @@
     },
     {
       "path": "src/audio/bgmBank.ts",
-      "bytes": 13045,
+      "bytes": 13066,
       "suffix": ".ts",
       "group": "画面・表現・操作",
       "role": "画面・表現・操作に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5268,7 +5324,7 @@
     },
     {
       "path": "src/battleBanter.ts",
-      "bytes": 13862,
+      "bytes": 14236,
       "suffix": ".ts",
       "group": "戦闘表示",
       "role": "敵種別と戦闘場面に応じて敵・主人公の台詞を組み立てる。",
@@ -5505,7 +5561,7 @@
     },
     {
       "path": "src/content.ts",
-      "bytes": 37361,
+      "bytes": 37457,
       "suffix": ".ts",
       "group": "教材・共通データ",
       "role": "QuestionやAreaなどの共通型、基本問題と問題配列の集約、旧マップ、住民・敵の定義を持つ。教材専用ファイルには分離しきれていない。",
@@ -5570,7 +5626,7 @@
     },
     {
       "path": "src/dev/FlagSwitches.tsx",
-      "bytes": 11869,
+      "bytes": 12374,
       "suffix": ".tsx",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5960,7 +6016,7 @@
     },
     {
       "path": "src/questionSelection.ts",
-      "bytes": 3603,
+      "bytes": 3611,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "学習設定で候補を絞り、未回答と形式の重みに基づき抽選する。一般の入力判定も担当する。",
@@ -6050,7 +6106,7 @@
     },
     {
       "path": "src/quests/chapterScenes.ts",
-      "bytes": 37383,
+      "bytes": 40018,
       "suffix": ".ts",
       "group": "クエスト",
       "role": "第二章の導入・発見・結末の会話を定義する。",
@@ -6075,7 +6131,7 @@
     },
     {
       "path": "src/quests/definitions.ts",
-      "bytes": 12617,
+      "bytes": 13904,
       "suffix": ".ts",
       "group": "クエスト",
       "role": "図書館依頼と第二章の段階、イベント条件、報酬、会話をデータとして記述する。",
@@ -6186,7 +6242,7 @@
     },
     {
       "path": "src/quests/rangerBattles.ts",
-      "bytes": 3677,
+      "bytes": 4063,
       "suffix": ".ts",
       "group": "物語・進行",
       "role": "物語・進行に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6348,6 +6404,14 @@
           "target": "src/learningRecords.ts"
         }
       ],
+      "genre": "learning"
+    },
+    {
+      "path": "src/samuraiBattleQuestions.ts",
+      "bytes": 9908,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
       "genre": "learning"
     },
     {
@@ -6554,7 +6618,7 @@
     },
     {
       "path": "src/world/catalog.ts",
-      "bytes": 13205,
+      "bytes": 13261,
       "suffix": ".ts",
       "group": "世界の定義",
       "role": "地形・小物・建物・キャラクターの素材カタログと見た目・通行範囲を定義する。",
@@ -6710,7 +6774,7 @@
     },
     {
       "path": "src/world/maps.ts",
-      "bytes": 14669,
+      "bytes": 14679,
       "suffix": ".ts",
       "group": "世界の定義",
       "role": "旧形式を新形式に変換し、配置検証・通行・イベント・到達性・小地図の共通情報を作る。",
@@ -6903,7 +6967,7 @@
     },
     {
       "path": "src/world/royalGate.ts",
-      "bytes": 5017,
+      "bytes": 5325,
       "suffix": ".ts",
       "group": "世界・場所",
       "role": "世界・場所に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6928,7 +6992,7 @@
     },
     {
       "path": "src/wrongChoiceReasons.ts",
-      "bytes": 3953,
+      "bytes": 4045,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "一部問題の誤答ごとの補足説明。選択肢の文字列に対応づける。",
@@ -7057,7 +7121,7 @@
     },
     {
       "path": "tests/e2e/royal-gate-intro.test.mjs",
-      "bytes": 5475,
+      "bytes": 6435,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",

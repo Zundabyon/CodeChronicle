@@ -45,8 +45,14 @@ const royalOptions:[string,string,string][]=[
   ['道化師戦の前','城門の道化師エヌコイールイーチに話すと戦闘','defeat-clown'],
   ['導入クリア','行列がはけた（王城は制作中）',DONE],
 ];
+const SAMURAI='samurai-gate';
+const samuraiOptions:[string,string,string][]=[
+  ['未開始','第四章 導入クリアで始まる',''],
+  ['機巧侍戦の前','城門の機巧侍ステータスに話すと戦闘','defeat-samurai'],
+  ['城門クリア','城門が開いた（王城は制作中）',DONE],
+];
 // Story order: picking a stage completes every chapter before it and clears every chapter after it.
-const chain=[LEDGER,PROLOGUE,ROYAL];
+const chain=[LEDGER,PROLOGUE,ROYAL,SAMURAI];
 const sideQuests:[string,string,string][]=[
   ['cursed-book','嫌な予感のする本（クリアでモンスター図鑑）','旅人ロイの依頼。クリアするとコマンドにモンスター図鑑が出る'],
   ['library-signboard','図書館の案内板','司書見習いノアの依頼'],
@@ -72,7 +78,7 @@ export function FlagSwitches({save,onChange,onResetLearning,onClose}:Props) {
       return step?{quests,story:'rescued',completed:true,bossDefeated:true,defeated:s.defeated.includes('boss')?s.defeated:[...s.defeated,'boss']}:{quests};
     },`${name}を『${label}』にしました（前の章はクリア済み）`);
   };
-  const royal=save.quests[ROYAL]?.step??'';
+  const royal=save.quests[ROYAL]?.step??'',samurai=save.quests[SAMURAI]?.step??'';
   const allCleared=()=>{
     if(!confirm('これまでの章・サブクエ・石板をすべてクリア済みにします。よろしいですか？'))return;
     onChange(s=>({story:'rescued',completed:true,bossDefeated:true,defeated:s.defeated.includes('boss')?s.defeated:[...s.defeated,'boss'],
@@ -110,6 +116,8 @@ export function FlagSwitches({save,onChange,onResetLearning,onClose}:Props) {
       <section style={box} role="radiogroup" aria-label="第四章 導入の進み">
         <h3 style={{marginTop:0}}>4. 第四章 導入の進み</h3>
         {royalOptions.map(option=>row(royal===option[2],option[0],option[1],()=>setChapter(option,ROYAL,'第四章 導入')))}
+        <hr/>
+        {samuraiOptions.map(option=>row(samurai===option[2],option[0],option[1],()=>setChapter(option,SAMURAI,'第四章 城門')))}
       </section>
       <section style={box} aria-label="サブクエスト">
         <h3 style={{marginTop:0}}>5. サブクエスト</h3>
@@ -119,7 +127,7 @@ export function FlagSwitches({save,onChange,onResetLearning,onClose}:Props) {
       </section>
       <section style={box} aria-label="よく使うスイッチ">
         <h3 style={{marginTop:0}}>6. よく使うスイッチ</h3>
-        {action('これまでを全部クリア済みに','第一章〜第四章 導入・サブクエ・全石板・LV10以上',allCleared)}
+        {action('これまでを全部クリア済みに','第一章〜第四章 城門・サブクエ・全石板・LV10以上',allCleared)}
         {action('倒した敵をすべて復活',`今 ${save.defeated.length} 体倒している（守護者はそのまま）`,()=>onChange(s=>({defeated:s.defeated.filter(id=>id==='boss')}),'倒した敵をすべて復活させました'))}
         {action('宝箱をすべて未開封に',`今 ${save.openedChests.length} 個開けている`,()=>onChange(()=>({openedChests:[]}),'宝箱をすべて未開封にしました'))}
         {action('デイリー報酬を未受取に',save.dailyRewardDate?`受取日 ${save.dailyRewardDate}`:'今は未受取',()=>onChange(()=>({dailyRewardDate:''}),'デイリー報酬を未受取にしました'))}

@@ -265,7 +265,7 @@ export const villagerTalk:Record<string,string[][]>={
 const clown=(pose:string)=>(text:string):StoryLine=>({speaker:'道化師エヌコイールイーチ',face:'clown',standing:'clown-'+pose,text});
 const keeper=say('隠れ茶屋の女主人 ミーナ','👩');
 // 新大陸に足を踏み入れた瞬間、四天王・機巧侍ステータス（仮、権限）が地面を割って現れる。圧倒的な強さだけ見せて去る顔見せ（戦闘は後の章）。
-const samurai=say('機巧侍ステータス','🤖');
+const samurai=(text:string,pose='normal'):StoryLine=>({speaker:'機巧侍ステータス',face:'samurai',standing:'samurai-'+pose,text});
 const samuraiLanding:StoryLine[]=[
   narrator('浜辺から、新大陸の土を一歩踏んだ。その瞬間――'),
   {...narrator('ズガアアアアアン！！ 足元の大地が、真っ二つに裂けた！'),shake:true},
@@ -276,7 +276,7 @@ const samuraiLanding:StoryLine[]=[
   samurai('されど人は、拙者をこう呼ぶ。魔王軍四天王が一人、権限を司る者――機巧侍ステータス。'),
   hero('四天王……！ ここで止める！'),
   {...narrator('剣を抜いて斬りかかる。だが刃は、侍の鎧に触れる手前で、見えない壁に弾かれた。'),shake:true},
-  samurai('403 FORBIDDEN〈禁ジラレシ門〉。貴様に、拙者を斬る権限はない。'),
+  samurai('403 FORBIDDEN〈禁ジラレシ門〉。貴様に、拙者を斬る権限はない。','propose'),
   {...narrator('侍の刀が、ほんのわずかに動いた。次の瞬間、衝撃が走り、主人公は砂の上を転がっていた。'),shake:true},
   hero('ぐっ……！ 見えなかった……。一太刀も、届かない……。'),
   samurai('401……名乗りもせぬ旅人に、拙者の刃を抜く価値はなし。いまの一振りは、鞘のままよ。'),
@@ -284,6 +284,35 @@ const samuraiLanding:StoryLine[]=[
   samurai('……301。拙者は、恒久的に移動する。'),
   {...narrator('侍は裂け目へ身を沈めた。大地が軋みながら閉じ、あとには一本の線だけが残った。'),shake:true},
   hero('……あれが、四天王。今の俺じゃ、まるで歯が立たない。……強くなる。もっと、もっと知識を取り戻して。'),
+];
+const samuraiArt=(lines:StoryLine[])=>fx({art:'chapter-four/samurai-landing'},lines);
+export const samuraiGateOpening:StoryLine[]=[
+  narrator('行列がはけ、城門がきしみながら開きかけた。その瞬間――'),
+  ...samuraiArt([
+    {...narrator('ズガアアアアアン！！ 城門の前の石畳が、真っ二つに裂けた！'),shake:true},
+    samurai('……200。また会うたな、旅人。'),
+    hero('お前は……上陸の日の！'),
+    samurai('道化が通した者を、そのまま通すわけにはいかぬ。この門を通る資格があるか、拙者が裁く。'),
+  ]),
+  narrator('第四章「城門の機巧侍」。城門の前に立つ機巧侍に話しかけよう。'),
+];
+export const samuraiBeforeBattle:StoryLine[]=[
+  samurai('401……名乗らぬ者に、斬る価値なし。'),
+  hero('名乗る。俺は{name}。忘却の遺跡で知識の扉を開き、石灯の村の名簿を取り戻し、海の下の古道を抜けてきた。'),
+  samurai('……200。名は確かめた。ならば次は、権限よ。名乗っただけで通れる門など、この国にはない。'),
+  hero('分かってる。誰かが分かることと、通っていいことは別だ。401と403は違う。'),
+  samurai('ほう。……ならば示せ。この火縄砲と、九字の刃を越えてな。','propose'),
+  {...samurai('臨・兵・闘・者・皆・陣・列・在・前――403 FORBIDDEN〈禁ジラレシ門〉、抜刀！','propose'),shake:true},
+];
+export const samuraiDefeated:StoryLine[]=[
+  {...samurai('500……内なる刃が……乱れておる……。','down'),shake:true},
+  narrator('鎧の数字が乱れ、侍は膝をついた。右肩の火縄砲から、細い煙が立ちのぼる。'),
+  samurai('……見事。己が何者かを名乗り、そのうえで通る資格を示した。鞘を抜いた拙者に届いたのは、貴様が初めてよ。','down'),
+  hero('上陸の日は、一太刀も届かなかった。……知識を取り戻してきたからだ。'),
+  samurai('されど覚えておけ。門は一つではない。王城の奥には、拙者よりも厳しい「許し」の門がある。'),
+  samurai('……301。拙者は、恒久的に移動する。'),
+  {...narrator('侍は石畳の裂け目へ身を沈めた。大地が閉じ、城門が、今度こそ開いていく。'),shake:true},
+  narrator('第四章「城門の機巧侍」クリア。この先の王城は、まだ制作中です。'),
 ];
 export const royalGateArrival:StoryLine[]=[samuraiLanding[0],...fx({art:'chapter-four/samurai-landing'},samuraiLanding.slice(1)),...fx({art:'chapter-four/gate-queue'},[
   narrator('浜辺から街道を東へ。やがて、高い城壁に囲まれた大きな街が見えてきた。商業王国の王都だ。'),
@@ -318,6 +347,6 @@ export const clownDefeated:StoryLine[]=[
   clown('propose')('仮面をかぶった誰かさんが、もう門の中へ入っちゃってたりしてね！ ではでは、またの御来場を〜！'),
   narrator('道化師は名札をひとつかみ放り上げ、紙吹雪とともに消えた。城門がきしみながら開いていく。'),
   hero('名乗っただけで通してしまう門……。本人かどうか、確かめる方法が要る。'),
-  narrator('第四章 導入「王都の関所街」クリア。この先の王城は、まだ制作中です。'),
+  narrator('第四章 導入「王都の関所街」クリア。……だが、城門の前の空気が、ふいに張りつめた。'),
 ];
 export const royalQueueLines=['……順番……まだ……','名簿を……取りに……行ったきり……','わたしは……何を待って……いたんだっけ……'];

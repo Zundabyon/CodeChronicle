@@ -190,7 +190,7 @@ export const canWalkOnMap=(map:WorldMap,point:Point)=>insideMap(map,point)&&
   terrainChips[map.terrain[point.y][point.x]].walkable&&!map.blocked.has(key(point));
 export const dungeonFieldReturn:Point={x:fieldRuinsGate.x-1,y:fieldRuinsGate.y+1};
 
-export const corridorBossIds:ReadonlySet<string>=new Set(['hedoro','clown']);
+export const corridorBossIds:ReadonlySet<string>=new Set(['hedoro','clown','samurai']);
 export function reachableMapCells(map:WorldMap):ReadonlySet<string> {
   const seen=new Set<string>(),queue:Point[]=[];
   // Corridor bosses step aside once beaten, so the cells beyond them stay valid places to stand.

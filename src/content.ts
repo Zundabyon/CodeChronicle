@@ -3,6 +3,7 @@ import { resourceQuestions } from './resourceQuestions';
 import { rangerBattleQuestions } from './rangerBattleQuestions';
 import { hedoroBattleQuestions } from './hedoroBattleQuestions';
 import { clownBattleQuestions } from './clownBattleQuestions';
+import { samuraiBattleQuestions } from './samuraiBattleQuestions';
 import { underseaEnemies } from './world/undersea';
 import { royalGateFolk } from './world/royalGate';
 import { chapterTwoQuestions } from './chapterTwoQuestions';
@@ -111,6 +112,7 @@ export const questions: Question[] = [
   ...rangerBattleQuestions,
   ...hedoroBattleQuestions,
   ...clownBattleQuestions,
+  ...samuraiBattleQuestions,
 ];
 
 export const difficultyLabel: Record<Difficulty, string> = { beginner: '初級', intermediate: '中級', advanced: '上級' };

@@ -1,2 +1,2 @@
 // Generated with seed.game.sql by npm run catalog:export.
-export const catalogVersion = "game-6eba011ad902bdbf85352642";
+export const catalogVersion = "game-4d70f4b8e78c97ec85e39a63";

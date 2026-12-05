@@ -1,5 +1,5 @@
 import { chapterTwoLessons } from './chapterTwoLessons';
-import { chapterTwoOpening, chapterTwoAttack, chapterTwoFound, chapterTwoEnding, chapterThreeDeparture, hedoroBeforeBattle, hedoroDefeated, royalGateHaven, clownBeforeBattle, clownDefeated, fumiTalk, villagerTalk } from './chapterScenes';
+import { chapterTwoOpening, chapterTwoAttack, chapterTwoFound, chapterTwoEnding, chapterThreeDeparture, hedoroBeforeBattle, hedoroDefeated, royalGateHaven, clownBeforeBattle, clownDefeated, samuraiGateOpening, samuraiBeforeBattle, samuraiDefeated, fumiTalk, villagerTalk } from './chapterScenes';
 import type { QuestDefinition, QuestStates } from './types';
 export const questDefinitions:QuestDefinition[]=[
   {
@@ -55,12 +55,21 @@ export const questDefinitions:QuestDefinition[]=[
     id:'royal-gate-intro',category:'chapter',title:'第四章 導入：王都の関所街',description:'浜辺から街道を東へ。寂れた商業王国の王都で、道化師エヌコイールイーチが関所の行列を止めている。疲れ切った住人を正気に戻し、道化師に挑もう。',
     npcId:'royalTeahouse',npcLocation:'王都の関所街の隠れ茶屋',requiresFirstChapter:true,requiresQuest:'undersea-prologue',
     opening:[{speaker:'語り手',face:'📜',text:'浜辺の古い立て看板のそばから、潮風に削られた街道が東へ延びている。遠くに、高い城壁の影が見えた。'},{speaker:'語り手',face:'📜',text:'第四章 導入「王都の関所街」。看板を調べてから、街道を東へ進もう。'}],
-    completionObjective:'関所の行列がはけた。この先の王城は制作中です。',completedText:'行列がはけて、街に少しだけ声が戻ったよ。ありがとうね。',
+    completionObjective:'関所の行列がはけた。城門の前に、何かが降ってくる。',completedText:'行列がはけて、街に少しだけ声が戻ったよ。ありがとうね。',
     steps:[
       {id:'reach-gate',title:'第四章 導入：王都へ',description:'浜辺の看板のそばから街道を東へ進み、王都の関所街に入ろう。',trigger:{type:'place-reached',placeId:'royal-gate-arrival'}},
       {id:'meet-haven',title:'第四章 導入：隠れ茶屋で話を聞く',description:'入口の北、路地の奥にある隠れ茶屋の女主人ミーナに話しかけよう。泉で休むこともできる。',npcId:'royalTeahouse',trigger:{type:'npc-talked',npcId:'royalTeahouse'},lines:royalGateHaven},
       {id:'defeat-clown',title:'第四章 導入：道化師に挑む',description:'待たされて疲れ切った住人たちを正気に戻しながら北の城門へ。道化師エヌコイールイーチに話しかけよう。',npcId:'clown',trigger:{type:'battle-won',enemyId:'clown'},lines:clownBeforeBattle,after:clownDefeated},
     ],reward:{gold:120,items:{ether:1}},
+  },
+  {
+    // 道化師の直後、城門に四天王・機巧侍ステータス（仮）が再び降ってくる。上陸時に歯が立たなかった相手へのリベンジ。
+    id:'samurai-gate',category:'chapter',title:'第四章：城門の機巧侍',description:'行列がはけた城門に、上陸の日に歯が立たなかった機巧侍が降ってきた。名乗り、権限を示して、門を通ろう。',
+    npcId:'samurai',npcLocation:'王都の関所街の城門',requiresFirstChapter:true,requiresQuest:'royal-gate-intro',opening:samuraiGateOpening,
+    completionObjective:'城門が開いた。この先の王城は制作中です。',completedText:'……200。通るがよい。',
+    steps:[
+      {id:'defeat-samurai',title:'第四章：機巧侍に挑む',description:'北の城門に立つ機巧侍ステータスに話しかけよう。路地の石板で 401 と 403 の違いを確かめておくと心強い。',npcId:'samurai',trigger:{type:'battle-won',enemyId:'samurai'},lines:samuraiBeforeBattle,after:samuraiDefeated},
+    ],reward:{gold:200,items:{ether:2}},
   },
 ];
 export const questDefinition=(id:string)=>questDefinitions.find(def=>def.id===id);
@@ -90,6 +99,7 @@ const foeOrder=['ranger-read','ranger-create','ranger-update','ranger-delete','g
 export function villageFoeVisible(npcId:string,quests:QuestStates):boolean {
   if(npcId==='mimic-book')return quests['cursed-book']?.step==='defeat-mimic';
   if(npcId==='clown')return quests['royal-gate-intro']?.step!=='complete';
+  if(npcId==='samurai')return quests['royal-gate-intro']?.step==='complete'&&quests['samurai-gate']?.step!=='complete';
   if(npcId==='hedoro')return !['reach-shore','complete'].includes(quests['undersea-prologue']?.step??'');
   const match=/^(foe|taunt)-(.+)$/.exec(npcId);if(!match)return true;
   if(foeOrder[chapterTwoAct(quests)-1]!==match[2])return false;

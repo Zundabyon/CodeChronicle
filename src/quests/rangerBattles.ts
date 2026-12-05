@@ -2,6 +2,7 @@ import type { Enemy } from '../content';
 import { rangerBattleSets } from '../rangerBattleQuestions';
 import { hedoroBattleSet } from '../hedoroBattleQuestions';
 import { clownBattleSet } from '../clownBattleQuestions';
+import { samuraiBattleSet } from '../samuraiBattleQuestions';
 import { questions } from '../content';
 
 // Required story battles: each attempt draws `count` questions at random from the set; one correct answer is one point of damage.
@@ -25,6 +26,8 @@ export const rangerBattles: Record<string, RangerBattle> = {
     hint: '図鑑の牙が食い込む……。落ち着いて、問いの条件を一つずつ確かめよう。' },
   clown: { enemy: foe('clown', '道化師エヌコイールイーチ', 'お一人様ずつご案内'), set: clownBattleSet, count: 7,
     hint: '学者の覚え書き：ループの中で毎回つながりを辿ると、件数ぶん問い合わせが増える。with でまとめて先に読み込めば2回で済む。' },
+  samurai: { enemy: foe('samurai', '機巧侍ステータス', '火縄砲・五〇〇'), set: samuraiBattleSet, count: 7,
+    hint: '学者の覚え書き：401は名乗っていない（誰か分からない）、403は名乗ったうえで許されない。認可は Policy に書き、authorize で門を閉じる。' },
   hedoro: { enemy: foe('hedoro', 'ヘドロの主・スパゲッティ', 'ねばねばスパゲッティ'), set: hedoroBattleSet, count: 7,
     hint: 'ふり返りの石板：名前ではなく中身で役割を見る。取り出す番号・絞り込み・保存の有無を一つずつ確かめよう。' },
 };

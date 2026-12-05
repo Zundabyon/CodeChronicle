@@ -44,3 +44,116 @@ No protagonist is necessary; samurai and split earth are the unmistakable focus.
 
 受け入れ条件を満たす素材として採用候補を返却する。実画面での最終採用判断は組み込み担当が行う。
 
+## 2026-12-05 追記：右肩火縄砲とボス戦・会話素材
+
+結果: 既存上陸絵1枚の参照編集と、新規7枚を制作した。組み込み image_gen.imagegen を計10回使用（8用途＋顔の装飾修正＋驚きの余白修正）。API/CLI課金経路は使っていない。画像ごとに1回ずつ生成し、1枚1ファイルで納品した。
+
+使用仕様: game-art Skill、imagegen Skill、共通美術基準、dialogue-portraits / map-sprites / combat-art / state-variants、制作履歴ひな形。固有仕様は今回の依頼書を優先。キャラ原本は本ファイル前半の上陸絵。全用途で本人の右肩（正面像では画面左）に火縄砲を装備し、赤い目・鋼の和鎧・403前立て・納刀を共通化した。
+
+### 成果物と実測
+
+| 保存先 | 実寸 | 透過 | 採用確認 |
+|---|---|---|---|
+| public/prologue/chapter-four/samurai-landing.png | 1086×362 | なし・全面不透明 | 原本構図と海岸・地割れを保ち右肩砲追加 |
+| public/sprites/samurai-right.png | 1254×1254 | 実alpha 0〜255 | 右向き全身、右肩砲・足先・納刀を確認 |
+| public/sprites/samurai-64.png | 64×64 | 実alpha 0〜255 | 砲身・木銃床・兜が原寸でも識別可能 |
+| public/portraits/chapter-four/face-samurai.png | 384×512 | なし・全面不透明 | 暗紺背景、顔と右肩砲を収録 |
+| public/portraits/chapter-four/standing-samurai-normal.png | 384×512 | 実alpha 0〜255 | 両手を納刀した刀に添えた基本姿勢 |
+| public/portraits/chapter-four/standing-samurai-propose.png | 384×512 | 実alpha 0〜255 | 右肩砲を構え、左手で印を結ぶ決め姿勢 |
+| public/portraits/chapter-four/standing-samurai-down.png | 384×512 | 実alpha 0〜255 | 片膝をつき、胸の3段が500へ乱れる |
+| public/portraits/chapter-four/standing-samurai-surprised.png | 384×512 | 実alpha 0〜255 | のけぞり・開いた手・丸い赤目、上端余白を修正 |
+
+最終画像はsharpで指定寸法へ等比縮小しPNG保存。上陸絵と顔はremoveAlphaで不透明化、それ以外は生成alphaを保持。トリミング、反転、手描き加筆、背景の色抜きはしていない。原画は上陸絵2172×724、戦闘・マップ1254×1254、肖像・立ち絵1086×1448。原画の生成保存はツール既定の .codex/generated_images 内で、プロジェクトへの書き込みは指定の8画像とこの記録に限定した。
+
+### 生成原画と実際に渡した参照
+
+原画ディレクトリ: /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/
+
+| 用途 | 最終原画名 | 生成入力（順序通り）と役割 |
+|---|---|---|
+| 上陸 | exec-c92ad0c1-235b-4810-a54a-a555b548997a.png | 編集前 samurai-landing.png：構図・キャラ・画風の編集対象 |
+| 戦闘 | exec-cd46009e-d264-4593-b43e-e077779dd991.png | 編集後 samurai-landing.png：キャラ、clown-right.png：画風・向き・余白 |
+| マップ | exec-86fa96b3-0362-4a51-b47c-5f679ff42410.png | samurai-right.png：キャラ、clown-64.png：俯瞰・チップ構図 |
+| 顔 | exec-8b680ce2-9928-495c-8859-f00a7bb7c588.png | 初回は編集後 samurai-landing.png：キャラ、face-clown.png：画風・構図。修正は初回の face-samurai.png のみ |
+| normal | exec-e7058134-2528-4b85-b24f-6fd4deb01683.png | 編集後 samurai-landing.png：キャラ、standing-clown-normal.png：全身構図・画風 |
+| propose | exec-dcb4e7c7-91d8-4bd8-9fab-191c31ad5a37.png | standing-samurai-normal.png：同一人物、standing-clown-propose.png：構図・画風 |
+| down | exec-ccead896-ac19-44b8-91a9-d97573980c49.png | standing-samurai-normal.png：同一人物、standing-clown-down.png：表現・画風 |
+| surprised | exec-1556c0e8-8fe9-49c4-bfa3-34ad4a361591.png | 初回は standing-samurai-normal.png：同一人物、standing-clown-surprised.png：表現・画風。修正は初回原画 exec-640e067c-43a3-4566-a09d-4317738c4ab2.png のみ |
+
+初回顔原画: exec-799d596c-76d4-4898-be87-ab3fd20a5dcc.png。真鍮部の文字に見える彫刻を花型へ直した。surprised初回は前立ての光が上端に接近していたため余白修正を採用した。参照画像は全て生成前に目視済み。道化師の外見・衣装・小道具は引き継がない。
+
+### 実際のプロンプト
+
+全呼び出しで prompt と referenced_image_paths を指定。transparent_background は上陸・顔のみ false、それ以外 true。以下は実際の各呼び出し指示。
+
+#### 上陸・右肩追加
+
+```text
+Use case: precise-object-edit. Edit this exact CodeChronicle panoramic illustration. Preserve its 3:1 composition, samurai identity, dimensions/proportions, painting style, beach, sky, earth fissure, all armor, red eyes, frontal red "403" crest and sheathed sword. ONLY ADD a clearly visible long Japanese tanegashima matchlock cannon bolted onto the samurai robot's ANATOMICAL RIGHT shoulder, which is on the VIEWER LEFT of this frontal image. Long dark steel barrel extending diagonally upwards toward upper left, warm walnut wooden gunstock and brass fittings, exposed curling match cord and small brass flash pan readable as a matchlock. It must fit entirely within canvas with sky margin; do not cover crest or face. Cannon carried on shoulder, sword remains fully sheathed. Only text allowed anywhere is the existing red numeric "403", "404", "200"; no letters, logos, watermark. Keep rich detailed SFC fantasy RPG illustration, crisp contour and stepped shading. One opaque full-bleed image, not a collage.
+```
+
+#### 戦闘
+
+```text
+Use case: stylized-concept. ONE full body battle enemy sprite, square canvas, genuine transparent background. Image 1 is exact character identity reference: retain same steel mechanical samurai armor, gold fittings, red rope, red mechanical eyes, red upright 403 maedate crest and shoulder matchlock cannon, sheathed katana. Image 2 is ONLY style, facing, full-body scale and transparent margins reference; do not copy jester. Rich crisp SFC Japanese fantasy RPG detailed stepped pixel-like shading matching reference 2. Samurai turned to the RIGHT of the picture in a three-quarter side view, feet and gaze point RIGHT, alert intimidating stance with both hands near fully sheathed katana across waist. Full helmet, crest, feet, sheath and cannon inside canvas with about 6 percent top/bottom transparent padding. Character occupies about 85 percent height. Cannon MUST be on his ANATOMICAL RIGHT shoulder, nearer viewer in this right-facing pose: obvious long dark steel barrel points to upper RIGHT, walnut wood stock, brass fittings, visible match cord and brass flash pan; no second cannon. Keep shoulder mount visibly attached. Glowing digits only "403" on crest and chest, "404", "200" on chest/scabbard. No other text, letters, watermarks, scenery, ground or platform. Single isolated character, no panels.
+```
+
+#### マップ
+
+```text
+Use case: stylized-concept. Create ONE standalone tiny map sprite for CodeChronicle, actual intended display 64x64 pixels, square transparent canvas. Image 1 is exact character identity. Image 2 is map sprite composition, overhead viewpoint, head/body ratio, pixel density and margin reference ONLY; do not copy jester. Small full-body chibi steel samurai ROBOT facing front slightly right in three-quarter overhead RPG view, dark steel lamellar armor, brass edging, red cords, glowing red mechanical eyes, helmet red "403" crest. Fully sheathed sword across waist. His ANATOMICAL RIGHT shoulder (viewer LEFT) bears a VERY CLEAR oversize long tanegashima matchlock cannon: dark barrel projects upper left, walnut wood stock, brass band, curling lit match cord and flash pan. Prioritize readable cannon silhouette at tiny size. Crisp deliberate SFC pixel clusters, no blurry miniature painting. Head, cannon, sword, feet inside frame, 4 pixel equivalent transparent margins. Only digits 403/404/200 on armor, no other text. No scenery, shadows on floor, platforms or panels.
+```
+
+#### 顔・初回
+
+```text
+Use case: stylized-concept. ONE dialogue FACE portrait, vertical 3:4, opaque dark navy background, intended 384x512. Image 1 is exact mechanical samurai identity; image 2 is only painted SFC fantasy RPG portrait style and framing reference, never copy clown. Show helmet, full red 403 crest, red robotic eyes, steel face mask, shoulders and chest of SAME samurai: steel lamellar armor with brass trim and red rope. Calm imposing expression, front slightly turned right. CRUCIAL: include ENTIRE long tanegashima MATCHLOCK CANNON on his ANATOMICAL RIGHT shoulder, VIEWER LEFT, clearly identifiable dark barrel with walnut wooden stock, brass fittings, exposed match cord and flash pan. Angle cannon UP along left side of frame to fit its full silhouette alongside helmet, keep margin above crest and muzzle. Compose chest-up relatively wide enough for cannon, no cut off muzzle. Chest glowing red "403", "404", "200"; helmet crest "403". Katana stays sheathed if visible. Rich fine contours, stepped detailed painted shading, consistent with reference. Only those digits; no other letters, labels, logo or watermark. Single image.
+```
+
+#### 顔・装飾修正
+
+```text
+Use case: precise-object-edit. Keep this exact opaque samurai face portrait completely unchanged: identical composition, character, cannon, colors, red 403/404/200, armor, red eyes, navy background and 3:4 proportions. Make ONLY ONE tiny correction: on the curved BRASS PLATE at the lower left side of the cannon walnut stock (above shoulder, around x=235 y=640 in this 1086x1448 image), remove the small engraved marks that look like letters or extra numbers. Replace that plate decoration with a plain clean brass surface and a simple floral rosette, NO writing. All cannon brass fittings must have only floral ornamental marks, no alphabetic or numeric engravings. The ONLY written digits in the entire image remain red 403 on helmet crest, 403/404/200 on chest. No other changes.
+```
+
+#### normal
+
+```text
+Use case: identity-preserve. ONE full body dialogue standing sprite NORMAL, transparent, vertical 3:4 intended 384x512. Image 1 samurai exact identity; image 2 ONLY standing full body framing, margin, art style reference, no clown features. Same steel robotic samurai with red eyes, steel lamellar Japanese armor, brass trim, red cords, red numeric "403" maedate crest. Front three-quarter slightly right, calm imposing stable stance, both hands on fully SHEATHED katana across waist. ANATOMICAL RIGHT shoulder (viewer LEFT) always carries obvious long tanegashima matchlock cannon, steel barrel angled upward left, wooden walnut stock, brass bands, exposed match cord and brass flash pan; all equipment entire inside frame. Only numeric "403" crest and chest, "404","200" chest/scabbard. Cannon brass decoration must be plain floral rosettes, NEVER engrave writing or numbers there. Whole body including helmet crest and boots with 4-6 percent transparent top/bottom margins, feet level bottom like reference. Rich SFC fantasy RPG painted stepped shading, fine contours, no photorealistic 3D. No scenery, floor, label, logo, watermark, alphabet or other text. One isolated character.
+```
+
+#### propose
+
+```text
+Use case: identity-preserve. Edit same samurai into ONE full-body PROPOSE special attack standing pose, 3:4 transparent canvas intended 384x512. Image 1 exact normal samurai identity, scale, steel lamellar armor, red cords, gold trim, red eyes and 403 crest; image 2 only pose framing/style reference, no clown features. Change pose: mechanical samurai braces wide and turns torso slightly RIGHT, raises his RIGHT arm to grip/support his ANATOMICAL RIGHT shoulder-mounted tanegashima cannon and aims its long muzzle toward UPPER LEFT of picture in a dramatic victorious special move pose; left hand makes a focused two-finger ritual hand seal before chest. Cannon remains attached to his RIGHT shoulder, viewer LEFT, clearly walnut stock, brass bands, exposed lit match cord, brass flash pan, long dark steel barrel. Katana remains fully SHEATHED at belt, no drawn blade, no projectile or explosion. Same red numeric codes 403 crest and chest, 404 and 200 chest/scabbard, all correct left-to-right. No writing on cannon brass; only floral rosettes. Full crest, cannon muzzle, hands, sheath and both feet within canvas with transparent margins, same body proportion and feet baseline as normal. SFC fantasy RPG fine contours and detailed stepped painted shading. No scenery, floor, captions, other text, logo, watermark, or multiple panels.
+```
+
+#### down
+
+```text
+Use case: identity-preserve. Create ONE DOWN defeated standing dialogue variant of exact samurai image 1, 3:4 transparent intended 384x512. Image 2 only reference for expression genre/style and framing, not clown identity. Same robot steel Japanese lamellar samurai armor, brass fittings, red cords, red eyes, same helmet red "403" crest. Change ONLY pose and malfunction: kneel on ONE knee, head bowed and shoulders sagging, right hand on grounded knee, left hand supports sheathed katana at waist. Chest armor red codes NOW visibly read "500", "500", "500" with a few small red flickering fragments, no other digits except permitted 403/404/200 on crest and sheath. This image only permits 500. Keep fully SHEATHED sword, no blade. ANATOMICAL RIGHT shoulder viewer LEFT carries same obvious attached long tanegashima matchlock cannon, angled upper left, walnut stock, brass bands, distinct curling match cord and brass flash pan. Do not remove or break cannon; same size and identity. Full body including kneeling knee, feet, crest, cannon muzzle and sheath within transparent canvas margins. Keep same body scale as normal, leave more empty space above kneeling figure rather than enlarging torso. Rich fine contours and stepped SFC fantasy RPG shading. Only specified codes; no brass inscriptions, text, scenery, platform, logo or watermark.
+```
+
+#### surprised・初回
+
+```text
+Use case: identity-preserve. Create ONE SURPRISED recoil standing dialogue variant of samurai image 1, 3:4 transparent intended 384x512. Image 2 ONLY surprised gesture, framing and SFC RPG style reference, no clown features. Preserve exact robotic steel lamellar samurai with brass trim, red cords, helmet red 403 crest, red robotic eyes, armored face mask. Change pose: visibly LEAN BACK with torso and head recoiling, one foot steps back, knees bent, open articulated left hand raised in alarm, right hand near hilt of still fully SHEATHED katana. Widen red eyes subtly, no human face. ANATOMICAL RIGHT shoulder viewer LEFT carries same clearly attached long tanegashima cannon angled upper left, dark barrel, walnut stock, brass bands, curling match cord and brass flash pan; remain visible during recoil. Crest reads 403, chest 403/404/200, scabbard 403/404/200 only. No inscriptions on brass cannon. Entire crest, cannon muzzle, sheath, open hand and feet INSIDE canvas with transparent margin, keep same body proportions and approximate feet baseline as normal. Detailed crisp painted stepped SFC fantasy RPG shading, no photorealism, no scenery/floor, no words, labels, logo, watermark, or panels.
+```
+
+#### surprised・余白修正
+
+```text
+Use case: identity-preserve. Preserve this EXACT surprised samurai sprite, identical recoil pose, red round eyes, armor, 403 crest and chest 403/404/200, red cords, fully sheathed katana, tanegashima cannon on ANATOMICAL RIGHT shoulder viewer LEFT with wooden stock, brass bands, match cord and flash pan. Fix framing only: scale the whole figure down uniformly about 8 percent within SAME 3:4 transparent canvas so that helmet crest, red glow, cannon muzzle, open hand, sheath and boots all have clean transparent margin on EVERY side, especially at least 5 percent empty transparent space ABOVE crest and BELOW boots. Do not crop, rotate, mirror, change anatomy, add items, or change pose. Crisp detailed SFC RPG shading. No new text, no background, no floor. Deliver one isolated fully transparent-background sprite.
+```
+
+### 検証・採否・引き継ぎ
+
+- 最終保存後の8枚を目視し、全身素材の装備・頭部・足先、透過境界、右肩の木と真鍮の火縄砲を確認した。戦闘素材は右向き、砲身は右肩から背面側へ伸びる。
+- 指定外の文字・ロゴ・透かしは最終画像の目視で見当たらない。500はdownの胸のみ。64pxの数字は小さく、全文を明瞭に判読する用途には向かないが、前立て・赤目・右肩砲のシルエットを確認した。
+- sharp metadata/statsで指定寸法と不透明/実alphaを測定した。各参照と寸法・透過形式が一致する。
+- npm run check:art: PASS（302 PNG headers、95 asset references、14 terrain sets、既知警告10、エラー0）。
+- src/CharacterPortrait.tsx のsamurai顔・4立ち絵の参照先と、src/quests/chapterScenes.ts の上陸イベント参照を読み取りで確認。srcは変更していない。
+- コード登録・PC/スマホの実ゲーム表示・戦闘での切替・buildはClaudeの組み込み工程へ引き継ぐ。指定以外への書き込み制約によりbuild出力や履歴索引変更は行わない。通行や戦闘処理は変更しない。
+- 素材として採用候補。実ゲームでの最終的な表示確認は未実施。commit/pushなし。
+
+

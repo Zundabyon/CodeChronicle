@@ -236,6 +236,14 @@ const lines: Record<string, EnemyBanter> = {
     defeat: '行列が……一瞬で……はけちゃった……。',
     victory: 'またのご来場を〜！ 列のおしまいはあちら！',
   },
+  samurai: {
+    intro: '……200。名乗ったな。ならば次は、権限よ。',
+    ready: '臨・兵・闘・者……構えよ。',
+    attack: '403 FORBIDDEN！ 火縄砲、点火！',
+    hurt: '500……内なる刃が、乱れ……！',
+    defeat: '……見事。拙者の門を、通るがよい。',
+    victory: '401……出直して名乗れ。',
+  },
   graphius: {
     intro: '記録は所有物だ。取り返せるものなら、取り返してみよ。',
     ready: '次の頁を読め。見分けられるか。',

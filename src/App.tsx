@@ -384,6 +384,8 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   // Saves that cleared the prologue before chapter four existed start its intro on arrival.
   const royalUnstarted=phase==='world'&&save.area==='royalGate'&&!save.quests['royal-gate-intro'];
   useEffect(()=>{if(royalUnstarted)startQuest('royal-gate-intro');},[royalUnstarted,startQuest]);
+  const samuraiUnstarted=phase==='world'&&save.area==='royalGate'&&save.quests['royal-gate-intro']?.step==='complete'&&!save.quests['samurai-gate'];
+  useEffect(()=>{if(samuraiUnstarted)startQuest('samurai-gate');},[samuraiUnstarted,startQuest]);
   useEffect(()=>{
     if(royalScene&&!dialogueRef.current)playStory(royalScene.lines,()=>sendQuestEvent({type:'place-reached',placeId:royalScene.placeId}));
   },[royalScene?.placeId,!!dialogue,playStory,sendQuestEvent]);
