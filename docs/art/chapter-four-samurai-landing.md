@@ -156,4 +156,83 @@ Use case: identity-preserve. Preserve this EXACT surprised samurai sprite, ident
 - コード登録・PC/スマホの実ゲーム表示・戦闘での切替・buildはClaudeの組み込み工程へ引き継ぐ。指定以外への書き込み制約によりbuild出力や履歴索引変更は行わない。通行や戦闘処理は変更しない。
 - 素材として採用候補。実ゲームでの最終的な表示確認は未実施。commit/pushなし。
 
+## 2026-12-05 再追記：ユーザー指定による背負い式への変更
+
+ユーザーの「背中に背負って、肩越しに砲身が見える」指定を受け、上記8枚を参照編集で差し替えた。従前の肩据え付け式の記述は過去の制作履歴であり、現在の採用候補は本節の背負い式。本人の右肩越しに砲身を上向きに出し、銃床を背中側へ隠し、革の負い紐で背負う構造へ統一した。proposeは右手を負い紐へ添え、左手の印を維持した。
+
+使用方法: 組み込み image_gen.imagegen を8回。全て prompt、referenced_image_paths、transparent_background を指定。API/CLI経路は不使用。初回は上陸絵のみ、残る7枚は各変更前画像を編集対象、変更後上陸絵を背負い方の参照として渡した。全参照を生成前に目視した。
+
+### 保存先・原画・指定寸法
+
+| 保存先 | 寸法 | 透過 | 生成原画 |
+|---|---|---|---|
+| public/prologue/chapter-four/samurai-landing.png | 1086×362 | 全面不透明 | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-92bdb6c3-70e0-4aa1-b0bd-cfed78fb09de.png |
+| public/sprites/samurai-right.png | 1254×1254 | 実alphaあり | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-748ec1e7-fd55-494b-848e-c83820a4455c.png |
+| public/sprites/samurai-64.png | 64×64 | 実alphaあり | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-71e4b3f7-f0a4-4014-9f8f-077933ce5f8c.png |
+| public/portraits/chapter-four/face-samurai.png | 384×512 | 全面不透明 | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-4958b840-9cb3-458d-b6a0-9368673235ae.png |
+| public/portraits/chapter-four/standing-samurai-normal.png | 384×512 | 実alphaあり | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-ffad1d86-f1e2-4ba6-82cd-cb453923e14e.png |
+| public/portraits/chapter-four/standing-samurai-propose.png | 384×512 | 実alphaあり | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-aec76bda-205e-429c-a6ff-1b3fd30110c5.png |
+| public/portraits/chapter-four/standing-samurai-down.png | 384×512 | 実alphaあり | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-247c8af9-1a16-444d-ada1-5d0d07599024.png |
+| public/portraits/chapter-four/standing-samurai-surprised.png | 384×512 | 実alphaあり | /Users/ogasawarayuki/.codex/generated_images/01a24581-4dea-7531-9321-2c349ea7d7fe/exec-883b5a92-6488-417e-815e-81164ae2b5f0.png |
+
+sharpで指定寸法に縮小しPNG保存。上陸絵と顔のみremoveAlpha、その他は生成alphaを保持。上陸原画の約3:1の比率から指定1086×362へ整えた。他の画像への加筆・色抜き・反転はしていない。書き込みは従前の指定8画像と本記録のみ。
+
+### 各画像の実際のプロンプト
+
+#### public/prologue/chapter-four/samurai-landing.png
+
+```text
+Use case: precise-object-edit. Edit ONLY the cannon carrying arrangement in this exact panoramic 3:1 samurai illustration. The samurai must carry the tanegashima matchlock cannon SLUNG DIAGONALLY ON HIS BACK like a rifle in a back scabbard, NOT mounted onto the shoulder armor. Remove the current horizontal cannon and shoulder turret bracket. Restore the natural curved steel lamellar right shoulder armor unobstructed in front. The wooden stock and brass matchlock action are BEHIND his upper back, mostly OCCLUDED by his torso and shoulder. The long dark barrel rises diagonally up and outward, its muzzle visible JUST ABOVE his ANATOMICAL RIGHT shoulder (viewer LEFT), to the left of helmet. A brown leather sling running from behind the shoulder across side of chest makes back carrying clear. Use a steep upward barrel angle, NOT a horizontal shoulder weapon. Brass bands, walnut wood, match cord and flash pan still recognizable where they peek from behind, without any text engraved on brass. Keep crest highest, enough sky margin around muzzle. Preserve EXACT samurai identity, red eyes, steel armor, red 403 crest, chest/scabbard 403/404/200, sheathed katana, hand pose, beach, sky, earth fissure, composition, art style, and full opaque background. Only allowed writing is 403/404/200. One image, no other changes.
+```
+
+#### public/sprites/samurai-right.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is square 1254x1254 battle sprite, genuine transparency. Keep right-facing full-body stance and feet facing RIGHT. Cannon is behind his back, barrel rises toward upper LEFT behind his nearer anatomical right shoulder. Full figure and barrel within canvas; maintain 5 percent padding.
+```
+
+#### public/sprites/samurai-64.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is tiny 64x64 map sprite, square genuine transparency. Keep chibi overhead RPG view and proportions, exact intended tiny pixel density. Emphasize a readable dark barrel projecting up from BEHIND the right shoulder viewer LEFT and clear leather sling, shoulder armor visible IN FRONT of weapon. Match cord tiny curl, brass bands. Preserve feet, margins. Small codes only 403/404/200.
+```
+
+#### public/portraits/chapter-four/face-samurai.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is dialogue face portrait 384x512, 3:4 opaque dark navy background. Keep face size and helmet crest inside canvas. Cannon barrel above RIGHT shoulder viewer LEFT must fit fully with top/left margin. Chest up framing unchanged, stock hidden behind shoulder; clear brown sling over chest.
+```
+
+#### public/portraits/chapter-four/standing-samurai-normal.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is normal standing full body portrait 384x512 3:4 genuine transparency. Preserve both hands on sheathed katana, calm stance, same feet baseline and body scale. Cannon behind back must NOT rest on shoulder, barrel rises over right shoulder viewer LEFT. Whole body, crest, muzzle and boots inside margins.
+```
+
+#### public/portraits/chapter-four/standing-samurai-propose.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is PROPOSE special move standing portrait 384x512 3:4 genuine transparency. SPECIFIC POSE ADJUSTMENT: keep wide stance, left hand two-finger ritual seal, but move his raised RIGHT hand from gripping the old cannon to gripping the leather SLING beside right shoulder at collarbone height. Cannon stays STOWED on back, untouched by hand, barrel pointing steeply upward from behind right shoulder viewer LEFT. Do not hold a cannon forward. Sheathed katana at waist, digits unchanged. Full body and equipment fit margins.
+```
+
+#### public/portraits/chapter-four/standing-samurai-down.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is DOWN portrait 384x512 3:4 genuine transparency. IMPORTANT preserve defeated one-knee kneeling pose, bowed head, and the chest codes 500/500/500 EXACTLY; do NOT change chest to normal codes. Crest remains 403, scabbard 404/200. Preserve existing empty space above kneeling figure and feet/knee baseline. Only change carrying arrangement to rifle slung on BACK, its barrel visible rising behind right shoulder viewer LEFT, clear sling. No extra symbols or digits.
+```
+
+#### public/portraits/chapter-four/standing-samurai-surprised.png
+
+```text
+Use case: precise-object-edit. Image 1 is the EDIT TARGET; preserve its exact samurai identity, pose, facing, armor, red eyes, digits, katana and framing. Image 2 shows the approved NEW cannon carrying arrangement ONLY. Change the old shoulder-mounted cannon to a tanegashima matchlock cannon SLUNG DIAGONALLY ON THE BACK, secured with a brown leather rifle sling across chest. Restore natural uninterrupted steel lamellar shoulder armor in front; NO shoulder turret bracket. Walnut stock and brass matchlock action sit BEHIND upper back, mostly occluded by torso/right shoulder. Long dark barrel rises steeply upward from behind his ANATOMICAL RIGHT shoulder (viewer LEFT for frontal views), with muzzle visible above that shoulder beside the helmet. It must read as a rifle carried on the back, NOT a gun resting atop shoulder armor. Brass bands, walnut wood, match cord, flash pan still identifiable where visible; only floral brass ornaments, no inscriptions. Keep the same detailed SFC fantasy RPG style, red 403 crest and chest 403/404/200, sheathed katana, transparent margins or opaque background as specified. No other text, logos or watermark, single image. Target is SURPRISED full-body portrait 384x512 3:4 genuine transparency. Preserve recoil leaning-back pose, open raised LEFT hand, round alarmed red eyes, right hand at sheathed katana. Keep current clean margins all around, especially above crest and under boots. Cannon remains carried on BACK during recoil, barrel protrudes steeply upward over right shoulder viewer LEFT. Preserve full equipment and pose within canvas.
+```
+
+### 確認結果
+
+- 全8原画と最終サイズの上陸・64pxチップ・proposeを目視。銃が肩鎧の後ろへ隠れ、右肩越しに砲身が見えること、負い紐、火縄・火皿・木銃床・真鍮部の意匠を確認した。
+- 全画像の寸法・alphaはsharpとPNGヘッダ検査で確認。指定の寸法と透過/不透明を維持。納刀・403前立て・赤い目を維持、downのみ胸500。余計な文字・ロゴ・透かしは目視で見当たらない。64pxでは数字全文より兜と砲身の輪郭による識別を優先する。
+- npm run check:art: PASS、302 PNG headers、95 asset references、14 terrain sets、既知警告10、エラー0。
+- src変更、commit、pushなし。実ゲームのPC/スマホ表示とbuildは未実施であり、先の引き継ぎ通り組み込み工程で確認する。
+
+
 

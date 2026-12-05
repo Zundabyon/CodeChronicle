@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / d6dbff5 + current working tree",
+  "snapshot": "2026-12-05 / 0104b2c + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -310,7 +310,7 @@
     },
     {
       "path": "docs/art/chapter-four-samurai-landing.md",
-      "bytes": 22873,
+      "bytes": 39518,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -2929,7 +2929,7 @@
     },
     {
       "path": "public/portraits/chapter-four/face-samurai.png",
-      "bytes": 457959,
+      "bytes": 440432,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -2969,7 +2969,7 @@
     },
     {
       "path": "public/portraits/chapter-four/standing-samurai-down.png",
-      "bytes": 217455,
+      "bytes": 207409,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -2977,7 +2977,7 @@
     },
     {
       "path": "public/portraits/chapter-four/standing-samurai-normal.png",
-      "bytes": 267893,
+      "bytes": 267195,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -2985,7 +2985,7 @@
     },
     {
       "path": "public/portraits/chapter-four/standing-samurai-propose.png",
-      "bytes": 273534,
+      "bytes": 258644,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -2993,7 +2993,7 @@
     },
     {
       "path": "public/portraits/chapter-four/standing-samurai-surprised.png",
-      "bytes": 252228,
+      "bytes": 252773,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -3793,7 +3793,7 @@
     },
     {
       "path": "public/sprites/samurai-64.png",
-      "bytes": 6748,
+      "bytes": 6409,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
@@ -3801,7 +3801,7 @@
     },
     {
       "path": "public/sprites/samurai-right.png",
-      "bytes": 1783170,
+      "bytes": 1709422,
       "suffix": ".png",
       "group": "人物・生物",
       "role": "人物・生物に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
