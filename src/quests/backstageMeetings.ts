@@ -413,5 +413,8 @@ export const backstageMeetings:BackstageMeeting[]=[
     teacher('魔王さん、お茶のおかわりをいただけますか。'),
     demon('……どちらが魔王だ。','down'),
     narrator('こうして会議は踊った。新しい名前が決まる日は、まだ少し先である。'),
+    {...narrator('……その夜。作者から、さらなる一通が届いた。'),art:'backstage/muchaburi'},
+    {...demon('四天王を……増やす……だと……！？','surprised'),art:'backstage/muchaburi',shake:true},
+    {...narrator('容赦ない無茶振りに、魔王ら一行は耐えられるのか？！！！'),art:'backstage/muchaburi',shake:true},
   ]},
 ];

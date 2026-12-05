@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / f354859 + current working tree",
+  "snapshot": "2026-12-05 / 2c3656c + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 664,
+  "count": 665,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -35,7 +35,7 @@
     "教材・学習": 86,
     "検証": 14,
     "物語": 1,
-    "物語・進行": 18,
+    "物語・進行": 19,
     "状態・保存": 4,
     "画像・素材": 95,
     "画面・表現・操作": 25,
@@ -63,7 +63,7 @@
     "narrative": {
       "label": "物語・進行",
       "guide": "docs/production/narrative.md",
-      "count": 33
+      "count": 34
     },
     "learning": {
       "label": "教材・学習",
@@ -3157,6 +3157,14 @@
       "genre": "narrative"
     },
     {
+      "path": "public/prologue/backstage/muchaburi.png",
+      "bytes": 58540,
+      "suffix": ".png",
+      "group": "物語・進行",
+      "role": "物語・進行に関する素材または制作情報。用途と登録先はジャンル案内を参照。",
+      "genre": "narrative"
+    },
+    {
       "path": "public/prologue/chapter-four/gate-queue.png",
       "bytes": 1118147,
       "suffix": ".png",
@@ -6018,7 +6026,7 @@
     },
     {
       "path": "src/quests/backstageMeetings.ts",
-      "bytes": 41947,
+      "bytes": 42323,
       "suffix": ".ts",
       "group": "物語・進行",
       "role": "物語・進行に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
