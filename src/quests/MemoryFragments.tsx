@@ -1,5 +1,5 @@
 import { memoryDungeons } from '../world/memoryDungeons';
-import { chapterTwoLessons } from './chapterTwoLessons';
+import { chapterTwoLessons } from '../packs/laravel/chapterTwoLessons';
 import type { QuestStates } from './types';
 
 export function collectedMemories(quests:QuestStates):string[]{

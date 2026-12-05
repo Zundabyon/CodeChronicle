@@ -391,7 +391,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   },[royalScene?.placeId,!!dialogue,playStory,sendQuestEvent]);
 
   const startBattle = useCallback((enemy: Enemy, fromReview=false, reviewQuestion?: Question) => {
-    stopPath(); const s=stateRef.current; const ranger=rangerBattles[enemy.id],set=ranger&&drawSet(ranger);
+    stopPath(); const s=stateRef.current; const ranger=rangerBattles[enemy.id],set=ranger&&drawSet(ranger,s.track);
     const q=shuffleChoices(reviewQuestion ?? (set ? questions.find(q=>q.id===set[0])! : enemy.boss ? bossQuestion(0,s.difficulty) : memoryBattleQuestion(questions,s,enemy.id)));
     if (enemy.boss && s.level<2) { startDialogue('知識の扉','📜',['石の扉に文字が浮かぶ。「知識の断片を集め、第二の階へ至った者のみ、この門を試せる」','平原や遺跡の敵と戦い、経験を積んでから戻ろう。']); return; }
     // Rare golden foes (1%): double attack, double experience.
@@ -650,7 +650,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
     // Required story battles have no game over: the battle restarts from its first question.
     if (ranger && stateRef.current.hp<=0) {
       update(s=>({...s,hp:maxHp(s.level)}));
-      const set=drawSet(ranger);
+      const set=drawSet(ranger,stateRef.current.track);
       setBattle({...battle,set,hp:battle.maxHp,question:rangerQuestion(0,set),answered:false,correct:false,eliminated:null,impact:undefined});
       setBattleInput(''); setBattleNote(`${battle.enemy.name}に押し返された……。息を整え、戦いの最初からもう一度挑もう。`); return;
     }

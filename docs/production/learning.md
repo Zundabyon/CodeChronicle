@@ -10,7 +10,7 @@
 | ボスCLIの採点 | [bossBattle.ts](../../src/bossBattle.ts)と[App.tsx](../../src/App.tsx)の利用経路 |
 | 本・練習問題の対応 | [library.ts](../../src/library.ts)、[bookQuestions.ts](../../src/bookQuestions.ts)、[BookPractice.tsx](../../src/BookPractice.tsx) |
 | 記録・復習・セッション | [learningRecords.ts](../../src/learningRecords.ts)、[reviewSchedule.ts](../../src/reviewSchedule.ts)、[LearningSession.tsx](../../src/LearningSession.tsx) |
-| 第二章の教材 | [chapter-two-learning.md](../chapter-two-learning.md)、[chapterTwoLessons.ts](../../src/quests/chapterTwoLessons.ts) |
+| 第二章の教材 | [chapter-two-learning.md](../chapter-two-learning.md)、[chapterTwoLessons.ts](../../src/packs/laravel/chapterTwoLessons.ts) |
 
 4択と選択穴埋めの選択肢は、出題のたびに表示用の写しで並び替える（`shuffleChoices`）。採点・見極め・誤答理由は写しのインデックスと文字列で動き、カタログの `answer` は変えない。選択肢の文言で位置（「上の両方」など）に頼らない。
 

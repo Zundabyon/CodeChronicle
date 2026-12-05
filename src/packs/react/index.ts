@@ -1,5 +1,6 @@
 // React（画面側） の言語パック（docs/architecture/language-packs.md）。
 import type { Question } from '../../content';
+import { tagPack } from '../classify';
 import { coreQuestions } from './coreQuestions';
 import { moreQuestions } from './moreQuestions';
 import { fillQuestions } from './fillQuestions';
@@ -17,7 +18,7 @@ import { battleQuestionsMoreIntermediateReasons } from './battleQuestionsMoreInt
 import { coreReasons } from './coreReasons';
 import { hedoroBattleReasons } from './hedoroBattleQuestions';
 
-export const questions: Question[] = [
+export const questions: Question[] = tagPack('react', [
   ...coreQuestions,
   ...moreQuestions,
   ...fillQuestions,
@@ -27,7 +28,7 @@ export const questions: Question[] = [
   ...battleQuestionsMoreIntermediate,
   ...battleQuestionsMoreBeginner,
   ...hedoroBattleQuestions,
-];
+], { story: [[hedoroBattleQuestions.map(q => q.id), 'crud-review']] });
 
 // Wrong-choice reasons, matched by exact option text.
 export const reasons: Record<string, Record<string, string>> = {

@@ -1,7 +1,7 @@
-import type { QuestStep } from './types';
-import type { QuestStudy, TableSnapshot } from './studyTypes';
-import { resourceTrials } from '../packs/laravel/resourceQuestions';
-import { actBattles } from './chapterScenes';
+import type { QuestStep } from '../../quests/types';
+import type { QuestStudy, TableSnapshot } from '../../quests/studyTypes';
+import { resourceTrials } from './resourceQuestions';
+import { actBattles } from '../../quests/chapterScenes';
 
 // Step IDs are kept; saves made before the act order changed restart the chapter (saveValidation).
 const originalLessons: QuestStep[] = [

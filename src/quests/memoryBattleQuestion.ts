@@ -1,19 +1,27 @@
 import type { Difficulty, Question, Track } from '../content';
 import { selectQuestion } from '../questionSelection';
+import type { ConceptId } from '../packs/classify';
 
 type Learning={difficulty:Difficulty;track:Track;inertia:boolean;answered:string[]};
-const operations:Record<string,string>={c:'create',r:'read',u:'update',d:'delete'};
+const operations:Record<string,ConceptId>={c:'crud-create',r:'crud-read',u:'crud-update',d:'crud-delete'};
 // Theme questions take up to half of the draws; a small theme pool gives the general pool more turns.
 const FULL_THEME_POOL=16;
+// Each place reviews a concept; the questions come from the chosen packs (docs/architecture/language-packs.md).
+function placeConcepts(enemyId:string):readonly ConceptId[]|undefined {
+  // Weary townsfolk at the royal gate review one-to-many and N+1.
+  if(enemyId.startsWith('royal-'))return ['n-plus-one'];
+  // Undersea foes review the chapter two CRUD lessons.
+  if(enemyId.startsWith('undersea-'))return ['crud','crud-create','crud-read','crud-update','crud-delete'];
+  const key=/^memory-([crud])-enemy-/.exec(enemyId)?.[1];
+  return key?[operations[key]]:undefined;
+}
 function themePool(questions:Question[],save:Learning,enemyId:string):Question[]|undefined {
+  const concepts=placeConcepts(enemyId);
+  if(!concepts)return undefined;
   const fits=(q:Question)=>q.kind!=='cli'&&(!q.track||q.track===save.track)&&(q.inertia===undefined||q.inertia===save.inertia);
-  // Undersea foes review the chapter two CRUD/resource lessons.
-  // Weary townsfolk at the royal gate review one-to-many and N+1 / with().
-  if(enemyId.startsWith('royal-'))return questions.filter(q=>fits(q)&&q.id.startsWith('clown-'));
-  if(enemyId.startsWith('undersea-'))return questions.filter(q=>fits(q)&&/^(basics-crud-|ledger-|resource-)/.test(q.id));
-  const key=/^memory-([crud])-enemy-/.exec(enemyId)?.[1],name=key&&operations[key];
-  if(!name)return undefined;
-  return questions.filter(q=>fits(q)&&q.topic==='laravel'&&(q.id===`basics-crud-${key}`||q.id.startsWith(`ledger-${name}-`)||q.id.startsWith(`resource-${name}-`)));
+  // The royal gate reviews the clown's own questions; elsewhere story boss questions stay out.
+  const royal=enemyId.startsWith('royal-');
+  return questions.filter(q=>fits(q)&&!!q.concept&&concepts.includes(q.concept)&&(royal||!q.story));
 }
 // Ordinary foes mix their place's theme with the general pool that fits the learning settings.
 // If the chosen difficulty is missing from the theme, use a real lesson and show its real level.

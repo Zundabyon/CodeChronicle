@@ -1,5 +1,6 @@
 // Laravel（裏側） の言語パック（docs/architecture/language-packs.md）。
 import type { Question } from '../../content';
+import { tagPack, type ConceptId } from '../classify';
 import { coreQuestions } from './coreQuestions';
 import { beginnerQuestions } from './beginnerQuestions';
 import { chapterTwoQuestions } from './chapterTwoQuestions';
@@ -12,10 +13,10 @@ import { battleQuestionsMoreAdvanced } from './battleQuestionsMoreAdvanced';
 import { battleQuestionsCore } from './battleQuestionsCore';
 import { battleQuestionsMoreIntermediate } from './battleQuestionsMoreIntermediate';
 import { battleQuestionsMoreBeginner } from './battleQuestionsMoreBeginner';
-import { rangerBattleQuestions } from './rangerBattleQuestions';
+import { rangerBattleQuestions, rangerBattleSets } from './rangerBattleQuestions';
 import { hedoroBattleQuestions } from './hedoroBattleQuestions';
-import { clownBattleQuestions } from './clownBattleQuestions';
-import { samuraiBattleQuestions } from './samuraiBattleQuestions';
+import { clownBattleQuestions, clownBattleSet } from './clownBattleQuestions';
+import { samuraiBattleQuestions, samuraiBattleSet } from './samuraiBattleQuestions';
 import { battleQuestionsBeginnerBasicsReasons } from './battleQuestionsBeginnerBasics';
 import { battleQuestionsCoreReasons } from './battleQuestionsCore';
 import { battleQuestionsFillReasons } from './battleQuestionsFill';
@@ -28,7 +29,15 @@ import { hedoroBattleReasons } from './hedoroBattleQuestions';
 import { rangerBattleReasons } from './rangerBattleQuestions';
 import { samuraiBattleReasons } from './samuraiBattleQuestions';
 
-export const questions: Question[] = [
+const operation: Record<string, ConceptId> = { c: 'crud-create', r: 'crud-read', u: 'crud-update', d: 'crud-delete', create: 'crud-create', read: 'crud-read', update: 'crud-update', delete: 'crud-delete' };
+/** Chapter two CRUD lessons teach one operation each; the ones without a single operation review CRUD as a whole. */
+function lesson(id: string): ConceptId | undefined {
+  if (!/^(basics-crud-|ledger-|resource-)/.test(id)) return undefined;
+  const one = /^basics-crud-([crud])$/.exec(id) ?? /^(?:ledger|resource)-(create|read|update|delete)-/.exec(id);
+  return one ? operation[one[1]] : 'crud';
+}
+
+export const questions: Question[] = tagPack('laravel', [
   ...coreQuestions,
   ...beginnerQuestions,
   ...chapterTwoQuestions,
@@ -45,7 +54,14 @@ export const questions: Question[] = [
   ...hedoroBattleQuestions,
   ...clownBattleQuestions,
   ...samuraiBattleQuestions,
-];
+], {
+  story: [
+    [rangerBattleSets.r, 'crud-read'], [rangerBattleSets.c, 'crud-create'], [rangerBattleSets.u, 'crud-update'], [rangerBattleSets.d, 'crud-delete'],
+    [rangerBattleSets.graphius, 'crud'], [hedoroBattleQuestions.map(q => q.id), 'crud-review'],
+    [clownBattleSet, 'n-plus-one'], [samuraiBattleSet, 'http-authz'],
+  ],
+  lesson,
+});
 
 // Wrong-choice reasons, matched by exact option text.
 export const reasons: Record<string, Record<string, string>> = {
@@ -61,3 +77,4 @@ export const reasons: Record<string, Record<string, string>> = {
   ...rangerBattleReasons,
   ...samuraiBattleReasons,
 };
+export { bossHints } from './bossHints';

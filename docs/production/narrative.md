@@ -9,7 +9,7 @@
 | 第一章の出来事・会話・段階 | [story.ts](../../src/story.ts) |
 | クエストの定義・NPC・step・会話・報酬 | [definitions.ts](../../src/quests/definitions.ts) |
 | 進行条件・遷移・状態反映 | [engine.ts](../../src/quests/engine.ts)、[types.ts](../../src/quests/types.ts)、[useQuests.ts](../../src/quests/useQuests.ts) |
-| 第二章の場面・教材と封印 | [chapterScenes.ts](../../src/quests/chapterScenes.ts)、[chapterTwoLessons.ts](../../src/quests/chapterTwoLessons.ts)、[memoryGates.ts](../../src/quests/memoryGates.ts) |
+| 第二章の場面・教材と封印 | [chapterScenes.ts](../../src/quests/chapterScenes.ts)、[chapterTwoLessons.ts](../../src/packs/laravel/chapterTwoLessons.ts)、[memoryGates.ts](../../src/quests/memoryGates.ts) |
 | 会話履歴 | [dialogueLog.ts](../../src/dialogueLog.ts)、[DialogueHistoryPanel.tsx](../../src/DialogueHistoryPanel.tsx) |
 
 共通の追加契約は[既存のクエスト設計](../quests.md)。第一章とクエストエンジンが統一済みとは扱わない。既存step型で表現できるクエストは定義で追加でき、新しい条件型はengineと検証の拡張が必要。

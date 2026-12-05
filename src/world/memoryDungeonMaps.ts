@@ -1,3 +1,4 @@
+import { guideLines } from '../packs/laravel/guideLines';
 import type { Area } from '../content';
 import type { TerrainId } from './catalog';
 import type { WorldMapInput, CharacterPlacement, PropPlacement, MapEvent } from './maps';
@@ -5,12 +6,6 @@ import { memoryEnemyInstanceId } from './memoryEnemyIdentity';
 import { memoryDungeons, trialNpcId, altarNpcId } from './memoryDungeons';
 import { memoryDungeonLayouts } from './memoryDungeonLayouts';
 
-const advice = {
-  c: ['createは登録フォームを表示するだけ。POSTを受けるstoreが入力を検証し、新しい記録を保存する。', '保存に失敗したら、入力エラーを直してもう一度。フォームを開いた回数だけ記録が増えることはない。'],
-  r: ['indexは一覧、showは特定の1件。画面が似ていても、受け取る対象と渡すデータの形が違う。', '見つからないIDを指定されたとき、findOrFailは404にする。別の村人の記録を代わりに見せないことが大切だ。'],
-  u: ['editは現在の値が入った編集画面を表示する。PATCHやPUTを受けるupdateで、検証した変更を保存する。', '住所を直す前に、誰の住所かIDで確かめよう。条件のない一括更新は、村じゅうの住所を書き換えてしまう。'],
-  d: ['destroyは対象を特定して削除する処理。確認画面を表示しただけでは、名簿を消さない。', '同姓同名でも別の村人かもしれない。消すべき重複行のIDを確かめ、残す記録が残ったかも確認しよう。'],
-};
 const enemies = {
   c: [['未検証のミミック','入力すり抜け','mimic'],['二重登録の影','重複の刻印','shadow'],['未保存のスライム','保存忘れの粘液','slime']],
   r: [['一覧まぎれの幽霊','単数複数の霧','ghost'],['見失いの迷い火','見つからぬID','wisp'],['条件違いのコウモリ','絞り込みの迷霧','bat']],
@@ -58,15 +53,13 @@ export const memoryDungeonMaps:Partial<Record<Area,WorldMapInput>>=Object.fromEn
     dungeon.name+'へようこそ。'+dungeon.summary,
     '北へ進み、五つの実習部屋で封印を解こう。それぞれの部屋の北の扉は、その部屋の問題をすべて解くと開く。最奥の祭壇で記憶の欠片を受け取れる。',
     '第3室の西の休憩所には無料の回復泉がある。脇道の魔物は任意の腕試し。戦わずに学習を進めてもよい。',
-    'この旅は画面を持つ通常のRoute::resourceを学ぶ。C・R・U・Dの四つの操作を、Laravelでは七つのアクションに分けている。',
+    guideLines.resourceIntro,
   ]);
   npc('memory-'+dungeon.key+'-adventurer','wanderer','名簿を学ぶ冒険者',layout.npcs.adventurer,[
-    '泉で休みながら、操作前と操作後の名簿を想像しているんだ。',...advice[dungeon.key],
+    '泉で休みながら、操作前と操作後の名簿を想像しているんだ。',...guideLines.advice[dungeon.key],
   ]);
   npc('memory-'+dungeon.key+'-api-traveler','scholar','APIを旅する学者',layout.npcs['api-traveler'],[
-    'ここで学ぶのは、HTMLの画面を持つ通常のリソースコントローラだ。',
-    'API用のapiResourceでは、フォーム画面を表示するcreateとeditを除いた五つになる。保存用のstoreとupdateは残る。',
-    '七つの名前を暗記するだけでなく、画面を開く操作とデータを書き換える操作を区別しよう。',
+    ...guideLines.apiTraveler,
   ]);
   // v3 gives the spring a 5x5 clearing, so it stands on its own tile without closing a route.
   const spring={x:layout.spring[0],y:layout.spring[1]};

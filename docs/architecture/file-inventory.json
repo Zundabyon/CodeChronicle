@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / e8ff2bf + current working tree",
+  "snapshot": "2026-12-05 / c261f85 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 722,
+  "count": 728,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -23,7 +23,7 @@
     "作問の仕組み": 5,
     "保存・復元": 4,
     "公開": 1,
-    "制作・運用": 129,
+    "制作・運用": 130,
     "動き・演出": 8,
     "図書館": 5,
     "地図・移動": 3,
@@ -32,7 +32,7 @@
     "戦闘表示": 11,
     "探索画面": 7,
     "教材・共通データ": 1,
-    "教材・学習": 135,
+    "教材・学習": 140,
     "検証": 14,
     "物語": 1,
     "物語・進行": 20,
@@ -68,7 +68,7 @@
     "learning": {
       "label": "教材・学習",
       "guide": "docs/production/learning.md",
-      "count": 156
+      "count": 161
     },
     "gameplay": {
       "label": "ゲームルール",
@@ -88,7 +88,7 @@
     "operations": {
       "label": "制作・運用",
       "guide": "docs/production/operations.md",
-      "count": 159
+      "count": 160
     }
   },
   "files": [
@@ -758,7 +758,7 @@
     },
     {
       "path": "docs/production/learning.md",
-      "bytes": 2947,
+      "bytes": 2954,
       "suffix": ".md",
       "group": "教材・学習",
       "role": "教材・学習に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -774,7 +774,7 @@
     },
     {
       "path": "docs/production/narrative.md",
-      "bytes": 9365,
+      "bytes": 9372,
       "suffix": ".md",
       "group": "物語・進行",
       "role": "物語・進行に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -4064,7 +4064,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 100069,
+      "bytes": 100100,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
@@ -5396,7 +5396,7 @@
     },
     {
       "path": "src/bossBattle.ts",
-      "bytes": 5682,
+      "bytes": 2757,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "3段階のボス復旧問題、CLI専用判定、防御段階の進行を定義する。コマンドは実行しない。",
@@ -5877,7 +5877,7 @@
     },
     {
       "path": "src/packs/classify.ts",
-      "bytes": 2972,
+      "bytes": 1486,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5941,7 +5941,7 @@
     },
     {
       "path": "src/packs/http-api/index.ts",
-      "bytes": 1625,
+      "bytes": 1685,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5957,7 +5957,7 @@
     },
     {
       "path": "src/packs/index.ts",
-      "bytes": 673,
+      "bytes": 620,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6021,7 +6021,7 @@
     },
     {
       "path": "src/packs/laravel-inertia/index.ts",
-      "bytes": 1635,
+      "bytes": 1702,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6092,6 +6092,22 @@
       "genre": "learning"
     },
     {
+      "path": "src/packs/laravel/bossHints.ts",
+      "bytes": 1773,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/chapterTwoLessons.ts",
+      "bytes": 25910,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
       "path": "src/packs/laravel/chapterTwoQuestions.ts",
       "bytes": 16726,
       "suffix": ".ts",
@@ -6132,6 +6148,22 @@
       "genre": "learning"
     },
     {
+      "path": "src/packs/laravel/guardianStages.ts",
+      "bytes": 3256,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/guideLines.ts",
+      "bytes": 1931,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
       "path": "src/packs/laravel/hedoroBattleQuestions.ts",
       "bytes": 11581,
       "suffix": ".ts",
@@ -6141,7 +6173,7 @@
     },
     {
       "path": "src/packs/laravel/index.ts",
-      "bytes": 2903,
+      "bytes": 4026,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6172,8 +6204,24 @@
       "genre": "learning"
     },
     {
+      "path": "src/packs/laravel/roomNames.ts",
+      "bytes": 809,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
       "path": "src/packs/laravel/samuraiBattleQuestions.ts",
       "bytes": 9912,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/tablets.ts",
+      "bytes": 30873,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6253,7 +6301,7 @@
     },
     {
       "path": "src/packs/react/index.ts",
-      "bytes": 1861,
+      "bytes": 1986,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6341,7 +6389,7 @@
     },
     {
       "path": "src/packs/vue/index.ts",
-      "bytes": 1859,
+      "bytes": 1982,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6381,7 +6429,7 @@
     },
     {
       "path": "src/questionSelection.ts",
-      "bytes": 3611,
+      "bytes": 3567,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "学習設定で候補を絞り、未回答と形式の重みに基づき抽選する。一般の入力判定も担当する。",
@@ -6406,7 +6454,7 @@
     },
     {
       "path": "src/quests/MemoryFragments.tsx",
-      "bytes": 1305,
+      "bytes": 1320,
       "suffix": ".tsx",
       "group": "物語・進行",
       "role": "物語・進行に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6487,16 +6535,8 @@
       "genre": "narrative"
     },
     {
-      "path": "src/quests/chapterTwoLessons.ts",
-      "bytes": 25892,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
       "path": "src/quests/definitions.ts",
-      "bytes": 13904,
+      "bytes": 13919,
       "suffix": ".ts",
       "group": "クエスト",
       "role": "図書館依頼と第二章の段階、イベント条件、報酬、会話をデータとして記述する。",
@@ -6562,7 +6602,7 @@
     },
     {
       "path": "src/quests/memoryBattleQuestion.ts",
-      "bytes": 2025,
+      "bytes": 2351,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6607,7 +6647,7 @@
     },
     {
       "path": "src/quests/rangerBattles.ts",
-      "bytes": 4098,
+      "bytes": 3171,
       "suffix": ".ts",
       "group": "物語・進行",
       "role": "物語・進行に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7040,7 +7080,7 @@
     },
     {
       "path": "src/world/dungeonLessons.ts",
-      "bytes": 33029,
+      "bytes": 2771,
       "suffix": ".ts",
       "group": "世界・場所",
       "role": "世界・場所に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7188,7 +7228,7 @@
     },
     {
       "path": "src/world/memoryDungeonMaps.ts",
-      "bytes": 9357,
+      "bytes": 7786,
       "suffix": ".ts",
       "group": "世界・場所",
       "role": "世界・場所に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7196,7 +7236,7 @@
     },
     {
       "path": "src/world/memoryDungeons.ts",
-      "bytes": 2865,
+      "bytes": 2346,
       "suffix": ".ts",
       "group": "世界・場所",
       "role": "世界・場所に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7526,7 +7566,7 @@
     },
     {
       "path": "tests/language-packs.test.mjs",
-      "bytes": 2342,
+      "bytes": 2978,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7567,6 +7607,14 @@
     {
       "path": "tests/music.test.mjs",
       "bytes": 3843,
+      "suffix": ".mjs",
+      "group": "制作・運用",
+      "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
+      "genre": "operations"
+    },
+    {
+      "path": "tests/pack-boundary.test.mjs",
+      "bytes": 1340,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",

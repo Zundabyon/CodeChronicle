@@ -37,3 +37,15 @@ test('place concepts pick the same questions as the old id prefixes',()=>{
   assert.deepEqual(ids(questions.filter(q=>/^crud(-(create|read|update|delete))?$/.test(q.concept??'')&&!q.story)),ids(undersea),'undersea');
   assert.deepEqual(ids(questions.filter(q=>q.concept==='n-plus-one')),ids(questions.filter(q=>q.id.startsWith('clown-'))),'royal gate');
 });
+
+test('the sludge lord reviews the backend and only the chosen frontend',async()=>{
+  const {rangerBattles,drawSet}=await server.ssrLoadModule('/src/quests/rangerBattles.ts');
+  const byId=new Map(questions.map(q=>[q.id,q]));
+  assert.equal(rangerBattles.hedoro.set.length,12);
+  for(const track of ['react','vue'])for(let i=0;i<40;i++){
+    const drawn=drawSet(rangerBattles.hedoro,track).map(id=>byId.get(id));
+    assert.equal(drawn.length,7);
+    assert.ok(drawn.every(q=>!q.track||q.track===track),track);
+  }
+  for(const [id,battle] of Object.entries(rangerBattles))assert.ok(battle.set.length>=battle.count&&battle.hint,id);
+});

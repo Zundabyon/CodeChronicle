@@ -1,5 +1,6 @@
 // HTTP API（つなぎこみ） の言語パック（docs/architecture/language-packs.md）。
 import type { Question } from '../../content';
+import { tagPack } from '../classify';
 import { coreQuestions } from './coreQuestions';
 import { moreQuestions } from './moreQuestions';
 import { fillQuestions } from './fillQuestions';
@@ -14,7 +15,7 @@ import { battleQuestionsMoreAdvancedReasons } from './battleQuestionsMoreAdvance
 import { battleQuestionsMoreBeginnerReasons } from './battleQuestionsMoreBeginner';
 import { battleQuestionsMoreIntermediateReasons } from './battleQuestionsMoreIntermediate';
 
-export const questions: Question[] = [
+export const questions: Question[] = tagPack('http-api', [
   ...coreQuestions,
   ...moreQuestions,
   ...fillQuestions,
@@ -23,7 +24,7 @@ export const questions: Question[] = [
   ...battleQuestionsCore,
   ...battleQuestionsMoreIntermediate,
   ...battleQuestionsMoreBeginner,
-];
+]);
 
 // Wrong-choice reasons, matched by exact option text.
 export const reasons: Record<string, Record<string, string>> = {
