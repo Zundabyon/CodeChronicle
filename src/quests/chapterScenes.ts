@@ -264,7 +264,28 @@ export const villagerTalk:Record<string,string[][]>={
 // 住人は魔物ではない。待たされ続けて疲れ切った人々で、戦って正気に戻す（世界の規則：人を魔物に変えるのは魔王だけ）。
 const clown=(pose:string)=>(text:string):StoryLine=>({speaker:'道化師エヌコイールイーチ',face:'clown',standing:'clown-'+pose,text});
 const keeper=say('隠れ茶屋の女主人 ミーナ','👩');
-export const royalGateArrival:StoryLine[]=fx({art:'chapter-four/gate-queue'},[
+// 新大陸に足を踏み入れた瞬間、四天王・機巧侍ステータス（仮、権限）が地面を割って現れる。圧倒的な強さだけ見せて去る顔見せ（戦闘は後の章）。
+const samurai=say('機巧侍ステータス','🤖');
+const samuraiLanding:StoryLine[]=[
+  narrator('浜辺から、新大陸の土を一歩踏んだ。その瞬間――'),
+  {...narrator('ズガアアアアアン！！ 足元の大地が、真っ二つに裂けた！'),shake:true},
+  {...narrator('裂け目の底から、鋼の侍がせり上がってくる。鎧の継ぎ目に、三桁の数字が赤く走った。兜の前立てに刻まれた文字は「403」。'),shake:true},
+  samurai('……200。'),
+  hero('な、なんだ!? 魔物……いや、からくり人形か！？'),
+  samurai('我が名を問うか。……404 NOT FOUND。名など、とうに見つからぬ。'),
+  samurai('されど人は、拙者をこう呼ぶ。魔王軍四天王が一人、権限を司る者――機巧侍ステータス。'),
+  hero('四天王……！ ここで止める！'),
+  {...narrator('剣を抜いて斬りかかる。だが刃は、侍の鎧に触れる手前で、見えない壁に弾かれた。'),shake:true},
+  samurai('403 FORBIDDEN〈禁ジラレシ門〉。貴様に、拙者を斬る権限はない。'),
+  {...narrator('侍の刀が、ほんのわずかに動いた。次の瞬間、衝撃が走り、主人公は砂の上を転がっていた。'),shake:true},
+  hero('ぐっ……！ 見えなかった……。一太刀も、届かない……。'),
+  samurai('401……名乗りもせぬ旅人に、拙者の刃を抜く価値はなし。いまの一振りは、鞘のままよ。'),
+  samurai('この国の門はすべて、拙者が「通してよい者」を決めておる。己が何者か示せるようになったら、また来るがよい。'),
+  samurai('……301。拙者は、恒久的に移動する。'),
+  {...narrator('侍は裂け目へ身を沈めた。大地が軋みながら閉じ、あとには一本の線だけが残った。'),shake:true},
+  hero('……あれが、四天王。今の俺じゃ、まるで歯が立たない。……強くなる。もっと、もっと知識を取り戻して。'),
+];
+export const royalGateArrival:StoryLine[]=[...samuraiLanding,...fx({art:'chapter-four/gate-queue'},[
   narrator('浜辺から街道を東へ。やがて、高い城壁に囲まれた大きな街が見えてきた。商業王国の王都だ。'),
   narrator('門前町の通りは、ひどく寂れていた。店の戸は閉ざされ、壁には「知識を持つ者を差し出せ」という手配書が何枚も貼られている。'),
   narrator('城門の前には、うつろな目をした人々の長い行列。誰も口をきかず、ただ、のろのろと前へ詰めていく。'),
@@ -272,7 +293,7 @@ export const royalGateArrival:StoryLine[]=fx({art:'chapter-four/gate-queue'},[
   hero('一人呼ぶたびに、名簿を取りに走ってる……？ あれじゃ、百人並べば百回往復だ。'),
   narrator('行列からはぐれた人々が、ふらふらとこちらへ向かってくる。待たされ続けて、自分が何を待っていたのかも分からなくなっているようだ。'),
   hero('……魔物じゃない。この街の人たちだ。目を覚まさせないと。'),
-]);
+])];
 export const royalGateHaven:StoryLine[]=[
   keeper('……しっ。灯りを落としな。表の通りは、道化の「ご案内」がうるさくてかなわないからね。'),
   keeper('ふうん……潮の匂いがする。海の下の古道を抜けてきたって顔だ。物好きだねえ、あの道を歩いてくるなんて。'),
