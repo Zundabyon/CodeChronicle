@@ -4,16 +4,17 @@
 
 ## 読む場所・登録先
 
-- `src/content.ts`: Question型、基本問題、最終的なquestions配列。
-- `src/moreQuestions.ts`: 追加の4択とCLI。
-- `src/beginnerQuestions.ts`: コードなしの共通知識。既存の内容を踏まえて使う。
-- `src/fillQuestions.ts`: コード穴埋め。
+問題は言語パックに置く（[言語パック設計](../../../../docs/architecture/language-packs.md)、手順は `/language-pack`）。
+
+- `src/content.ts`: Question型と、全パックをまとめたquestions配列。
+- `src/packs/<パック>/`: 問題の置き場所。パックは `laravel`（裏側）、`react`・`vue`（画面側）、`laravel-inertia`・`http-api`（つなぎこみ）。同じ名前のファイル（`moreQuestions.ts`：追加の4択とCLI、`fillQuestions.ts`：コード穴埋め、`laravel/beginnerQuestions.ts`：コードなしの共通知識 など）がパックごとにある。
+- `src/packs/<パック>/index.ts`: パックの `questions` と `reasons`。ボス用の問題と概念は `tagPack` の `story`、ダンジョンの概念は `lesson` で付ける。
 - `src/questionSelection.ts`: 通常戦の抽選・入力採点。
-- `src/bossBattle.ts`、`src/App.tsx`: ボスCLIと復習の採点・表示。
+- `src/packs/laravel/guardianStages.ts`、`src/bossBattle.ts`、`src/App.tsx`: 守護者のCLIと復習の採点・表示。
 - `src/bookQuestions.ts`: 問題そのものではなく本との対応。関連づけが必要な依頼で使う。
 - `tests/world.test.mjs`、`tests/expansion-integration.test.mjs`、`tests/quests.test.mjs`: 形式、分布、既存参照の検証。
 
-新しいファイルへ分ける場合は、型だけのimportを使い、content.tsのquestionsへimportと展開を追加する。
+新しいファイルへ分ける場合は、型だけのimportを使い、そのパックの `index.ts` の questions へimportと展開を追加する。
 ファイルを作るだけでは出題されない。idは全体で一意、既存IDは保持する。
 
 ## 共通フィールドと学習設定
@@ -21,12 +22,12 @@
 必須: `id`, `difficulty`, `topic`, `kind`, `prompt`, `reveal`, `explanation`。
 difficultyは `beginner | intermediate | advanced`。
 topicは `frontend | laravel | connection` のみ。
-trackは `react | vue`。省略すると両トラックで対象になる。
-inertiaはtrueでInertia環境、falseでAPI環境、省略すると両環境で対象になる。
+置いたパックが出題の範囲を決める（`activePacks`：裏側＋選んだ画面側＋そのつなぎ方。画面側「なし」なら裏側だけ）。topic・track・inertia はパックと一致させる（`tests/language-packs.test.mjs` が確かめる）。
+trackは `react | vue`。inertiaはtrueでInertia環境、falseでAPI環境。
 React固有・Vue固有の問題には対応するtrackを設定する。接続方式固有の問題にはinertiaを設定する。
 PHPは現在独立topicではない。PHP専用の表示や出題カテゴリを追加する依頼は、別途型・フィルタ・表示の変更範囲を整理する。
 
-通常戦では難易度・track・inertiaで絞り、CLIを除外する。基本の形式比率は4択:穴埋め選択:穴埋め入力 = 2:1:1。
+通常戦では難易度と使うパックで絞り、CLIを除外する。基本の形式比率は4択:穴埋め選択:穴埋め入力 = 2:1:1。
 未回答を優先し、全問回答後は直前の問題を避ける。形式別の問題数の比率がそのまま抽選比率になるわけではない。
 
 ## 形式ごとの契約

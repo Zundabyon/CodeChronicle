@@ -18,6 +18,7 @@
 - ClaudeからCodexへの画像依頼・質問・成果物返却: `/agent-coordination`
 - ゲーム画像の生成・編集・品質確認: `/game-art`
 - 学習問題の作成・追加・改善・レビュー: `/question-author`
+- 言語パック（言語・フレームワークごとの学習の中身）の追加・変更: `/language-pack`
 - コード変更の独立レビュー・相互検証: `/code-review`
 - 企画・物語・学習・UIの壁打ち（円卓＋先生＋作中人物）: `/roundtable`
 - 円卓＋登場人物で会話形式に議論し、会話ログを残して裏会議にも落とし込む: `/cast-roundtable`

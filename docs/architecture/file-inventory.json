@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / 709a0c5 + current working tree",
+  "snapshot": "2026-12-05 / 423da33 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 728,
+  "count": 729,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -23,7 +23,7 @@
     "作問の仕組み": 5,
     "保存・復元": 4,
     "公開": 1,
-    "制作・運用": 130,
+    "制作・運用": 131,
     "動き・演出": 8,
     "図書館": 5,
     "地図・移動": 3,
@@ -88,7 +88,7 @@
     "operations": {
       "label": "制作・運用",
       "guide": "docs/production/operations.md",
-      "count": 160
+      "count": 161
     }
   },
   "files": [
@@ -102,7 +102,7 @@
     },
     {
       "path": ".agents/skills/cast-roundtable/SKILL.md",
-      "bytes": 7616,
+      "bytes": 7897,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -126,7 +126,7 @@
     },
     {
       "path": ".agents/skills/game-art/SKILL.md",
-      "bytes": 5219,
+      "bytes": 5425,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -141,8 +141,16 @@
       "genre": "operations"
     },
     {
+      "path": ".agents/skills/language-pack/SKILL.md",
+      "bytes": 4223,
+      "suffix": ".md",
+      "group": "制作・運用",
+      "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
+      "genre": "operations"
+    },
+    {
       "path": ".agents/skills/project-guide/SKILL.md",
-      "bytes": 2336,
+      "bytes": 2567,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -174,7 +182,7 @@
     },
     {
       "path": ".agents/skills/question-author/references/question-formats.md",
-      "bytes": 5277,
+      "bytes": 6050,
       "suffix": ".md",
       "group": "作問の仕組み",
       "role": "4形式の契約、フィルタ、CLIの別判定、登録先とテスト制約をまとめる。",
@@ -254,7 +262,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 3597,
+      "bytes": 3711,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
