@@ -5,6 +5,7 @@ import { tablets } from '../packs/laravel/tablets';
 const L=(title:string,...lines:string[]):DungeonLesson=>({title,lines});
 // Signboards belong to the world; tablets come from the backend pack (docs/architecture/language-packs.md).
 // shortcut: the only backend pack is laravel; take its tablets from the learning settings when a second one arrives.
+const tabletPack='laravel';
 export const dungeonLessons:Record<string,DungeonLesson>={
   ...tablets,
   // 調べられる立て看板（タイトルが会話の話者になる）
@@ -26,8 +27,8 @@ export const dungeonLessons:Record<string,DungeonLesson>={
 export const lessonReadId=(id:string)=>'lesson:'+id;
 export const isLessonRead=(readBooks:string[],id:string)=>readBooks.includes(lessonReadId(id));
 export const lessonReadIds=()=>Object.keys(dungeonLessons).map(lessonReadId);
-// Every tablet comes with a diagram (public/lessons/<id>-960x600.png) and can be reread in the gallery.
-export const lessonImage=(id:string)=>/^([rcud]-|undersea-review-)/.test(id)&&dungeonLessons[id]?`lessons/${id}-960x600.png`:undefined;
+// Every tablet comes with a diagram (public/lessons/<pack>/<id>-960x600.png) and can be reread in the gallery.
+export const lessonImage=(id:string)=>/^([rcud]-|undersea-review-)/.test(id)&&dungeonLessons[id]?`lessons/${tabletPack}/${id}-960x600.png`:undefined;
 export const galleryGroups:[string,string[]][]=[['読解の書庫','r-'],['創生の工房','c-'],['改変の回廊','u-'],['忘却の墓所','d-'],['海底の古道','undersea-review-']]
   .map(([name,prefix])=>[name,Object.keys(dungeonLessons).filter(id=>id.startsWith(prefix))]);
 export const galleryLessons=galleryGroups.flatMap(([,ids])=>ids);

@@ -64,3 +64,11 @@ test('a backend-only learner meets only backend questions, and each setting keep
     assert.deepEqual(ids(questions.filter(q=>packs.includes(q.pack))),ids(questions.filter(legacy)),`${track}/${inertia}`);
   }
 });
+
+test('every tablet image lives under its pack and exists',async()=>{
+  const fs=await import('node:fs');
+  const {dungeonLessons,lessonImage}=await server.ssrLoadModule('/src/world/dungeonLessons.ts');
+  const images=Object.keys(dungeonLessons).map(lessonImage).filter(Boolean);
+  assert.equal(images.length,66);
+  for(const image of images){assert.match(image,/^lessons\/laravel\//);assert.ok(fs.existsSync('public/'+image),image);}
+});

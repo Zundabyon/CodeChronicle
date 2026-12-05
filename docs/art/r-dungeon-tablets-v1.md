@@ -4,7 +4,7 @@
 |---|---|
 | 日付・対象・結果 | 2026-11-20。第二章Readの15枚を単体画像として採用 |
 | 使った仕様 | `.agents/skills/game-art/SKILL.md`、`docs/art-direction.md`、`docs/production/uses/backgrounds.md`、派遣依頼、`src/world/dungeonLessons.ts` の該当title/lines（同日読取） |
-| 入力 | `public/lessons/undersea-review-read-960x600.png` をview_imageで目視参照。`docs/art/undersea-review-tablets-v1.md` を形式参照。画像はimagegenの画像入力には渡していない |
+| 入力 | `public/lessons/laravel/undersea-review-read-960x600.png` をview_imageで目視参照。`docs/art/undersea-review-tablets-v1.md` を形式参照。画像はimagegenの画像入力には渡していない |
 | 制作方法 | 組み込み `image_gen.imagegen`、1場面1呼出し、`transparent_background:false`。API/CLI課金経路なし。プロンプトで8:5と納品寸法を要求、原画をsipsで960×600へ縮小 |
 | 成果物 | 下表の15PNG。各枚独立1場面、不透明。原画はツール保存先に保持 |
 | 実測・登録 | 全15枚960×600、RGB、alphaなし。cropなし。anchor登録対象外。src登録とHTML本文はClaude担当 |
@@ -116,21 +116,21 @@ Three misconception/correct pairs red cross left green check right. Row1 wrong G
 
 | ID | 保存先 | 実寸・alpha | 原画 | 採否 |
 |---|---|---|---|---|
-| r-required-1 | `public/lessons/r-required-1-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-2ce7fdc3-023f-4cc8-9a96-e3a2467fd9cd.png` | 採用 |
-| r-detail-1-a | `public/lessons/r-detail-1-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-8b0b578b-ef5d-49fa-90fc-4d1649cd311c.png` | 採用 |
-| r-detail-1-b | `public/lessons/r-detail-1-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-36f5d57a-380e-4b0f-b4f5-7e0fad30cec0.png` | 採用 |
-| r-required-2 | `public/lessons/r-required-2-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-180319c5-aa12-4d23-b390-d97c23aded3d.png` | 採用 |
-| r-detail-2-a | `public/lessons/r-detail-2-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-96aa846b-ca58-431f-8503-89dcc8a6f56a.png` | 採用 |
-| r-detail-2-b | `public/lessons/r-detail-2-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-aebe13a2-da48-4f98-98e7-70d7b6851020.png` | 採用 |
-| r-required-3 | `public/lessons/r-required-3-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-423f5ba4-b0a4-4748-b1ed-f52ce9bb510d.png` | 採用 |
-| r-detail-3-a | `public/lessons/r-detail-3-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-6030e227-a4ee-461a-9521-792b3e9e133b.png` | 採用 |
-| r-detail-3-b | `public/lessons/r-detail-3-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-8cadf87b-8d81-4924-be1b-15e64a542e5e.png` | 採用 |
-| r-required-4 | `public/lessons/r-required-4-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-1f1a4122-26b8-4e0c-b117-43b36578a2dc.png` | 採用 |
-| r-detail-4-a | `public/lessons/r-detail-4-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-cd7b6ef3-d8fd-4bb8-b3b7-3b902e0d2633.png` | 採用 |
-| r-detail-4-b | `public/lessons/r-detail-4-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-52a1b5c2-834f-4324-bd29-a62cd3c668cd.png` | 採用 |
-| r-required-5 | `public/lessons/r-required-5-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-9a6cd9a9-1dd4-4307-9a3e-ad850ae725aa.png` | 採用 |
-| r-detail-5-a | `public/lessons/r-detail-5-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-213b61e3-83cc-463d-8efc-4f617d5cccb3.png` | 採用 |
-| r-detail-5-b | `public/lessons/r-detail-5-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-4c7d6d61-7e3c-49a9-a8b9-d47d10ad0fe6.png` | 採用 |
+| r-required-1 | `public/lessons/laravel/r-required-1-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-2ce7fdc3-023f-4cc8-9a96-e3a2467fd9cd.png` | 採用 |
+| r-detail-1-a | `public/lessons/laravel/r-detail-1-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-8b0b578b-ef5d-49fa-90fc-4d1649cd311c.png` | 採用 |
+| r-detail-1-b | `public/lessons/laravel/r-detail-1-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-36f5d57a-380e-4b0f-b4f5-7e0fad30cec0.png` | 採用 |
+| r-required-2 | `public/lessons/laravel/r-required-2-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-180319c5-aa12-4d23-b390-d97c23aded3d.png` | 採用 |
+| r-detail-2-a | `public/lessons/laravel/r-detail-2-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-96aa846b-ca58-431f-8503-89dcc8a6f56a.png` | 採用 |
+| r-detail-2-b | `public/lessons/laravel/r-detail-2-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-aebe13a2-da48-4f98-98e7-70d7b6851020.png` | 採用 |
+| r-required-3 | `public/lessons/laravel/r-required-3-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-423f5ba4-b0a4-4748-b1ed-f52ce9bb510d.png` | 採用 |
+| r-detail-3-a | `public/lessons/laravel/r-detail-3-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-6030e227-a4ee-461a-9521-792b3e9e133b.png` | 採用 |
+| r-detail-3-b | `public/lessons/laravel/r-detail-3-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-8cadf87b-8d81-4924-be1b-15e64a542e5e.png` | 採用 |
+| r-required-4 | `public/lessons/laravel/r-required-4-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-1f1a4122-26b8-4e0c-b117-43b36578a2dc.png` | 採用 |
+| r-detail-4-a | `public/lessons/laravel/r-detail-4-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-cd7b6ef3-d8fd-4bb8-b3b7-3b902e0d2633.png` | 採用 |
+| r-detail-4-b | `public/lessons/laravel/r-detail-4-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-52a1b5c2-834f-4324-bd29-a62cd3c668cd.png` | 採用 |
+| r-required-5 | `public/lessons/laravel/r-required-5-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-9a6cd9a9-1dd4-4307-9a3e-ad850ae725aa.png` | 採用 |
+| r-detail-5-a | `public/lessons/laravel/r-detail-5-a-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-213b61e3-83cc-463d-8efc-4f617d5cccb3.png` | 採用 |
+| r-detail-5-b | `public/lessons/laravel/r-detail-5-b-960x600.png` | 960×600 / RGB / なし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-14e9-7d92-9446-31c46dad8329/exec-4c7d6d61-7e3c-49a9-a8b9-d47d10ad0fe6.png` | 採用 |
 
 全枚に `sips -z 600 960 <原画> --out public/lessons/<id>-960x600.png` を使用。原画の描き直しは組み込みimagegenで行い、文字の手描き合成や別生成経路は使用していない。
 
@@ -170,7 +170,7 @@ Three misconception/correct pairs red cross left green check right. Row1 wrong G
 
 ## 検査・引き継ぎ
 
-- `sips -g pixelWidth -g pixelHeight -g hasAlpha public/lessons/r-*-960x600.png`：15枚すべて960×600、hasAlpha:no。
+- `sips -g pixelWidth -g pixelHeight -g hasAlpha public/lessons/laravel/r-*-960x600.png`：15枚すべて960×600、hasAlpha:no。
 - `npm run check:art`：exit 0、PASS（実行時点242 PNG headers、84 asset references、14 terrain sets、10 warnings、0 errors）。共有作業場所なのでPNG総数は他担当分も含む実行時の値。
 - 10警告は既存原画の命名寸法4件、mountain/fieldBoundary/tree拡大3件、cactus/ruinsGate比率2件、ruinsGate空当たり判定1件。新規15枚の警告・エラーなし。
 - src・制作索引は編集していない。PC/スマホ実ゲームとギャラリーへの組み込み、HTML本文との実画面比較はClaude担当へ残す。画像単体の採用判断と統合後の採用判断は別。

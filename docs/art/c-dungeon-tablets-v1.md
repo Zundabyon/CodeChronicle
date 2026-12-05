@@ -4,7 +4,7 @@
 |---|---|
 | 日付・対象・結果 | 2026-11-20。第二章Createの15枚を画像単体で採用 |
 | 使った仕様 | `.agents/skills/game-art/SKILL.md`、`docs/art-direction.md`、`docs/production/uses/backgrounds.md`、imagegen Skill、今回の派遣依頼 |
-| 入力 | `src/world/dungeonLessons.ts` の対象15件のtitle/linesを2026-11-20に読んだ。`docs/art/undersea-review-tablets-v1.md` を参照し、`public/lessons/undersea-review-read-960x600.png` をview_imageで目視した。海底画像は生成への画像入力には渡していない |
+| 入力 | `src/world/dungeonLessons.ts` の対象15件のtitle/linesを2026-11-20に読んだ。`docs/art/undersea-review-tablets-v1.md` を参照し、`public/lessons/laravel/undersea-review-read-960x600.png` をview_imageで目視した。海底画像は生成への画像入力には渡していない |
 | 制作方法 | 組み込み `image_gen.imagegen`。新規は1場面1呼び出し、`transparent_background:false`。再生成と局所編集も同じ組み込みツール。API/CLI課金経路への切替なし。生成サイズはプロンプト指定、納品寸法は `sips -z 600 960 <原画> --out <納品先>` |
 | 成果物 | 下表の15PNGと本記録のみ。原画は組み込み出力先に保持 |
 | 実測・登録 | 全枚960×600、不透明PNG、alphaなし。cropなし。図解専用画像のためマップanchorなし。src登録は担当外 |
@@ -16,21 +16,21 @@
 
 | ID | 納品パス | 実測 | 最終原画 | 採否 |
 |---|---|---|---|---|
-| c-required-1 | `public/lessons/c-required-1-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-7f50a9d2-6924-4002-bfc6-77aeb8431063.png` | 採用 |
-| c-detail-1-a | `public/lessons/c-detail-1-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-2e1c22bb-492b-4cb8-bc97-72267f37a02f.png` | 採用 |
-| c-detail-1-b | `public/lessons/c-detail-1-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-34b1bb75-5a93-41ac-b0a6-9e6d3e13ef9d.png` | 採用 |
-| c-required-2 | `public/lessons/c-required-2-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-9ce17ac4-426d-4b59-b817-6b9e8c3073d8.png` | 採用 |
-| c-detail-2-a | `public/lessons/c-detail-2-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-f78b5a04-d724-4990-bb93-22b7918f40b2.png` | 採用 |
-| c-detail-2-b | `public/lessons/c-detail-2-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-a8de4e7d-9c02-4f02-b2b3-fc17dd0ae503.png` | 採用 |
-| c-required-3 | `public/lessons/c-required-3-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-e333935a-dbe4-4c56-8348-ba1afdf9595c.png` | 採用 |
-| c-detail-3-a | `public/lessons/c-detail-3-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-62fa1976-287e-4d0c-9ed0-eb162d2ad7cf.png` | 採用 |
-| c-detail-3-b | `public/lessons/c-detail-3-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-109b2061-a3be-4121-9c81-da04a3344820.png` | 採用 |
-| c-required-4 | `public/lessons/c-required-4-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-53ea161e-0ba6-4ea2-a98b-bb705e11bcda.png` | 採用 |
-| c-detail-4-a | `public/lessons/c-detail-4-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-b673e9f9-0ceb-4d7b-a139-6e042b3feef9.png` | 採用 |
-| c-detail-4-b | `public/lessons/c-detail-4-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-70bd457b-d785-4fa2-a5fe-4ddaa9163f9a.png` | 採用 |
-| c-required-5 | `public/lessons/c-required-5-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-41e7e698-afa9-4147-973a-cc75012a9ecc.png` | 採用 |
-| c-detail-5-a | `public/lessons/c-detail-5-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-41864574-f0cb-4fd1-9fde-23f2386dca9f.png` | 採用 |
-| c-detail-5-b | `public/lessons/c-detail-5-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-6ab492c9-2f39-4a97-871e-642d6095d6d3.png` | 採用 |
+| c-required-1 | `public/lessons/laravel/c-required-1-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-7f50a9d2-6924-4002-bfc6-77aeb8431063.png` | 採用 |
+| c-detail-1-a | `public/lessons/laravel/c-detail-1-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-2e1c22bb-492b-4cb8-bc97-72267f37a02f.png` | 採用 |
+| c-detail-1-b | `public/lessons/laravel/c-detail-1-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-34b1bb75-5a93-41ac-b0a6-9e6d3e13ef9d.png` | 採用 |
+| c-required-2 | `public/lessons/laravel/c-required-2-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-9ce17ac4-426d-4b59-b817-6b9e8c3073d8.png` | 採用 |
+| c-detail-2-a | `public/lessons/laravel/c-detail-2-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-f78b5a04-d724-4990-bb93-22b7918f40b2.png` | 採用 |
+| c-detail-2-b | `public/lessons/laravel/c-detail-2-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-a8de4e7d-9c02-4f02-b2b3-fc17dd0ae503.png` | 採用 |
+| c-required-3 | `public/lessons/laravel/c-required-3-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-e333935a-dbe4-4c56-8348-ba1afdf9595c.png` | 採用 |
+| c-detail-3-a | `public/lessons/laravel/c-detail-3-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-62fa1976-287e-4d0c-9ed0-eb162d2ad7cf.png` | 採用 |
+| c-detail-3-b | `public/lessons/laravel/c-detail-3-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-109b2061-a3be-4121-9c81-da04a3344820.png` | 採用 |
+| c-required-4 | `public/lessons/laravel/c-required-4-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-53ea161e-0ba6-4ea2-a98b-bb705e11bcda.png` | 採用 |
+| c-detail-4-a | `public/lessons/laravel/c-detail-4-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-b673e9f9-0ceb-4d7b-a139-6e042b3feef9.png` | 採用 |
+| c-detail-4-b | `public/lessons/laravel/c-detail-4-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-70bd457b-d785-4fa2-a5fe-4ddaa9163f9a.png` | 採用 |
+| c-required-5 | `public/lessons/laravel/c-required-5-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-41e7e698-afa9-4147-973a-cc75012a9ecc.png` | 採用 |
+| c-detail-5-a | `public/lessons/laravel/c-detail-5-a-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-41864574-f0cb-4fd1-9fde-23f2386dca9f.png` | 採用 |
+| c-detail-5-b | `public/lessons/laravel/c-detail-5-b-960x600.png` | 960×600 / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f93f-23b0-7121-a378-4421cda63fa0/exec-6ab492c9-2f39-4a97-871e-642d6095d6d3.png` | 採用 |
 
 ## 実際に使用したプロンプト
 
@@ -237,7 +237,7 @@ Subject: Four concise wrong-versus-right comparisons on one stone, left red X ri
 
 ## 検査・未実行範囲
 
-- `sips -g pixelWidth -g pixelHeight -g hasAlpha public/lessons/c-*-960x600.png`：15枚すべて960×600、hasAlpha:no。
+- `sips -g pixelWidth -g pixelHeight -g hasAlpha public/lessons/laravel/c-*-960x600.png`：15枚すべて960×600、hasAlpha:no。
 - `npm run check:art`：最終画像更新後exit 0、PASS。257 PNG headers、84 asset references、14 terrain sets、10 warnings、0 errors。並行作業中の共有ディレクトリなので全体PNG件数は実行時点の値。
 - 10警告は既存cactus/church/desert/ruins原画寸法、mountain/fieldBoundary/tree拡大、cactus/ruinsGate比率、ruinsGate当たり判定。今回15枚の警告・エラーなし。
 - src/、索引、他担当のファイルは編集していない。HTML本文、石板の登録とギャラリー、PC/スマホ実表示はClaudeへ引き継ぐ。

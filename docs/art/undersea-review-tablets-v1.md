@@ -6,7 +6,7 @@
 | 使った仕様 | `.agents/skills/game-art/SKILL.md`、`docs/art-direction.md`、`docs/production/uses/backgrounds.md`、今回の派遣依頼（960×600、不透明、短い英字コード語） |
 | 入力 | `public/maps/lesson-tablet-64.png` を石の質感、`public/maps/props/memory-door-v2.png` を石材・シアンの色味の目視参照に使用。両画像はview_imageで確認したが、imagegenへの画像入力には渡していない |
 | 制作方法 | 組み込み `image_gen.imagegen`、1場面につき1呼び出し、`transparent_background:false`。API/CLI課金経路への切替なし。生成サイズの直接パラメータは存在しないためプロンプトで指定し、納品寸法へmacOS sipsで縮小 |
-| 成果物 | `public/lessons/undersea-review-<id>-960x600.png`。個別の保存先と原画は下記 |
+| 成果物 | `public/lessons/laravel/undersea-review-<id>-960x600.png`。個別の保存先と原画は下記 |
 | 実測・登録 | 画像単体を納品。srcへの登録・HTML本文・石板パネルとギャラリー表示はClaude担当 |
 | 確認 | 原画と最終縮小画像を目視。寸法・alphaはsipsとPNGヘッダで検証。検査結果は下記 |
 | 採否の理由 | 青灰色の石板、海底の小装飾、シアンの図解、短いコード語の可読性を基準に判定 |
@@ -65,12 +65,12 @@ Subject: Delete. Left a record receipt with ID 3 Cid and house icon is visually 
 
 | ID | 保存先 | 実測 | 原画パス | 判定 |
 |---|---|---|---|---|
-| basics-ui | `public/lessons/undersea-review-basics-ui-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-763d50af-5166-4b1a-93c6-041302ddd950.png` | 採用 |
-| basics-server | `public/lessons/undersea-review-basics-server-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-f03aca63-fcc9-43d6-9fac-514d8f255758.png` | 採用 |
-| read | `public/lessons/undersea-review-read-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-31ee33d2-9520-4d13-b640-268357d9155a.png` | 採用 |
-| create | `public/lessons/undersea-review-create-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-c778d6c8-aa07-40b3-9425-6de9d839286a.png` | 採用 |
-| update | `public/lessons/undersea-review-update-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-fee414a3-9f59-40f6-bd0e-3964b0e1d9d6.png` | 採用 |
-| delete | `public/lessons/undersea-review-delete-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-74047971-ca4d-45c7-9b67-b462bf03412e.png` | 採用 |
+| basics-ui | `public/lessons/laravel/undersea-review-basics-ui-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-763d50af-5166-4b1a-93c6-041302ddd950.png` | 採用 |
+| basics-server | `public/lessons/laravel/undersea-review-basics-server-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-f03aca63-fcc9-43d6-9fac-514d8f255758.png` | 採用 |
+| read | `public/lessons/laravel/undersea-review-read-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-31ee33d2-9520-4d13-b640-268357d9155a.png` | 採用 |
+| create | `public/lessons/laravel/undersea-review-create-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-c778d6c8-aa07-40b3-9425-6de9d839286a.png` | 採用 |
+| update | `public/lessons/laravel/undersea-review-update-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-fee414a3-9f59-40f6-bd0e-3964b0e1d9d6.png` | 採用 |
+| delete | `public/lessons/laravel/undersea-review-delete-960x600.png` | 960×600 / RGB / alphaなし | `/Users/ogasawarayuki/.codex/generated_images/01a1f92b-14e1-7d33-b7da-1636007bd989/exec-74047971-ca4d-45c7-9b67-b462bf03412e.png` | 採用 |
 
 ## 目視確認
 
