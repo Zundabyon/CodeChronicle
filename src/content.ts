@@ -1,3 +1,4 @@
+import { withPack, type PackId, type ConceptId } from './packs/classify';
 import { memoryEnemyCopies, memoryEnemyInstanceId } from './world/memoryEnemyIdentity';
 import { resourceQuestions } from './resourceQuestions';
 import { rangerBattleQuestions } from './rangerBattleQuestions';
@@ -28,6 +29,11 @@ export type Question = {
   difficulty: Difficulty;
   topic: 'frontend' | 'laravel' | 'connection';
   track?: Track;
+  /** Language pack (docs/architecture/language-packs.md); filled in by withPack. */
+  pack?: PackId;
+  concept?: ConceptId;
+  /** Drawn only by its story boss battle. */
+  story?: boolean;
   inertia?: boolean;
   kind: 'choice' | 'cli' | 'fill-choice' | 'fill-input';
   filename?: string;
@@ -43,7 +49,7 @@ export type Question = {
 const choice = (id: string, difficulty: Difficulty, topic: Question['topic'], prompt: string, options: [string,string,string,string], answer: number, explanation: string, extra: Partial<Question> = {}): Question => ({ id, difficulty, topic, kind: 'choice', prompt, options, answer, reveal: options[answer], explanation, ...extra });
 const cli = (id: string, difficulty: Difficulty, topic: Question['topic'], prompt: string, accepted: string[], explanation: string, extra: Partial<Question> = {}): Question => ({ id, difficulty, topic, kind: 'cli', prompt, accepted, reveal: accepted[0], explanation, ...extra });
 
-export const questions: Question[] = [
+const rawQuestions: Question[] = [
   choice('r-b-1','beginner','frontend','Reactで画面の一部分を再利用する単位は？',['コンポーネント','マイグレーション','ルート','ミドルウェア'],0,'ReactのUIはコンポーネントを組み合わせて作ります。',{track:'react'}),
   choice('r-b-2','beginner','frontend','親コンポーネントから子に渡す値は？',['state','props','route','migration'],1,'propsは親から子に渡す読み取り専用の入力です。',{track:'react'}),
   choice('r-b-3','beginner','frontend','画面内で変化し、再描画に使う値は？',['props','state','controller','schema'],1,'stateが変わると、Reactは必要な表示を更新します。',{track:'react'}),
@@ -114,6 +120,7 @@ export const questions: Question[] = [
   ...clownBattleQuestions,
   ...samuraiBattleQuestions,
 ];
+export const questions: Question[] = rawQuestions.map(withPack);
 
 export const difficultyLabel: Record<Difficulty, string> = { beginner: '初級', intermediate: '中級', advanced: '上級' };
 export const areaLabel: Record<Area, string> = { crudCreate:'創生の工房', crudRead:'読解の書庫', crudUpdate:'改変の回廊', crudDelete:'忘却の墓所', town: '黎明の町', village:'石灯の村', undersea:'海底の古道', royalGate:'王都の関所街', field: '風渡りの平原', dungeon: '忘却の遺跡', home:'旅人の家', elderHouse:'村長の家', scholarHouse:'西棟 1階・JavaScript', librarySecondFloor:'西棟 2階・TypeScript', libraryThirdFloor:'西棟 3階・React', libraryFourthFloor:'西棟 4階・Vue', backendLibrary:'東棟 1階・PHP', backendSecondFloor:'東棟 2階・Laravel', childHouse:'町の子の家', guestHouse:'旅籠', weaponShop:'武器屋', armorShop:'防具屋', itemShop:'道具屋' };

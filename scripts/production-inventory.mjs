@@ -35,6 +35,7 @@ function classify(path){
   if(path.startsWith('migrations/'))return 'persistence';
   if(path.startsWith('src/audio/'))return 'presentation';
   if(path.startsWith('src/motion/'))return 'motion';
+  if(path.startsWith('src/packs/'))return 'learning';
   if(path.startsWith('src/dev/'))return 'operations';
   if(path.startsWith('src/world/'))return /memoryEnemy(Art|Identity)\.ts$/.test(path)?'characters':'world';
   if(path.startsWith('src/quests/'))return /\/(chapterTwoLessons|memoryBattleQuestion|QuestStudyPanel|studyTypes)\./.test(path)?'learning':/\/persistence\./.test(path)?'persistence':'narrative';
