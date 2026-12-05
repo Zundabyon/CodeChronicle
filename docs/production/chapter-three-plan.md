@@ -103,6 +103,6 @@
 
 - クエスト `royal-gate-intro`（`src/quests/definitions.ts`）：海底の古道の浜辺の看板の脇から街道へ→王都の関所街に着く（到着の場面）→隠れ茶屋の女主人ミーナと話す→城門の道化師を倒す。第三章本編（職人の町）は未実装なので、到着の場面で「先に第四章の導入を遊べます」と明記している。
 - マップ：エリア `royalGate`（`src/world/royalGate.ts`、盤面は [chapter-four-gate-layout.json](chapter-four-gate-layout.json)、設計は [chapter-four-gate-design.md](chapter-four-gate-design.md)）。疲れ切った住人12体は町の人の絵を灰色にして使い回し、勝つと「正気に戻り、その場に座り込んだ」。問題は 1対多/N+1 の `clown-*` から半分。
-- 道化師戦：`rangerBattles.clown`（`src/clownBattleQuestions.ts` の12問から7問）。台詞は `chapterScenes.ts` の royalGate*/clown*。
+- 道化師戦：`rangerBattles.clown`（`src/packs/laravel/clownBattleQuestions.ts` の12問から7問）。台詞は `chapterScenes.ts` の royalGate*/clown*。
 - 進行判定の共通化：`questPhase`（`src/quests/definitions.ts`）。第二章もこれで判定する。
 - 未実装：王城（制作中の看板）、仮面卿、第四章本編、職人の町（第三章本編）。道化師専用BGM（今はグラフィウスの曲）。

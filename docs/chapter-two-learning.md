@@ -6,7 +6,7 @@
 
 ## 進行（quest `village-ledger`）
 
-第一章クリア後、記録係オルから開始。step順は [definitions.ts](../src/quests/definitions.ts) と [chapterTwoLessons.ts](../src/quests/chapterTwoLessons.ts)。
+第一章クリア後、記録係オルから開始。step順は [definitions.ts](../src/quests/definitions.ts) と [chapterTwoLessons.ts](../src/packs/laravel/chapterTwoLessons.ts)。
 
 1. `visit-village`：村でオルに話すと襲撃の場面（`chapterTwoAttack`）。
 2. `find-copy`：忘却の遺跡の宝箱 `dungeon:19,5` で名簿の控えを見つける。
@@ -60,7 +60,7 @@
 
 ## レンジャー戦・グラフィウス戦
 
-定義は [rangerBattles.ts](../src/quests/rangerBattles.ts)、問題は [rangerBattleQuestions.ts](../src/rangerBattleQuestions.ts)、戦闘処理は [App.tsx](../src/App.tsx)。
+定義は [rangerBattles.ts](../src/quests/rangerBattles.ts)、問題は [rangerBattleQuestions.ts](../src/packs/laravel/rangerBattleQuestions.ts)、戦闘処理は [App.tsx](../src/App.tsx)。
 
 | 戦い | 相手 | 題材（名簿以外の村の記録） | 問題の候補 | 1回の出題 |
 | --- | --- | --- | --- | --- |
@@ -105,9 +105,9 @@
 
 - [definitions.ts](../src/quests/definitions.ts)：章のstep、幕の判定、村の会話と敵の表示。
 - [chapterScenes.ts](../src/quests/chapterScenes.ts)：台本（冒頭・襲撃・戦闘前後・結末・村の会話）と戦闘step。
-- [chapterTwoLessons.ts](../src/quests/chapterTwoLessons.ts)：ダンジョンの実習step・祭壇・操作前後の表。
-- [resourceQuestions.ts](../src/resourceQuestions.ts)、[chapterTwoQuestions.ts](../src/chapterTwoQuestions.ts)：ダンジョンの問題。基本4問は beginnerQuestions.ts。
-- [rangerBattles.ts](../src/quests/rangerBattles.ts)、[rangerBattleQuestions.ts](../src/rangerBattleQuestions.ts)：レンジャー戦・グラフィウス戦。
+- [chapterTwoLessons.ts](../src/packs/laravel/chapterTwoLessons.ts)：ダンジョンの実習step・祭壇・操作前後の表。
+- [resourceQuestions.ts](../src/packs/laravel/resourceQuestions.ts)、[chapterTwoQuestions.ts](../src/packs/laravel/chapterTwoQuestions.ts)：ダンジョンの問題。基本4問は beginnerQuestions.ts。
+- [rangerBattles.ts](../src/quests/rangerBattles.ts)、[rangerBattleQuestions.ts](../src/packs/laravel/rangerBattleQuestions.ts)：レンジャー戦・グラフィウス戦。
 - [memoryDungeons.ts](../src/world/memoryDungeons.ts)、[memoryDungeonLayouts.ts](../src/world/memoryDungeonLayouts.ts)、[memoryDungeonMaps.ts](../src/world/memoryDungeonMaps.ts)：ダンジョンの情報・v3盤面・マップ化。
 - [dungeonLessons.ts](../src/world/dungeonLessons.ts)：解説の本文。
 - [memoryGates.ts](../src/quests/memoryGates.ts)：扉の開閉、帰還点の行き先、旧座標の復帰。
