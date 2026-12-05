@@ -71,6 +71,8 @@ type Props = {
   onBestiary: () => void;
   onGallery: () => void;
   goldenEnemies?: ReadonlySet<string>;
+  /** Review items in the packs the learner studies now. */
+  reviewCount?: number;
   bestiaryOwned?: boolean;
   onSfx: () => void;
   onBgm: () => void;
@@ -114,7 +116,7 @@ function FieldMiniMap({position,onOpen}:{position:Point;onOpen:()=>void}) {
   </HudPanel>;
 }
 
-export function WorldScene({goldenEnemies,onGallery,onFlags,onBestiary,bestiaryOwned=false,onSfx,onBgm,onWarp,save,recovery,levelUp,chestReward,enemyPositions,knightVisible=true,mayorRushedIn=false,villageAct=-1,menu,onMenu,onTile,onGuide,onMap,onChurch,onInventory,onSettings,onSound,onQuit,muted,walking,facing={x:0,y:1},objectiveOverride,nearbyHint,notices}:Props) {
+export function WorldScene({reviewCount,goldenEnemies,onGallery,onFlags,onBestiary,bestiaryOwned=false,onSfx,onBgm,onWarp,save,recovery,levelUp,chestReward,enemyPositions,knightVisible=true,mayorRushedIn=false,villageAct=-1,menu,onMenu,onTile,onGuide,onMap,onChurch,onInventory,onSettings,onSound,onQuit,muted,walking,facing={x:0,y:1},objectiveOverride,nearbyHint,notices}:Props) {
   const textureId = `terrain-${useId().replace(/:/g, '')}`;
   const map=worldMaps[save.area];
   const openedChest=chestReward&&map.events.find(event=>event.action.kind==='chest'&&event.action.id===chestReward.id);
@@ -261,7 +263,7 @@ export function WorldScene({goldenEnemies,onGallery,onFlags,onBestiary,bestiaryO
         <p>武器　{items[save.equipment.weapon].name}</p>
         <p>防具　{items[save.equipment.armor].name}</p>
         <p>学習　{save.track==='react'?'React':save.track==='vue'?'Vue':'Laravelのみ'} / {difficultyLabel[save.difficulty]}</p>
-        <p>正解　{save.correct} / {save.total}　復習　{save.wrong.length}</p>
+        <p>正解　{save.correct} / {save.total}　復習　{reviewCount??save.wrong.length}</p>
         <button onClick={()=>onMenu('command')}>◀ もどる</button>
       </div>}
       {menu==='quest'&&<div className="world-menu-detail">
