@@ -1,8 +1,8 @@
 import type { Difficulty, Question } from '../content';
 import { selectQuestion } from '../questionSelection';
-import { activePacks, type ConceptId, type Frontend } from '../packs/classify';
+import { activePacks, type Backend, type ConceptId, type Frontend } from '../packs/classify';
 
-type Learning={difficulty:Difficulty;track:Frontend;inertia:boolean;answered:string[]};
+type Learning={difficulty:Difficulty;backend?:Backend;track:Frontend;inertia:boolean;answered:string[]};
 const operations:Record<string,ConceptId>={c:'crud-create',r:'crud-read',u:'crud-update',d:'crud-delete'};
 // Theme questions take up to half of the draws; a small theme pool gives the general pool more turns.
 const FULL_THEME_POOL=16;

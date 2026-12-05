@@ -53,6 +53,8 @@ export function validateSave<T extends Shape>(value:unknown,defaults:T):{save:T|
   // Version 4 lets the frontend be 'none' (language packs); older builds refuse it instead of turning it back into React.
   save.version=4;
   if(!['react','vue','none'].includes(String(save.track))){save.track='react';fix('学習コース');}
+  // Saves from before backend packs studied Laravel.
+  if(save.backend===undefined)save.backend='laravel';else if(!['laravel','rails'].includes(String(save.backend))){save.backend='laravel';fix('学習コース');}
   if(!['beginner','intermediate','advanced'].includes(String(save.difficulty))){save.difficulty='beginner';fix('難易度');}
   save.story=migrateStoryStage(value.story);
   if(value.story!==undefined&&save.story!==value.story)fix('物語の進行');

@@ -13,7 +13,7 @@ export type Area = 'crudCreate' | 'crudRead' | 'crudUpdate' | 'crudDelete' | 'to
 export type Question = {
   id: string;
   difficulty: Difficulty;
-  topic: 'frontend' | 'laravel' | 'connection';
+  topic: 'frontend' | 'laravel' | 'rails' | 'connection';
   track?: Track;
   /** Language pack (docs/architecture/language-packs.md); filled in by withPack. */
   pack?: PackId;

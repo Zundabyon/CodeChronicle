@@ -15,7 +15,7 @@ type Props = {
 
 const formatLabels:Record<Question['kind'],string>={choice:'4択',cli:'CLI入力','fill-choice':'穴埋め選択','fill-input':'穴埋め入力'};
 const subjectOf=(q:Question)=>q.topic==='frontend'?q.track??'common':q.topic;
-const subjectLabels:Record<string,string>={react:'React',vue:'Vue',common:'共通の基礎',laravel:'Laravel',connection:'画面とサーバの連携'};
+const subjectLabels:Record<string,string>={react:'React',vue:'Vue',common:'共通の基礎',laravel:'Laravel',rails:'Rails',connection:'画面とサーバの連携'};
 export function ReviewRoom({ questionBank=allQuestions, questions, onStart, onLeave, onStartCourse, courseResult, schedule }: Props) {
   const [subject,setSubject]=useState('all'),[difficulty,setDifficulty]=useState('all'),[format,setFormat]=useState('all');
   const filtered=questions.filter(q=>(subject==='all'||subjectOf(q)===subject)&&(difficulty==='all'||q.difficulty===difficulty)&&(format==='all'||q.kind===format));

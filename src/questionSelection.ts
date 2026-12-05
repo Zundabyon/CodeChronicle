@@ -1,7 +1,7 @@
 import type { Difficulty, Question } from './content';
-import { activePacks, type Frontend } from './packs/classify';
+import { activePacks, type Backend, type Frontend } from './packs/classify';
 
-type Learning = { difficulty: Difficulty; track: Frontend; inertia: boolean; answered: string[] };
+type Learning = { difficulty: Difficulty; backend?: Backend; track: Frontend; inertia: boolean; answered: string[] };
 export const isChoiceQuestion = (q: Question) => q.kind === 'choice' || q.kind === 'fill-choice';
 export const isFillQuestion = (q: Question) => q.kind === 'fill-choice' || q.kind === 'fill-input';
 export function inputIsCorrect(q: Question, input: string): boolean {

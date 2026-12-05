@@ -1,7 +1,7 @@
 import { questions as bundledQuestions, type Question } from './content';
 import type { LearningRecords } from './learningRecords';
 import './learningRecords.css';
-const topicLabel=(id:string,questions:Question[])=>{const q=questions.find(q=>q.id===id);return !q?'門の復旧':q.topic==='frontend'?q.track==='react'?'React':q.track==='vue'?'Vue':'共通の基礎':q.topic==='laravel'?'Laravel':'画面とサーバの連携';};
+const topicLabel=(id:string,questions:Question[])=>{const q=questions.find(q=>q.id===id);return !q?'門の復旧':q.topic==='frontend'?q.track==='react'?'React':q.track==='vue'?'Vue':'共通の基礎':q.topic==='laravel'?'Laravel':q.topic==='rails'?'Rails':'画面とサーバの連携';};
 export function LearningRecordPanel({records,questionBank=bundledQuestions}:{records:LearningRecords;questionBank?:Question[]}) {
   const questions=questionBank;
   const entries=Object.entries(records).sort((a,b)=>b[1].lastAnsweredAt-a[1].lastAnsweredAt);

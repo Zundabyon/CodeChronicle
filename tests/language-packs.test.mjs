@@ -6,19 +6,20 @@ import {createServer} from 'vite';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
 after(()=>server.close());
 const {questions}=await server.ssrLoadModule('/src/content.ts');
-const packs=['laravel','react','vue','laravel-inertia','http-api'];
+const packs=['laravel','rails','react','vue','laravel-inertia','http-api'];
 const ids=list=>list.map(q=>q.id).sort();
+const legacyQuestions=questions.filter(q=>q.pack!=='rails');
 
 test('every question belongs to exactly one pack and ids never repeat across packs',()=>{
   assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);
   for(const q of questions)assert.ok(packs.includes(q.pack),`${q.id}: ${q.pack}`);
   const count=Object.fromEntries(packs.map(p=>[p,questions.filter(q=>q.pack===p).length]));
-  assert.deepEqual(count,{laravel:290,react:63,vue:63,'laravel-inertia':54,'http-api':54});
+  assert.deepEqual(count,{laravel:290,rails:12,react:63,vue:63,'laravel-inertia':54,'http-api':54});
 });
 
 test('the pack agrees with the legacy topic, track and inertia fields',()=>{
   for(const q of questions){
-    const expected=q.topic==='laravel'?'laravel':q.topic==='frontend'?q.track:q.inertia?'laravel-inertia':'http-api';
+    const expected=q.topic==='laravel'?'laravel':q.topic==='rails'?'rails':q.topic==='frontend'?q.track:q.inertia?'laravel-inertia':'http-api';
     assert.equal(q.pack,expected,q.id);
   }
 });
@@ -28,6 +29,8 @@ test('story boss questions are exactly the ones the id prefixes used to mark',()
 });
 
 test('place concepts pick the same questions as the old id prefixes',()=>{
+  // Packs added after the migration (rails) have no legacy prefixes to compare with.
+  const questions=legacyQuestions;
   const ops={c:'create',r:'read',u:'update',d:'delete'};
   for(const [key,name] of Object.entries(ops)){
     const old=questions.filter(q=>q.topic==='laravel'&&(q.id===`basics-crud-${key}`||q.id.startsWith(`ledger-${name}-`)||q.id.startsWith(`resource-${name}-`)));
@@ -61,7 +64,7 @@ test('a backend-only learner meets only backend questions, and each setting keep
     const legacy=q=>(!q.track||q.track===track)&&(q.inertia===undefined||q.inertia===inertia);
     const {activePacks}=await server.ssrLoadModule('/src/packs/classify.ts');
     const packs=activePacks({track,inertia});
-    assert.deepEqual(ids(questions.filter(q=>packs.includes(q.pack))),ids(questions.filter(legacy)),`${track}/${inertia}`);
+    assert.deepEqual(ids(questions.filter(q=>packs.includes(q.pack))),ids(legacyQuestions.filter(legacy)),`${track}/${inertia}`);
   }
 });
 
@@ -71,4 +74,25 @@ test('every tablet image lives under its pack and exists',async()=>{
   const images=Object.keys(dungeonLessons).map(lessonImage).filter(Boolean);
   assert.equal(images.length,66);
   for(const image of images){assert.match(image,/^lessons\/laravel\//);assert.ok(fs.existsSync('public/'+image),image);}
+});
+
+test('rails, the first extra backend: ordinary battles draw Rails, bosses stay complete with Laravel',async()=>{
+  const {selectQuestion}=await server.ssrLoadModule('/src/questionSelection.ts');
+  const {rangerBattles,drawSet}=await server.ssrLoadModule('/src/quests/rangerBattles.ts');
+  const {memoryBattleQuestion}=await server.ssrLoadModule('/src/quests/memoryBattleQuestion.ts');
+  const byId=new Map(questions.map(q=>[q.id,q]));
+  for(const difficulty of ['beginner','intermediate','advanced'])for(const track of ['react','vue','none'])for(const inertia of [true,false])for(let i=0;i<30;i++){
+    const learning={backend:'rails',difficulty,track,inertia,answered:[]};
+    const q=selectQuestion(questions,learning,()=>((i*7919)%1000)/1000);
+    assert.ok(['rails',track,'http-api'].includes(q.pack),`${q.id} ${q.pack}`);
+    for(const enemy of ['memory-c-enemy-1','undersea-1','royal-1','f1'])assert.notEqual(memoryBattleQuestion(questions,learning,enemy,()=>((i*31)%100)/100).pack,'laravel');
+  }
+  for(const [id,battle] of Object.entries(rangerBattles)){
+    const drawn=drawSet(battle,{backend:'rails',track:'vue',inertia:false}).map(id=>byId.get(id));
+    assert.equal(drawn.length,battle.count,id);
+    assert.ok(drawn.every(q=>['laravel','vue'].includes(q.pack)),id);
+  }
+  // Every Rails question carries a reason for each wrong option.
+  const {wrongChoiceReason}=await server.ssrLoadModule('/src/wrongChoiceReasons.ts');
+  for(const q of questions.filter(q=>q.pack==='rails'))for(let i=0;i<4;i++)if(i!==q.answer)assert.ok(wrongChoiceReason(q,i),q.id);
 });
