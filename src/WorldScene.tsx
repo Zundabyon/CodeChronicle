@@ -13,7 +13,8 @@ import { TownMap } from './TownMap';
 import { HudPanel } from './HudPanel';
 import { chestId } from './chests';
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react';
-import { areaLabel, difficultyLabel, fieldRegion, fieldRuinsGate, fieldTownGate, type Area, type Point, type Track, type Difficulty } from './content';
+import { areaLabel, difficultyLabel, fieldRegion, fieldRuinsGate, fieldTownGate, type Area, type Point, type Difficulty } from './content';
+import type { Frontend } from './packs/classify';
 import { positionOf, type EnemyPositions } from './enemyMovement';
 import { items, type Equipment } from './items';
 import { TerrainTile, TerrainTextures } from './TerrainTile';
@@ -26,7 +27,7 @@ import { storyNpcs, storyObjective, type StoryStage } from './story';
 type WorldSave = {
   quests:QuestStates; story:StoryStage; name: string; area: Area; pos: Point; level: number; hp: number; mp: number;
   xp: number; defeated: string[]; correct: number; total: number; wrong: string[];
-  track: Track; difficulty: Difficulty; bossDefeated: boolean; gold:number; equipment:Equipment; openedChests:string[];
+  track: Frontend; difficulty: Difficulty; bossDefeated: boolean; gold:number; equipment:Equipment; openedChests:string[];
 };
 
 // Village damage by act: 1 burning ruins, 2 smouldering, 3 ash and Nurie's paint, 4 rebuilt with one rubble pile, 5+ clean.
@@ -259,7 +260,7 @@ export function WorldScene({goldenEnemies,onGallery,onFlags,onBestiary,bestiaryO
         <p>所持金　{save.gold} G</p>
         <p>武器　{items[save.equipment.weapon].name}</p>
         <p>防具　{items[save.equipment.armor].name}</p>
-        <p>学習　{save.track==='react'?'React':'Vue'} / {difficultyLabel[save.difficulty]}</p>
+        <p>学習　{save.track==='react'?'React':save.track==='vue'?'Vue':'Laravelのみ'} / {difficultyLabel[save.difficulty]}</p>
         <p>正解　{save.correct} / {save.total}　復習　{save.wrong.length}</p>
         <button onClick={()=>onMenu('command')}>◀ もどる</button>
       </div>}

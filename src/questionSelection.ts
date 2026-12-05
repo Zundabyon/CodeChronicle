@@ -1,6 +1,7 @@
-import type { Difficulty, Question, Track } from './content';
+import type { Difficulty, Question } from './content';
+import { activePacks, type Frontend } from './packs/classify';
 
-type Learning = { difficulty: Difficulty; track: Track; inertia: boolean; answered: string[] };
+type Learning = { difficulty: Difficulty; track: Frontend; inertia: boolean; answered: string[] };
 export const isChoiceQuestion = (q: Question) => q.kind === 'choice' || q.kind === 'fill-choice';
 export const isFillQuestion = (q: Question) => q.kind === 'fill-choice' || q.kind === 'fill-input';
 export function inputIsCorrect(q: Question, input: string): boolean {
@@ -13,8 +14,8 @@ export const RECENT_LIMIT = 8;
 export function selectQuestion(questions: Question[], save: Learning, random = Math.random, onlyChoice = false): Question {
   // Story-boss sets stay out of the general pool, but a theme drawn from such a set (royal-gate townsfolk) may use it.
   const story = (q: Question) => !!q.story, mixed = questions.some(q => !story(q));
-  const pool = questions.filter(q => q.difficulty === save.difficulty && (!q.track || q.track === save.track)
-    && (q.inertia === undefined || q.inertia === save.inertia) && q.kind !== 'cli' && !(mixed && story(q)) && (!onlyChoice || q.kind === 'choice'));
+  const packs = activePacks(save);
+  const pool = questions.filter(q => q.difficulty === save.difficulty && (!q.pack || packs.includes(q.pack)) && q.kind !== 'cli' && !(mixed && story(q)) && (!onlyChoice || q.kind === 'choice'));
   if (!pool.length) throw new Error('学習設定に対応する問題がありません。');
   const unseen = pool.filter(q => !save.answered.includes(q.id));
   const candidates = unseen.length ? unseen : pool;

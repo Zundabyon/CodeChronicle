@@ -1,5 +1,5 @@
-import type { Enemy, Question, Track } from '../content';
-import type { ConceptId } from '../packs/classify';
+import type { Enemy, Question } from '../content';
+import { activePacks, type ConceptId, type Frontend } from '../packs/classify';
 import { bossHints } from '../packs/laravel';
 import { questions } from '../content';
 
@@ -28,9 +28,10 @@ export const rangerBattles: Record<string, RangerBattle> = {
   hedoro: boss('hedoro', 'ヘドロの主・スパゲッティ', 'ねばねばスパゲッティ', 'crud-review', 7),
 };
 const byId = new Map<string, Question>(questions.map(q => [q.id, q]));
-/** Questions for one attempt: a Fisher-Yates shuffle of the set, cut to the battle's count. Frontend questions follow the chosen track. */
-export const drawSet = ({ set, count }: RangerBattle, track?: Track) => {
-  const order = set.filter(id => { const q = byId.get(id); return !track || !q?.track || q.track === track; });
+/** Questions for one attempt: a Fisher-Yates shuffle of the set, cut to the battle's count. Only the learner's packs are drawn. */
+export const drawSet = ({ set, count }: RangerBattle, learning?: { track: Frontend; inertia: boolean }) => {
+  const packs = learning && activePacks(learning);
+  const order = set.filter(id => { const pack = byId.get(id)?.pack; return !packs || !pack || packs.includes(pack); });
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   return order.slice(0, count);
 };

@@ -3,7 +3,7 @@ const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false}
 const {validateSave}=await server.ssrLoadModule('/src/saveValidation.ts');
 const defaults={version:1,name:'旅人',level:1,track:'react',difficulty:'beginner',inertia:true,area:'home',pos:{x:5,y:7},hp:20,mp:3,xp:0,gold:100,inventory:{woodSword:1,travelerClothes:1,herb:1},equipment:{weapon:'woodSword',armor:'travelerClothes'},openedChests:[],readBooks:[],bookmarks:{},wrong:[],answered:[],defeated:[],seen:[],correct:0,total:0,steps:0,story:'breakfast',completed:false};
 test('legacy saves migrate with valid possessions and learning progress intact',()=>{
- const value={...defaults,version:undefined,name:'勇者',gold:321,readBooks:['js-variables-01'],bookmarks:{'js-variables':'js-variables-02'}};const result=validateSave(value,defaults);assert.equal(result.save.version,3);assert.equal(result.save.gold,321);assert.deepEqual(result.save.readBooks,value.readBooks);assert.match(result.notice,/移行/);assert.equal(value.version,undefined);
+ const value={...defaults,version:undefined,name:'勇者',gold:321,readBooks:['js-variables-01'],bookmarks:{'js-variables':'js-variables-02'}};const result=validateSave(value,defaults);assert.equal(result.save.version,4);assert.equal(result.save.gold,321);assert.deepEqual(result.save.readBooks,value.readBooks);assert.match(result.notice,/移行/);assert.equal(value.version,undefined);
 });
 test('corrupt numbers, arrays, items and equipment recover to safe values',()=>{
  const {save,notice}=validateSave({...defaults,gold:-10,level:0,hp:999,total:0,correct:5,wrong:'bad',answered:[null,'unknown'],defeated:{},inventory:{herb:-2,unknown:1},equipment:{weapon:'unknown',armor:'ironSword'},area:'missing',pos:null},defaults);
@@ -15,7 +15,7 @@ test('unsupported versions and non-save objects are rejected without mutation',(
 test('quest migration round-trips version 3 without resetting progress or replaying rewards',()=>{
  const latestDefaults={...defaults,version:3,quests:{}};
  const old={...defaults,version:1,completed:true,gold:321,scholarQuestAccepted:true,scholarQuestReady:true,chapterTwo:'restore',chapterTwoStep:2};
- const first=validateSave(old,latestDefaults);assert.equal(first.save.version,3);assert.equal(first.save.gold,321);
+ const first=validateSave(old,latestDefaults);assert.equal(first.save.version,4);assert.equal(first.save.gold,321);
  // Saves from before the act order (R→C→U→D) restart only chapter two.
  assert.deepEqual(first.save.quests,{'library-signboard':{step:'report'},'village-ledger':{step:'visit-village'}});assert.match(first.notice,/第二章の進行を最初に戻しました/);
  assert.equal(Object.hasOwn(first.save,'scholarQuestAccepted'),false);assert.equal(Object.hasOwn(first.save,'chapterTwo'),false);
@@ -38,4 +38,15 @@ test('the daily reward date survives, old saves default to unclaimed, and junk i
  assert.equal(validateSave({...defaults},d).save.dailyRewardDate,'');
  assert.equal(validateSave({...d,dailyRewardDate:'2026-11-15'},d).save.dailyRewardDate,'2026-11-15');
  const bad=validateSave({...d,dailyRewardDate:'<x>'},d);assert.equal(bad.save.dailyRewardDate,'');assert.match(bad.notice,/デイリー報酬/);
+});
+
+test('language packs: a backend-only learner keeps that choice, and switching packs keeps other packs\' records',()=>{
+  const latest={...defaults,version:4,quests:{}};
+  const none=validateSave({...defaults,version:4,track:'none'},latest);
+  assert.equal(none.save.track,'none');assert.equal(none.save.version,4);
+  const fromThree=validateSave({...defaults,version:3,quests:{}},latest);
+  assert.equal(fromThree.save.version,4);assert.equal(fromThree.notice,'','a version 3 save moves to 4 silently');
+  // Records answered under Vue survive a save that now studies React.
+  const vue=validateSave({...defaults,version:4,track:'react',answered:['bc2-v-b-1','bc2-r-b-1'],wrong:['bc2-v-b-2']},latest);
+  assert.deepEqual(vue.save.answered,['bc2-v-b-1','bc2-r-b-1']);assert.deepEqual(vue.save.wrong,['bc2-v-b-2']);
 });

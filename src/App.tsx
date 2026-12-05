@@ -5,6 +5,7 @@ import { QuestStudyPanel } from './quests/QuestStudyPanel';
 import type { QuestStudy } from './quests/studyTypes';
 import { memoryBattleQuestion } from './quests/memoryBattleQuestion';
 import { rangerBattles, drawSet } from './quests/rangerBattles';
+import { activePacks, type Frontend } from './packs/classify';
 import { fumiLine, villagerLines } from './quests/definitions';
 import './questLearning.css';
 import './chapterStart.css';
@@ -35,7 +36,7 @@ import { claimChest } from './chests';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { abilityDamage, abilityOf, afterAnswer, initialAbilityState, nextQuestion as abilityNextQuestion, sealed, type AbilityState } from './enemyAbilities';
 import { enemyStats, heroAttack, heroDefense, scaledXp, type EnemyStats } from './enemyStats';
-import { areaLabel, difficultyLabel, houses, questions as bundledQuestions, type Area, type Difficulty, type Enemy, type HouseArea, type Npc, type Point, type Question, type Track } from './content';
+import { areaLabel, difficultyLabel, houses, questions as bundledQuestions, type Area, type Difficulty, type Enemy, type HouseArea, type Npc, type Point, type Question } from './content';
 import { worldMaps as maps, canWalkOnMap, eventAt, dungeonFieldReturn, restoreMapPosition } from './world/maps';
 import { CharacterPortrait, StandingArt, standingUrl } from './CharacterPortrait';
 import { chapterTwoAttack, underseaEntrance, underseaTunnel, underseaShore, royalGateArrival } from './quests/chapterScenes';
@@ -73,7 +74,7 @@ const MonsterBook = lazy(() => import('./MonsterBook').then(m => ({ default: m.M
 const FlagSwitches = lazy(() => import('./dev/FlagSwitches').then(m => ({ default: m.FlagSwitches })));
 
 type Phase = 'title' | 'prologue' | 'setup' | 'world' | 'encounter' | 'battle' | 'church' | 'review-room' | 'epilogue' | 'clear' | 'backstage';
-type Save = { quests:QuestStates; dialogueLog:DialogueLogEntry[]; learningRecords:LearningRecords; version:number; story:StoryStage; name: string; track: Track; difficulty: Difficulty; inertia: boolean; area: Area; pos: Point; hp: number; mp: number; xp: number; level: number; gold:number; inventory:Inventory; equipment:Equipment; dresserOpened:boolean; openedChests:string[]; readBooks:string[]; bookmarks:Record<string,string>; lastSavedAt?:number; dailyRewardDate:string; defeated: string[]; wrong: string[]; seen: string[]; answered: string[]; bossDefeated: boolean; magicUsed: boolean; completed: boolean; steps: number; correct: number; total: number };
+type Save = { quests:QuestStates; dialogueLog:DialogueLogEntry[]; learningRecords:LearningRecords; version:number; story:StoryStage; name: string; track: Frontend; difficulty: Difficulty; inertia: boolean; area: Area; pos: Point; hp: number; mp: number; xp: number; level: number; gold:number; inventory:Inventory; equipment:Equipment; dresserOpened:boolean; openedChests:string[]; readBooks:string[]; bookmarks:Record<string,string>; lastSavedAt?:number; dailyRewardDate:string; defeated: string[]; wrong: string[]; seen: string[]; answered: string[]; bossDefeated: boolean; magicUsed: boolean; completed: boolean; steps: number; correct: number; total: number };
 type Dialogue = { study?:QuestStudy; answered?:boolean; correct?:boolean; question?: Question; speaker: string; face: string; lines: (string|StoryLine)[]; index: number; choices?: {label:string; response:string;correct?:boolean;onChoose?:()=>void}[]; onEnd?: () => void };
 type Battle = { impact?:BattleImpact; submitted?:string|number; enemy: Enemy; hp: number; maxHp: number; question: Question; answered: boolean; correct: boolean; eliminated: number | null; rounds: number; fromReview?: boolean; banterSeed: number; heroTechnique: HeroTechnique | null; bossStage: number; hints: number; set?: string[]; stats: EnemyStats; ability: AbilityState; elite?: boolean };
 
@@ -82,7 +83,9 @@ const BACKUP_STORAGE='code-chronicle-save-backup-v1';
 const maxHp = (level: number) => 20 + (level - 1) * 5;
 const maxMp = (level: number) => 3 + Math.floor((level - 1) / 2);
 const rollDamage = (minimum: number, maximum: number) => minimum + Math.floor(Math.random() * (maximum - minimum + 1));
-const initialSave = (): Save => ({ quests:{}, dialogueLog:[], learningRecords:{}, version:3, story:'breakfast', name: '旅人', track: 'react', difficulty: 'beginner', inertia: true, area: 'home', pos: maps.home.entry, hp: 20, mp: 3, xp: 0, level: 1, gold:100, inventory:{woodSword:1,travelerClothes:1,herb:1}, equipment:{weapon:'woodSword',armor:'travelerClothes'}, dresserOpened:false, openedChests:[], readBooks:[], bookmarks:{}, dailyRewardDate:'', defeated: [], wrong: [], seen: [], answered: [], bossDefeated: false, magicUsed: false, completed: false, steps: 0, correct: 0, total: 0 });
+// Frontend packs a learner can pick; the backend is laravel for now (docs/architecture/language-packs.md).
+const frontendChoices:[Frontend,string][]=[['react','React + TypeScript'],['vue','Vue + TypeScript'],['none','なし（Laravelだけ）']];
+const initialSave = (): Save => ({ quests:{}, dialogueLog:[], learningRecords:{}, version:4, story:'breakfast', name: '旅人', track: 'react', difficulty: 'beginner', inertia: true, area: 'home', pos: maps.home.entry, hp: 20, mp: 3, xp: 0, level: 1, gold:100, inventory:{woodSword:1,travelerClothes:1,herb:1}, equipment:{weapon:'woodSword',armor:'travelerClothes'}, dresserOpened:false, openedChests:[], readBooks:[], bookmarks:{}, dailyRewardDate:'', defeated: [], wrong: [], seen: [], answered: [], bossDefeated: false, magicUsed: false, completed: false, steps: 0, correct: 0, total: 0 });
 const validateIncomingSave=(value:unknown)=>{
   const result=validateSave(value,initialSave());
   if(result.save){
@@ -183,7 +186,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   const [lastSavedAt,setLastSavedAt]=useState<number|null>(()=>typeof save.lastSavedAt==='number'&&Number.isFinite(save.lastSavedAt)&&save.lastSavedAt>0&&save.lastSavedAt<=8640000000000000?save.lastSavedAt:null);
   const [introIndex,setIntroIndex] = useState(0);
   const [startChapter,setStartChapter] = useState<1|2|null>(null);
-  const [setup,setSetup] = useState<{name:string;track:Track;difficulty:Difficulty;inertia:boolean}>({name:'',track:'react',difficulty:'beginner',inertia:true});
+  const [setup,setSetup] = useState<{name:string;track:Frontend;difficulty:Difficulty;inertia:boolean}>({name:'',track:'react',difficulty:'beginner',inertia:true});
   const [dialogue,setDialogue] = useState<Dialogue | null>(null);
   const [battle,setBattle] = useState<Battle | null>(null);
   const [reviewCourse,setReviewCourse]=useState<{questions:Question[];index:number;answered:number;correct:number}|null>(null);
@@ -258,6 +261,8 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   },[phase]);
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(''),3500); return () => clearTimeout(t); } },[toast]);
   const update = useCallback((fn: (s: Save) => Save) => { const next = fn(stateRef.current); stateRef.current = next; setSave(next); },[]);
+  // Switching packs keeps the story, level and records; say so once so nothing looks lost.
+  const changePacks=useCallback((change:{track?:Frontend;inertia?:boolean})=>{update(s=>({...s,...change}));setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');},[update]);
   useEffect(()=>{
     if(!dialogue)return;const line=dialogue.lines[dialogue.index];if(!line)return;
     const text=typeof line==='string'?line:line.text,speaker=typeof line==='string'?dialogue.speaker:line.speaker;
@@ -391,7 +396,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   },[royalScene?.placeId,!!dialogue,playStory,sendQuestEvent]);
 
   const startBattle = useCallback((enemy: Enemy, fromReview=false, reviewQuestion?: Question) => {
-    stopPath(); const s=stateRef.current; const ranger=rangerBattles[enemy.id],set=ranger&&drawSet(ranger,s.track);
+    stopPath(); const s=stateRef.current; const ranger=rangerBattles[enemy.id],set=ranger&&drawSet(ranger,s);
     const q=shuffleChoices(reviewQuestion ?? (set ? questions.find(q=>q.id===set[0])! : enemy.boss ? bossQuestion(0,s.difficulty) : memoryBattleQuestion(questions,s,enemy.id)));
     if (enemy.boss && s.level<2) { startDialogue('知識の扉','📜',['石の扉に文字が浮かぶ。「知識の断片を集め、第二の階へ至った者のみ、この門を試せる」','平原や遺跡の敵と戦い、経験を積んでから戻ろう。']); return; }
     // Rare golden foes (1%): double attack, double experience.
@@ -650,7 +655,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
     // Required story battles have no game over: the battle restarts from its first question.
     if (ranger && stateRef.current.hp<=0) {
       update(s=>({...s,hp:maxHp(s.level)}));
-      const set=drawSet(ranger,stateRef.current.track);
+      const set=drawSet(ranger,stateRef.current);
       setBattle({...battle,set,hp:battle.maxHp,question:rangerQuestion(0,set),answered:false,correct:false,eliminated:null,impact:undefined});
       setBattleInput(''); setBattleNote(`${battle.enemy.name}に押し返された……。息を整え、戦いの最初からもう一度挑もう。`); return;
     }
@@ -782,7 +787,9 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   const startReview = (q: Question) => { const enemy: Enemy={id:'review',name:'リトライシャドウ',attackName:'記憶のささやき',x:0,y:0,icon:'♧'}; startBattle(enemy,true,q); };
   const related=battle?.answered?relatedBook(battle.question.id):null;
   const schedule=reviewSchedule(save.learningRecords,reviewNow);
-  const wrongQuestions=[...new Set([...save.wrong,...schedule.filter(entry=>entry.due).map(entry=>entry.id)])].map(id=>bossQuestionById(id) ?? questions.find(q=>q.id===id)).filter((q):q is Question=>!!q);
+  const learningPacks=activePacks(save);
+  // Review draws only from the packs the learner studies now; other packs' records stay in the save.
+  const wrongQuestions=[...new Set([...save.wrong,...schedule.filter(entry=>entry.due).map(entry=>entry.id)])].map(id=>bossQuestionById(id) ?? questions.find(q=>q.id===id)).filter((q):q is Question=>!!q&&(!q.pack||learningPacks.includes(q.pack)));
   const near=phase==='world'&&!dialogue&&!worldMenu&&!showGuide&&!showMap&&!showSettings&&!inventoryOpen&&!dresserOpen&&!libraryShelf&&!shopType?nearbyInteraction(maps[save.area],save.pos,facing,save.story,save.quests):null;
   const nearbyHint=near?{point:near.point,label:near.kind==='event'&&near.action.kind==='chest'&&save.openedChests.includes(near.action.id)?'空の宝箱を調べる':near.label}:undefined;
   const intro=prologue[introIndex];
@@ -827,8 +834,9 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
       <LearningSetupHelp/>
       <form onSubmit={e=>{e.preventDefault();beginAdventure();}}>
         <label className="setup-name" htmlFor="hero-name">主人公の名前<input id="hero-name" autoFocus maxLength={12} required value={setup.name} onChange={e=>setSetup(s=>({...s,name:e.target.value}))} placeholder="名前を入力"/></label>
-        <fieldset className="setup-field"><legend>学ぶフロントエンド</legend><div className="setup-choice-row"><button type="button" className={setup.track==='react'?'selected':''} aria-pressed={setup.track==='react'} onClick={()=>setSetup(s=>({...s,track:'react'}))}>React + TypeScript</button><button type="button" className={setup.track==='vue'?'selected':''} aria-pressed={setup.track==='vue'} onClick={()=>setSetup(s=>({...s,track:'vue'}))}>Vue + TypeScript</button></div><p>Laravelはどちらの道でも学びます。</p></fieldset>
-        <fieldset className="setup-field"><legend>Laravelと画面のつなぎ方</legend><div className="setup-choice-row"><button type="button" className={setup.inertia?'selected':''} aria-pressed={setup.inertia} onClick={()=>setSetup(s=>({...s,inertia:true}))}>Inertia連携</button><button type="button" className={!setup.inertia?'selected':''} aria-pressed={!setup.inertia} onClick={()=>setSetup(s=>({...s,inertia:false}))}>API連携</button></div><p>選んだ連携方法に応じて問題が変わります。</p></fieldset>
+        <p className="setup-pack-note">裏側：Laravel</p>
+        <fieldset className="setup-field"><legend>学ぶフロントエンド</legend><div className="setup-choice-row">{frontendChoices.map(([value,label])=><button key={value} type="button" className={setup.track===value?'selected':''} aria-pressed={setup.track===value} onClick={()=>setSetup(s=>({...s,track:value}))}>{label}</button>)}</div><p>{setup.track==='none'?'Laravelだけを学びます。画面とサーバの連携の問題は出ません。':'Laravelはどの道でも学びます。'}</p></fieldset>
+        {setup.track!=='none'&&<fieldset className="setup-field"><legend>Laravelと画面のつなぎ方</legend><div className="setup-choice-row"><button type="button" className={setup.inertia?'selected':''} aria-pressed={setup.inertia} onClick={()=>setSetup(s=>({...s,inertia:true}))}>Inertia連携</button><button type="button" className={!setup.inertia?'selected':''} aria-pressed={!setup.inertia} onClick={()=>setSetup(s=>({...s,inertia:false}))}>API連携</button></div><p>選んだ連携方法に応じて問題が変わります。</p></fieldset>}
         <fieldset className="setup-field"><legend>難易度</legend><DifficultyPicker value={setup.difficulty} onChange={difficulty=>setSetup(s=>({...s,difficulty}))}/><p className="difficulty-note">難易度で変わるのは出題内容です。通常戦は4択とコード穴埋め（選択・入力）。ボスは全難易度共通の3段階の復旧をCLI入力で攻略します。敵の強さ・HP・報酬は共通です。</p></fieldset>
         <button className="primary setup-submit" type="submit" disabled={!setup.name.trim()}>{startChapter?`第${startChapter===1?'一':'二'}章を始める　▶`:'この名前で冒険を始める　▶'}</button>
       </form>
@@ -852,7 +860,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
     {shopType&&<ShopPanel type={shopType} mode={shopMode} save={save} onMode={setShopMode} onBuy={buyItem} onSell={sellItem} onClose={()=>setShopType(null)}/> }
     {inventoryOpen&&<InventoryPanel save={save} recovery={recovery?.source==='inventory'?recovery:null} onUse={useItem} onEquip={equipItem} onReadLetter={()=>{setInventoryOpen(false);setReadingLetter(true);setDresserFound(false);setDresserOpen(true);}} onClose={()=>{setInventoryOpen(false);setRecovery(null);}}/> }
     {designer&&<div className="modal-backdrop sfx-backdrop" role="dialog" aria-label={designer==='sfx'?'効果音さくせい':designer==='bgm'?'BGMさくせい':designer==='bestiary'?'モンスター図鑑':designer==='gallery'?'石板ギャラリー':'進行スイッチ'}><div className="sfx-modal"><Suspense fallback={<p>読み込み中…</p>}>{designer==='gallery'?<TabletGallery readBooks={save.readBooks} onClose={()=>setDesigner(null)}/>:designer==='bestiary'?<MonsterBook defeated={save.defeated} onClose={()=>setDesigner(null)}/>:designer==='sfx'?<SfxDesigner onClose={()=>setDesigner(null)}/>:designer==='bgm'?<BgmDesigner onClose={()=>setDesigner(null)}/>:<FlagSwitches save={save} onClose={()=>setDesigner(null)} onBossBattle={id=>{const ranger=rangerBattles[id];if(!ranger)return;setDesigner(null);setWorldMenu(null);startBattleRef.current(ranger.enemy);}} onResetLearning={()=>{setLearningSession({active:false,answers:[]});setToast('今日の学習の進みをリセットしました');}} onChange={(fn,message)=>{update(s=>{const next={...s,...fn(s)};if(next.defeated!==s.defeated){const positions=spawnEnemies(next.defeated);enemyPositionsRef.current=positions;setEnemyPositions(positions);}return next;});setToast(message);}}/>}</Suspense></div></div>}
-    {showSettings&&<div className="modal-backdrop"><div className="settings-modal"><div className="modal-heading"><div><span className="eyebrow">ADVENTURE SETTINGS</span><h2>学習設定</h2></div><button onClick={()=>setShowSettings(false)} aria-label="閉じる">×</button></div><LearningSetupHelp/><label>主人公の名前<input maxLength={12} value={save.name} onChange={e=>update(s=>({...s,name:e.target.value||'旅人'}))}/></label><div className="setting-group"><span>学ぶフロントエンド</span><div className="segmented"><button className={save.track==='react'?'selected':''} onClick={()=>update(s=>({...s,track:'react'}))}>React + TS</button><button className={save.track==='vue'?'selected':''} onClick={()=>update(s=>({...s,track:'vue'}))}>Vue + TS</button></div></div><div className="setting-group"><span>難易度</span><DifficultyPicker value={save.difficulty} onChange={difficulty=>update(s=>({...s,difficulty}))}/><small>出題内容が切り替わります。敵の強さ・HP・報酬は共通です。</small></div><label className="toggle-row"><span><strong>Inertia環境</strong><small>オン：Inertia連携 / オフ：Laravel API連携</small></span><input type="checkbox" checked={save.inertia} onChange={e=>update(s=>({...s,inertia:e.target.checked}))}/></label><label className="volume-row">音量 <input type="range" min="0" max="1" step="0.05" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><QuestJournal save={save} onStart={startQuest} onReview={id=>{setShowSettings(false);setWorldMenu(null);setPhase('world');reviewQuest(id);}}/><LessonList readBooks={save.readBooks} onOpen={id=>{setShowSettings(false);setWorldMenu(null);setPhase('world');openLesson(id);}}/><DialogueHistoryPanel entries={save.dialogueLog}/><LearningRecordPanel questionBank={questionBank} records={save.learningRecords}/><SaveTransfer current={hasSave?save:null} validate={validateIncomingSave} onImport={importSave}/><button className="primary close-settings" onClick={()=>setShowSettings(false)}>冒険へ戻る</button></div></div>}
+    {showSettings&&<div className="modal-backdrop"><div className="settings-modal"><div className="modal-heading"><div><span className="eyebrow">ADVENTURE SETTINGS</span><h2>学習設定</h2></div><button onClick={()=>setShowSettings(false)} aria-label="閉じる">×</button></div><LearningSetupHelp/><label>主人公の名前<input maxLength={12} value={save.name} onChange={e=>update(s=>({...s,name:e.target.value||'旅人'}))}/></label><div className="setting-group"><span>学ぶフロントエンド</span><div className="segmented">{frontendChoices.map(([value,label])=><button key={value} className={save.track===value?'selected':''} onClick={()=>changePacks({track:value})}>{label}</button>)}</div></div><div className="setting-group"><span>難易度</span><DifficultyPicker value={save.difficulty} onChange={difficulty=>update(s=>({...s,difficulty}))}/><small>出題内容が切り替わります。敵の強さ・HP・報酬は共通です。</small></div>{save.track!=='none'&&<label className="toggle-row"><span><strong>Inertia環境</strong><small>オン：Inertia連携 / オフ：Laravel API連携</small></span><input type="checkbox" checked={save.inertia} onChange={e=>changePacks({inertia:e.target.checked})}/></label>}<small className="setting-pack-note">裏側：Laravel。切り替えても、物語の進み・レベル・記録はそのまま。復習は今の学習内容の問題から出ます。</small><label className="volume-row">音量 <input type="range" min="0" max="1" step="0.05" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label><QuestJournal save={save} onStart={startQuest} onReview={id=>{setShowSettings(false);setWorldMenu(null);setPhase('world');reviewQuest(id);}}/><LessonList readBooks={save.readBooks} onOpen={id=>{setShowSettings(false);setWorldMenu(null);setPhase('world');openLesson(id);}}/><DialogueHistoryPanel entries={save.dialogueLog}/><LearningRecordPanel questionBank={questionBank} records={save.learningRecords}/><SaveTransfer current={hasSave?save:null} validate={validateIncomingSave} onImport={importSave}/><button className="primary close-settings" onClick={()=>setShowSettings(false)}>冒険へ戻る</button></div></div>}
     {mapView&&<TravelMap initialTab={mapView} area={save.area} position={save.pos} inChurch={phase==='church'||phase==='review-room'} onClose={()=>setMapView(null)}/>}
     {showGuide&&<ControlsGuide onClose={()=>setShowGuide(false)}/>}
     {saveNotice&&<aside className="save-status save-error" role="status"><p>{saveNotice}</p><button onClick={()=>setSaveNotice('')}>確認しました</button></aside>}

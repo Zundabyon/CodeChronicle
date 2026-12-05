@@ -21,3 +21,13 @@ export function tagPack(pack: PackId, questions: Question[], { story = [], lesso
     return { ...q, pack, ...(concept ? { concept } : {}), ...(boss.has(q.id) ? { story: true } : {}) };
   });
 }
+
+/** The learner's frontend choice; 'none' studies the backend only. */
+export type Frontend = 'react' | 'vue' | 'none';
+/** Packs a learner's settings draw from: the backend, the chosen frontend, and the way they connect (docs/architecture/language-packs.md). */
+export function activePacks({ track, inertia }: { track: Frontend; inertia: boolean }): PackId[] {
+  // shortcut: laravel is the only backend; add a backend setting when a second backend pack arrives.
+  return track === 'none' ? ['laravel'] : ['laravel', track, inertia ? 'laravel-inertia' : 'http-api'];
+}
+/** Names shown in learning records and the review room; they keep the subject names the game used before packs. */
+export const packLabels: Record<PackId, string> = { laravel: 'Laravel', react: 'React', vue: 'Vue', 'laravel-inertia': '画面とサーバの連携', 'http-api': '画面とサーバの連携' };

@@ -1,8 +1,8 @@
-import type { Difficulty, Question, Track } from '../content';
+import type { Difficulty, Question } from '../content';
 import { selectQuestion } from '../questionSelection';
-import type { ConceptId } from '../packs/classify';
+import { activePacks, type ConceptId, type Frontend } from '../packs/classify';
 
-type Learning={difficulty:Difficulty;track:Track;inertia:boolean;answered:string[]};
+type Learning={difficulty:Difficulty;track:Frontend;inertia:boolean;answered:string[]};
 const operations:Record<string,ConceptId>={c:'crud-create',r:'crud-read',u:'crud-update',d:'crud-delete'};
 // Theme questions take up to half of the draws; a small theme pool gives the general pool more turns.
 const FULL_THEME_POOL=16;
@@ -18,7 +18,7 @@ function placeConcepts(enemyId:string):readonly ConceptId[]|undefined {
 function themePool(questions:Question[],save:Learning,enemyId:string):Question[]|undefined {
   const concepts=placeConcepts(enemyId);
   if(!concepts)return undefined;
-  const fits=(q:Question)=>q.kind!=='cli'&&(!q.track||q.track===save.track)&&(q.inertia===undefined||q.inertia===save.inertia);
+  const packs=activePacks(save),fits=(q:Question)=>q.kind!=='cli'&&(!q.pack||packs.includes(q.pack));
   // The royal gate reviews the clown's own questions; elsewhere story boss questions stay out.
   const royal=enemyId.startsWith('royal-');
   return questions.filter(q=>fits(q)&&!!q.concept&&concepts.includes(q.concept)&&(royal||!q.story));

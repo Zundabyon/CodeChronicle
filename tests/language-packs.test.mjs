@@ -49,3 +49,18 @@ test('the sludge lord reviews the backend and only the chosen frontend',async()=
   }
   for(const [id,battle] of Object.entries(rangerBattles))assert.ok(battle.set.length>=battle.count&&battle.hint,id);
 });
+
+test('a backend-only learner meets only backend questions, and each setting keeps its old question pool',async()=>{
+  const {selectQuestion}=await server.ssrLoadModule('/src/questionSelection.ts');
+  for(let i=0;i<200;i++){
+    const q=selectQuestion(questions,{difficulty:['beginner','intermediate','advanced'][i%3],track:'none',inertia:i%2===0,answered:[]},()=>((i*7919)%1000)/1000);
+    assert.equal(q.pack,'laravel');
+  }
+  // Same pools as the legacy track/inertia filter for the four old settings.
+  for(const track of ['react','vue'])for(const inertia of [true,false]){
+    const legacy=q=>(!q.track||q.track===track)&&(q.inertia===undefined||q.inertia===inertia);
+    const {activePacks}=await server.ssrLoadModule('/src/packs/classify.ts');
+    const packs=activePacks({track,inertia});
+    assert.deepEqual(ids(questions.filter(q=>packs.includes(q.pack))),ids(questions.filter(legacy)),`${track}/${inertia}`);
+  }
+});

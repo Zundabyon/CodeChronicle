@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / 6e497b9 + current working tree",
+  "snapshot": "2026-12-05 / ba5d573 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -4064,7 +4064,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 100100,
+      "bytes": 101089,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
@@ -5123,7 +5123,7 @@
     },
     {
       "path": "src/WorldScene.tsx",
-      "bytes": 23298,
+      "bytes": 23374,
       "suffix": ".tsx",
       "group": "探索画面",
       "role": "地形、建物、物、小道具、キャラクターを重ねて探索画面を描く。カメラやHUD、表示演出も扱う。",
@@ -5877,7 +5877,7 @@
     },
     {
       "path": "src/packs/classify.ts",
-      "bytes": 1486,
+      "bytes": 2368,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6429,7 +6429,7 @@
     },
     {
       "path": "src/questionSelection.ts",
-      "bytes": 3567,
+      "bytes": 3597,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "学習設定で候補を絞り、未回答と形式の重みに基づき抽選する。一般の入力判定も担当する。",
@@ -6602,7 +6602,7 @@
     },
     {
       "path": "src/quests/memoryBattleQuestion.ts",
-      "bytes": 2351,
+      "bytes": 2349,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6647,7 +6647,7 @@
     },
     {
       "path": "src/quests/rangerBattles.ts",
-      "bytes": 3171,
+      "bytes": 3278,
       "suffix": ".ts",
       "group": "物語・進行",
       "role": "物語・進行に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6815,7 +6815,7 @@
     },
     {
       "path": "src/saveValidation.ts",
-      "bytes": 7945,
+      "bytes": 8113,
       "suffix": ".ts",
       "group": "保存・復元",
       "role": "セーブの型・値・IDを検証し、安全な値への補正と旧データ移行を行う。",
@@ -7566,7 +7566,7 @@
     },
     {
       "path": "tests/language-packs.test.mjs",
-      "bytes": 2978,
+      "bytes": 3907,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7662,7 +7662,7 @@
     },
     {
       "path": "tests/save-validation.test.mjs",
-      "bytes": 4808,
+      "bytes": 5627,
       "suffix": ".mjs",
       "group": "検証",
       "role": "保存データの補正・不正形式拒否・移行を検証する。",
