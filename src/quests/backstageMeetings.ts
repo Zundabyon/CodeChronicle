@@ -370,7 +370,7 @@ export const backstageMeetings:BackstageMeeting[]=[
     ai('戦闘の開始時に、毎回表示されます。','down'),
     narrator('こうして必殺技は、名前だけ強くなった。……中身も、ちゃんと強い。'),
   ]},
-  {id:'thirteenth',title:'第十三回',theme:'ゲームの名前が、奪われかけた',lockedHint:'第四章 導入クリアで解放',unlocked:save=>save.quests?.['royal-gate-intro']?.step==='complete',lines:[
+  {id:'thirteenth',title:'第十三回 前編',theme:'ゲームの名前が、奪われかけた',lockedHint:'第四章 導入クリアで解放',unlocked:save=>save.quests?.['royal-gate-intro']?.step==='complete',lines:[
     narrator('実は裏で、こんな緊急会議をしていました。……始まりは、ある真夜中。'),
     {...metappi('UGAAAAAAAAAAAAAAAAAAAAA！！！！！','surprised'),shake:true},
     {...narrator('世界が、揺れた。'),shake:true},
@@ -413,6 +413,10 @@ export const backstageMeetings:BackstageMeeting[]=[
     user('セーブ画面に「バグスレイヤー LV12」と出たら、ちょっと嬉しいです。'),
     ai('英字を決めたら、その日に固定してください。URLが変わると、セーブが消えます。','down'),
     mid('結果、全員が挙げたのは「デバッグブレイド」だけでした。'),
+    narrator('全会一致。会議は、これで終わるはずだった。……後編へつづく。'),
+  ]},
+  {id:'thirteenth-b',title:'第十三回 後編',theme:'ROAD OF ENGINEER、誕生',lockedHint:'第四章 導入クリアで解放',unlocked:save=>save.quests?.['royal-gate-intro']?.step==='complete',lines:[
+    narrator('実は裏で、こんな会議の続きをしていました。全会一致の、その直後。'),
     metappi('……でもさ、「〇〇オブコード」ってカッコよくない？','propose'),
     con('全会一致を、一言でひっくり返すな。'),
     ai('「ゲート・オブ・コード」。和訳すると「コードの扉」です。','propose'),
