@@ -25,8 +25,8 @@ export function TitleScreen({hasSave,onNew,onResume,resume,management}:Props){
     <div className="title-content">
       <header className="title-heading">
         <p className="eyebrow">THE LOST ART OF CODING</p>
-        <h1>コードクロニクル</h1>
-        <h2>コードの扉を開く者達</h2>
+        <h1>ROAD OF ENGINEER</h1>
+        <h2>〜忘却の剣と、知識の扉〜</h2>
         <p className="title-copy">知識が失われた世界で、<br/>もう一度、魔法を取り戻す。</p>
       </header>
       <section className="title-adventure" aria-label="冒険を始める">

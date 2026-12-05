@@ -36,7 +36,7 @@ test('desktop title keeps the main action above the fold for new, saved and back
     for(const state of ['new','saved','backup']){
       await seed(page,state!=='new',state==='backup');
       await page.locator('.title-background').evaluate(im=>im.decode());
-      assert.ok(await page.evaluate(()=>document.fonts.check('800 24px "Chronicle Mincho"','コードクロニクル')));
+      assert.ok(await page.evaluate(()=>document.fonts.check('800 24px "Chronicle Mincho"','ROAD OF ENGINEER 忘却の剣')));
       const metrics=await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
       assert.ok(metrics.scroll<=metrics.height+2,`${viewport.width} ${state}: ${metrics.scroll}>${metrics.height}`);
       assert.ok(metrics.scrollWidth<=metrics.width);

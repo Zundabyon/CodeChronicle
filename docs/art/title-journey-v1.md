@@ -28,7 +28,7 @@ PC 1280×800・1366×768・1024×600で、新規・保存あり・バックア�
 
 追加指定により、FF6/SFC風の世界観に合わせてタイトルを太いゴシック体から「しっぽり明朝」800へ変更。英字・副題・説明文は同書体500。画像に文字を生成せず、字間と強弱を実フォントで調整した。
 
-配布元は [Google Fonts公式リポジトリ](https://github.com/google/fonts/tree/main/ofl/shipporimincho)。Google Fonts CSS APIのtext指定で、この固定見出しに必要な文字だけを取得。`public/fonts/shippori-mincho-title-{500,800}.ttf` と `shippori-mincho-OFL.txt` を同梱し、タイトル表示に外部フォント通信を必要としない。見出し文言を変更するときは収録文字も更新する。
+配布元は [Google Fonts公式リポジトリ](https://github.com/google/fonts/tree/main/ofl/shipporimincho)。Google Fonts CSS APIのtext指定で、この固定見出しに必要な文字だけを取得。`public/fonts/shippori-mincho-title-{500,800}.ttf` と `shippori-mincho-OFL.txt` を同梱し、タイトル表示に外部フォント通信を必要としない。見出し文言を変更するときは収録文字も更新する。2026-12-05、改名（ROAD OF ENGINEER 〜忘却の剣と、知識の扉〜）に合わせて収録文字を取り直し、題字を1行に収めた。
 
 リモートmainの章選択機能も保持し、入口を「冒険の管理」内へ集約。新規開始はchapter引数へクリックイベントが渡らないよう明示的に呼び出す。
 

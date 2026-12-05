@@ -1,6 +1,8 @@
-# CodeChronicle ― コードの扉を開く者達
+# ROAD OF ENGINEER 〜忘却の剣と、知識の扉〜
 
-![CodeChronicleのタイトル背景：灯りのともる町と知識の扉へ向かう冒険者](public/title/knowledge-journey-v1.png)
+旧名：コードクロニクル（CodeChronicle）。リポジトリ名・公開URL・セーブデータの保存名は旧名のまま。
+
+![ROAD OF ENGINEERのタイトル背景：灯りのともる町と知識の扉へ向かう冒険者](public/title/knowledge-journey-v1.png)
 
 失われたコードの知識を、冒険の中で取り戻す。React・Vue・Laravelを学ぶ、PCブラウザ向けの2D RPGです。ゲーム本体はReact・TypeScript・Viteで制作しています。
 
@@ -8,7 +10,7 @@ SFC時代のRPGが大好きで、画面や操作の雰囲気を参考にして�
 
 ## 今すぐ遊ぶ
 
-**▶ [CodeChronicleを遊ぶ（Cloudflare版・おすすめ）](https://codechronicle-staging.metappi-dev.workers.dev/)**
+**▶ [ROAD OF ENGINEERを遊ぶ（Cloudflare版・おすすめ）](https://codechronicle-staging.metappi-dev.workers.dev/)**
 
 - 予備の公開先：[GitHub Pages版](https://zundabyon.github.io/CodeChronicle/)（問題はゲームに同梱した版を使います）
 - PCのブラウザで遊べます。インストールや登録は不要です。

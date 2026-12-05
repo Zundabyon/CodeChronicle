@@ -24,7 +24,7 @@ export const bossStages = [
   {
     title: '古い設定の封印',
     prompt: '開発環境の.envを直したのに、古いアプリ名が表示される。設定キャッシュが原因と確認できた。他のキャッシュは残して、設定キャッシュだけを消そう。',
-    code: '.env の APP_NAME：CodeChronicle\nconfig("app.name")：OldChronicle\nbootstrap/cache/config.php：存在する',
+    code: '.env の APP_NAME：RoadOfEngineer\nconfig("app.name")：CodeChronicle\nbootstrap/cache/config.php：存在する',
     reveal: 'php artisan config:clear',
     explanation: 'config:clear は設定キャッシュを削除し、新しい設定を読み込めるようにします。cache:clear はアプリのデータキャッシュで、設定キャッシュとは別です。optimize:clear は他のキャッシュも消すため、今回の条件には合いません。',
     hints: ['アプリのデータではなく、設定（config）のキャッシュを解除します。', 'php artisan config:clear の形です。cache:clear とは対象が違います。'],
