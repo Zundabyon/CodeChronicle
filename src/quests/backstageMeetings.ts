@@ -19,7 +19,7 @@ export type BackstageMeeting={id:string;title:string;theme:string;lockedHint?:st
 const teacher=say('先生','📚'),mimic=say('人喰い図鑑ミミック','📕'),clown=(text:string,pose:Pose='normal'):StoryLine=>({speaker:'道化師エヌコイールイーチ',face:'clown',standing:`clown-${pose}`,text}),
   hedoro=(text:string,pose:Pose='normal'):StoryLine=>({speaker:'ヘドロの主・スパゲッティ',face:'hedoro',standing:`hedoro-${pose}`,text});
 const king=say('王（仮）','👑'),masked=say('仮面卿（仮）','🎭'),severe=say('断縁卿セヴァール（案）','✂️'),choki=say('チョキ（案）','✂️'),hotsure=say('ホツレ（案）','🧵'),seal=say('印璽卿（仮）','🪪');
-const roy=say('旅人ロイ','🧑🏽'),guardian=say('遺跡の守護者','📜');
+const sokkin=say('魔王の側近','🦇'),roy=say('旅人ロイ','🧑🏽'),guardian=say('遺跡の守護者','📜');
 
 // shortcut: every meeting is open while the author reviews them; restore the per-chapter unlocks before release.
 export const BACKSTAGE_ALL_OPEN=true;
@@ -371,7 +371,14 @@ export const backstageMeetings:BackstageMeeting[]=[
     narrator('こうして必殺技は、名前だけ強くなった。……中身も、ちゃんと強い。'),
   ]},
   {id:'thirteenth',title:'第十三回',theme:'ゲームの名前が、奪われかけた',lockedHint:'第四章 導入クリアで解放',unlocked:save=>save.quests?.['royal-gate-intro']?.step==='complete',lines:[
-    narrator('実は裏で、こんな緊急会議をしていました。場所は、魔王の家。'),
+    narrator('実は裏で、こんな緊急会議をしていました。……始まりは、ある真夜中。'),
+    {...metappi('UGAAAAAAAAAAAAAAAAAAAAA！！！！！','surprised'),shake:true},
+    {...narrator('世界が、揺れた。'),shake:true},
+    demon('……ッ！？','surprised'),
+    narrator('就寝中の魔王が、飛び起きた。'),
+    demon('側近！ 何が起こった！？','surprised'),
+    sokkin('……すぴー……すぴー……。'),
+    demon('んもう！！！ 何でそんなにぐっすり寝れるねん！！！！','down'),
     metappi('みんな大変！ 「コードクロニクル」って名前、似たようなのがもう世の中にあった！','surprised'),
     con('名前を奪われる世界のゲームが、自分の名前を奪われかけている。皮肉だな。'),
     demon('……なぜ余の家に集まる。','surprised'),
