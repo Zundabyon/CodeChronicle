@@ -19,7 +19,7 @@ export function validateSave<T extends Shape>(value:unknown,defaults:T):{save:T|
   if(!record(value)||!['area','pos','name'].some(key=>key in value))return {save:null,notice:'保存データの形式を読み取れませんでした。元のデータは変更していません。'};
   if(value.version!==undefined&&value.version!==1&&value.version!==2&&value.version!==3&&value.version!==4)return {save:null,notice:'この保存形式には対応していません。元のデータは変更していません。'};
   const save:Record<string,unknown>={...defaults},repairs=new Set<string>();
-  const labels:Record<string,string>={gold:'所持金',level:'レベル',hp:'HP',mp:'MP',xp:'経験値',steps:'歩数',correct:'正解数',total:'回答数',wrong:'復習記録',answered:'回答記録',seen:'閲覧記録',defeated:'撃破記録',readBooks:'既読記録',openedChests:'宝箱の記録',name:'名前',story:'物語の進行',track:'学習コース',difficulty:'難易度'};
+  const labels:Record<string,string>={backend:'学習コース',gold:'所持金',level:'レベル',hp:'HP',mp:'MP',xp:'経験値',steps:'歩数',correct:'正解数',total:'回答数',wrong:'復習記録',answered:'回答記録',seen:'閲覧記録',defeated:'撃破記録',readBooks:'既読記録',openedChests:'宝箱の記録',name:'名前',story:'物語の進行',track:'学習コース',difficulty:'難易度'};
   const fix=(label:string)=>repairs.add(labels[label]??label);
   for(const [key,fallback] of Object.entries(defaults)) {
     if(key==='dialogueLog')continue;

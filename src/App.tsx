@@ -793,9 +793,11 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   const schedule=reviewSchedule(save.learningRecords,reviewNow);
   const learningPacks=activePacks(save);
   // Review draws only from the packs the learner studies now; other packs' records stay in the save.
-  const inPacks=(id:string)=>{const pack=questions.find(q=>q.id===id)?.pack;return !pack||learningPacks.includes(pack);};
+  // Story bosses draw from the story's backend, so their questions stay reviewable when the chosen backend is not story-ready.
+  const storyPacks=activePacks(save,{story:true});
+  const inPacks=(id:string)=>{const q=questions.find(q=>q.id===id);return !q?.pack||learningPacks.includes(q.pack)||(!!q.story&&storyPacks.includes(q.pack));};
   const packSchedule=schedule.filter(entry=>inPacks(entry.id)),reviewCount=save.wrong.filter(inPacks).length;
-  const wrongQuestions=[...new Set([...save.wrong,...schedule.filter(entry=>entry.due).map(entry=>entry.id)])].map(id=>bossQuestionById(id) ?? questions.find(q=>q.id===id)).filter((q):q is Question=>!!q&&(!q.pack||learningPacks.includes(q.pack)));
+  const wrongQuestions=[...new Set([...save.wrong,...schedule.filter(entry=>entry.due).map(entry=>entry.id)])].map(id=>bossQuestionById(id) ?? questions.find(q=>q.id===id)).filter((q):q is Question=>!!q&&inPacks(q.id));
   const near=phase==='world'&&!dialogue&&!worldMenu&&!showGuide&&!showMap&&!showSettings&&!inventoryOpen&&!dresserOpen&&!libraryShelf&&!shopType?nearbyInteraction(maps[save.area],save.pos,facing,save.story,save.quests):null;
   const nearbyHint=near?{point:near.point,label:near.kind==='event'&&near.action.kind==='chest'&&save.openedChests.includes(near.action.id)?'空の宝箱を調べる':near.label}:undefined;
   const intro=prologue[introIndex];

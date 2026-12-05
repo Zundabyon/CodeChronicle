@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / 23f9f7e + current working tree",
+  "snapshot": "2026-12-05 / 9c26cea + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -4033,7 +4033,7 @@
     },
     {
       "path": "seed.game.sql",
-      "bytes": 1407713,
+      "bytes": 1409099,
       "suffix": ".sql",
       "group": "状態・保存",
       "role": "状態・保存に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -4072,7 +4072,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 103018,
+      "bytes": 103207,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
@@ -6237,7 +6237,7 @@
     },
     {
       "path": "src/packs/rails/coreQuestions.ts",
-      "bytes": 9257,
+      "bytes": 10020,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6839,7 +6839,7 @@
     },
     {
       "path": "src/saveValidation.ts",
-      "bytes": 8329,
+      "bytes": 8355,
       "suffix": ".ts",
       "group": "保存・復元",
       "role": "セーブの型・値・IDを検証し、安全な値への補正と旧データ移行を行う。",
