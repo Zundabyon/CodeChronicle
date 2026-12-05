@@ -32,7 +32,7 @@ test('page scramble keeps its eight choices and heavy bite',()=>{
   const [next]=nextQuestion(a,s,q,q,questions);assert.equal(next.options.length,8);assert.equal(abilityDamage(a,s,1,30),14);
 });
 test('every boss has a special move, and a higher level hits harder',()=>{
-  for(const id of ['boss','ranger-read','ranger-create','ranger-update','ranger-delete','hedoro','graphius','clown','mimic-book'])
+  for(const id of ['boss','ranger-read','ranger-create','ranger-update','ranger-delete','hedoro','graphius','clown','mimic-book','samurai'])
     assert.ok(abilityOf(id)?.boss,`${id} has a special move`);
   const leak1=abilityOf('ranger-create'),leak3=abilityOf('graphius'),full={...initialAbilityState(),leak:3};
   assert.ok(abilityDamage(leak3,full,10,30)>abilityDamage(leak1,full,10,30),'LV3 leak hurts more than LV1');
