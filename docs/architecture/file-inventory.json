@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-05 / a980076 + current working tree",
+  "snapshot": "2026-12-05 / e8ff2bf + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 678,
+  "count": 722,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -31,8 +31,8 @@
     "学習・記録": 5,
     "戦闘表示": 11,
     "探索画面": 7,
-    "教材・共通データ": 4,
-    "教材・学習": 88,
+    "教材・共通データ": 1,
+    "教材・学習": 135,
     "検証": 14,
     "物語": 1,
     "物語・進行": 20,
@@ -68,7 +68,7 @@
     "learning": {
       "label": "教材・学習",
       "guide": "docs/production/learning.md",
-      "count": 112
+      "count": 156
     },
     "gameplay": {
       "label": "ゲームルール",
@@ -5354,54 +5354,6 @@
       "genre": "narrative"
     },
     {
-      "path": "src/battleQuestionsBeginnerBasics.ts",
-      "bytes": 29052,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
-      "path": "src/battleQuestionsCore.ts",
-      "bytes": 41781,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
-      "path": "src/battleQuestionsFill.ts",
-      "bytes": 43408,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
-      "path": "src/battleQuestionsMoreAdvanced.ts",
-      "bytes": 38619,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
-      "path": "src/battleQuestionsMoreBeginner.ts",
-      "bytes": 26549,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
-      "path": "src/battleQuestionsMoreIntermediate.ts",
-      "bytes": 27544,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
       "path": "src/battleTiming.ts",
       "bytes": 350,
       "suffix": ".ts",
@@ -5410,23 +5362,6 @@
       "lines": 13,
       "imports": [],
       "genre": "motion"
-    },
-    {
-      "path": "src/beginnerQuestions.ts",
-      "bytes": 10599,
-      "suffix": ".ts",
-      "group": "教材・共通データ",
-      "role": "MVC・CRUDなど、初級の共通知識を4択で定義する。",
-      "lines": 49,
-      "imports": [
-        {
-          "specifier": "./content",
-          "kind": "type",
-          "line": 1,
-          "target": "src/content.ts"
-        }
-      ],
-      "genre": "learning"
     },
     {
       "path": "src/bestiary.ts",
@@ -5502,14 +5437,6 @@
       "genre": "presentation"
     },
     {
-      "path": "src/chapterTwoQuestions.ts",
-      "bytes": 16722,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
       "path": "src/characterArt.css",
       "bytes": 1933,
       "suffix": ".css",
@@ -5560,16 +5487,8 @@
       "genre": "gameplay"
     },
     {
-      "path": "src/clownBattleQuestions.ts",
-      "bytes": 13788,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
       "path": "src/content.ts",
-      "bytes": 37782,
+      "bytes": 21822,
       "suffix": ".ts",
       "group": "教材・共通データ",
       "role": "QuestionやAreaなどの共通型、基本問題と問題配列の集約、旧マップ、住民・敵の定義を持つ。教材専用ファイルには分離しきれていない。",
@@ -5728,31 +5647,6 @@
       "group": "ゲームルール",
       "role": "ゲームルールに関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
       "genre": "gameplay"
-    },
-    {
-      "path": "src/fillQuestions.ts",
-      "bytes": 26393,
-      "suffix": ".ts",
-      "group": "教材・共通データ",
-      "role": "穴埋め選択・穴埋め入力のコード、選択肢、別解、解説を定義する。",
-      "lines": 518,
-      "imports": [
-        {
-          "specifier": "./content",
-          "kind": "type",
-          "line": 1,
-          "target": "src/content.ts"
-        }
-      ],
-      "genre": "learning"
-    },
-    {
-      "path": "src/hedoroBattleQuestions.ts",
-      "bytes": 13650,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
     },
     {
       "path": "src/heroAttackArt.ts",
@@ -5950,23 +5844,6 @@
       "genre": "operations"
     },
     {
-      "path": "src/moreQuestions.ts",
-      "bytes": 31131,
-      "suffix": ".ts",
-      "group": "教材・共通データ",
-      "role": "React・Vue・Laravel・Inertia・APIの追加4択とCLIを定義する。",
-      "lines": 141,
-      "imports": [
-        {
-          "specifier": "./content",
-          "kind": "type",
-          "line": 1,
-          "target": "src/content.ts"
-        }
-      ],
-      "genre": "learning"
-    },
-    {
       "path": "src/motion/ArtworkMotionLayer.tsx",
       "bytes": 1499,
       "suffix": ".tsx",
@@ -6000,7 +5877,479 @@
     },
     {
       "path": "src/packs/classify.ts",
-      "bytes": 2534,
+      "bytes": 2972,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/battleQuestionsCore.ts",
+      "bytes": 6628,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/battleQuestionsFill.ts",
+      "bytes": 9147,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/battleQuestionsMoreAdvanced.ts",
+      "bytes": 8682,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/battleQuestionsMoreBeginner.ts",
+      "bytes": 5281,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/battleQuestionsMoreIntermediate.ts",
+      "bytes": 6241,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/coreQuestions.ts",
+      "bytes": 2156,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/fillQuestions.ts",
+      "bytes": 5093,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/index.ts",
+      "bytes": 1625,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/http-api/moreQuestions.ts",
+      "bytes": 6087,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/index.ts",
+      "bytes": 673,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/battleQuestionsCore.ts",
+      "bytes": 7474,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/battleQuestionsFill.ts",
+      "bytes": 8764,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/battleQuestionsMoreAdvanced.ts",
+      "bytes": 8228,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/battleQuestionsMoreBeginner.ts",
+      "bytes": 6250,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/battleQuestionsMoreIntermediate.ts",
+      "bytes": 5434,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/coreQuestions.ts",
+      "bytes": 2435,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/fillQuestions.ts",
+      "bytes": 5547,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/index.ts",
+      "bytes": 1635,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel-inertia/moreQuestions.ts",
+      "bytes": 5921,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/battleQuestionsBeginnerBasics.ts",
+      "bytes": 29056,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/battleQuestionsCore.ts",
+      "bytes": 9297,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/battleQuestionsFill.ts",
+      "bytes": 8738,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/battleQuestionsMoreAdvanced.ts",
+      "bytes": 9303,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/battleQuestionsMoreBeginner.ts",
+      "bytes": 6090,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/battleQuestionsMoreIntermediate.ts",
+      "bytes": 6772,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/beginnerQuestions.ts",
+      "bytes": 10603,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/chapterTwoQuestions.ts",
+      "bytes": 16726,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/clownBattleQuestions.ts",
+      "bytes": 13792,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/coreQuestions.ts",
+      "bytes": 5338,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/coreReasons.ts",
+      "bytes": 583,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/fillQuestions.ts",
+      "bytes": 5348,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/hedoroBattleQuestions.ts",
+      "bytes": 11581,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/index.ts",
+      "bytes": 2903,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/moreQuestions.ts",
+      "bytes": 10038,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/rangerBattleQuestions.ts",
+      "bytes": 57736,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/resourceQuestions.ts",
+      "bytes": 34418,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/laravel/samuraiBattleQuestions.ts",
+      "bytes": 9912,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/battleQuestionsCore.ts",
+      "bytes": 10486,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/battleQuestionsFill.ts",
+      "bytes": 9119,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/battleQuestionsMoreAdvanced.ts",
+      "bytes": 8118,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/battleQuestionsMoreBeginner.ts",
+      "bytes": 5945,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/battleQuestionsMoreIntermediate.ts",
+      "bytes": 6474,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/coreQuestions.ts",
+      "bytes": 3317,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/coreReasons.ts",
+      "bytes": 1425,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/fillQuestions.ts",
+      "bytes": 5512,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/hedoroBattleQuestions.ts",
+      "bytes": 2386,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/index.ts",
+      "bytes": 1861,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/react/moreQuestions.ts",
+      "bytes": 6302,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/battleQuestionsCore.ts",
+      "bytes": 9803,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/battleQuestionsFill.ts",
+      "bytes": 8088,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/battleQuestionsMoreAdvanced.ts",
+      "bytes": 7452,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/battleQuestionsMoreBeginner.ts",
+      "bytes": 6111,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/battleQuestionsMoreIntermediate.ts",
+      "bytes": 5898,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/coreQuestions.ts",
+      "bytes": 3157,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/coreReasons.ts",
+      "bytes": 951,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/fillQuestions.ts",
+      "bytes": 5174,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/hedoroBattleQuestions.ts",
+      "bytes": 2407,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/index.ts",
+      "bytes": 1859,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/vue/moreQuestions.ts",
+      "bytes": 5734,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6139,7 +6488,7 @@
     },
     {
       "path": "src/quests/chapterTwoLessons.ts",
-      "bytes": 25878,
+      "bytes": 25892,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6258,7 +6607,7 @@
     },
     {
       "path": "src/quests/rangerBattles.ts",
-      "bytes": 4063,
+      "bytes": 4098,
       "suffix": ".ts",
       "group": "物語・進行",
       "role": "物語・進行に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6363,14 +6712,6 @@
       "genre": "narrative"
     },
     {
-      "path": "src/rangerBattleQuestions.ts",
-      "bytes": 57732,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
-    },
-    {
       "path": "src/recoveryCue.css",
       "bytes": 1106,
       "suffix": ".css",
@@ -6378,14 +6719,6 @@
       "role": "回復通知のCSS。",
       "lines": 8,
       "genre": "motion"
-    },
-    {
-      "path": "src/resourceQuestions.ts",
-      "bytes": 34410,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
-      "genre": "learning"
     },
     {
       "path": "src/resumeSummary.css",
@@ -6420,14 +6753,6 @@
           "target": "src/learningRecords.ts"
         }
       ],
-      "genre": "learning"
-    },
-    {
-      "path": "src/samuraiBattleQuestions.ts",
-      "bytes": 9908,
-      "suffix": ".ts",
-      "group": "教材・学習",
-      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
       "genre": "learning"
     },
     {
@@ -7008,7 +7333,7 @@
     },
     {
       "path": "src/wrongChoiceReasons.ts",
-      "bytes": 4045,
+      "bytes": 470,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "一部問題の誤答ごとの補足説明。選択肢の文字列に対応づける。",
@@ -7073,7 +7398,7 @@
     },
     {
       "path": "tests/e2e/battle-layout.test.mjs",
-      "bytes": 6671,
+      "bytes": 6685,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7097,7 +7422,7 @@
     },
     {
       "path": "tests/e2e/chapter-two-acts.test.mjs",
-      "bytes": 10658,
+      "bytes": 10672,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7137,7 +7462,7 @@
     },
     {
       "path": "tests/e2e/royal-gate-intro.test.mjs",
-      "bytes": 6435,
+      "bytes": 6449,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7153,7 +7478,7 @@
     },
     {
       "path": "tests/e2e/undersea-prologue.test.mjs",
-      "bytes": 6982,
+      "bytes": 6986,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7185,7 +7510,7 @@
     },
     {
       "path": "tests/expansion-integration.test.mjs",
-      "bytes": 3704,
+      "bytes": 3718,
       "suffix": ".mjs",
       "group": "検証",
       "role": "村と遺跡の接続・敵IDの互換性・初級問題の出題を検証する。",
@@ -7281,7 +7606,7 @@
     },
     {
       "path": "tests/resource-curriculum.test.mjs",
-      "bytes": 2990,
+      "bytes": 3018,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -7329,7 +7654,7 @@
     },
     {
       "path": "tests/world.test.mjs",
-      "bytes": 12291,
+      "bytes": 12382,
       "suffix": ".mjs",
       "group": "検証",
       "role": "ボス採点・旧世界との互換・素材分類・穴埋め形式・出題の抽選を検証する。",

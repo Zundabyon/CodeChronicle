@@ -33,7 +33,7 @@ async function press(page,keyName,times=1){for(let i=0;i<times;i++)await page.ke
 async function current(page){
   await page.locator('.question-card h3').waitFor();
   const prompt=await page.locator('.question-card h3').innerText(),options=await page.locator('.options button').allInnerTexts();
-  return page.evaluate(async ({prompt,options})=>{const {hedoroBattleQuestions}=await import('/src/hedoroBattleQuestions.ts');
+  return page.evaluate(async ({prompt,options})=>{const {packQuestions:hedoroBattleQuestions}=await import('/src/packs/index.ts');
     return hedoroBattleQuestions.find(q=>q.prompt===prompt&&options.some(text=>text.includes(q.options[0])));},{prompt,options});
 }
 

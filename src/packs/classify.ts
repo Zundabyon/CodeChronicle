@@ -1,8 +1,13 @@
 import type { Question } from '../content';
-import { rangerBattleSets } from '../rangerBattleQuestions';
-import { hedoroBattleSet } from '../hedoroBattleQuestions';
-import { clownBattleSet } from '../clownBattleQuestions';
-import { samuraiBattleSet } from '../samuraiBattleQuestions';
+import { rangerBattleSets } from './laravel/rangerBattleQuestions';
+import { clownBattleSet } from './laravel/clownBattleQuestions';
+import { samuraiBattleSet } from './laravel/samuraiBattleQuestions';
+import { hedoroBattleQuestions as hedoroLaravel } from './laravel/hedoroBattleQuestions';
+import { hedoroBattleQuestions as hedoroReact } from './react/hedoroBattleQuestions';
+import { hedoroBattleQuestions as hedoroVue } from './vue/hedoroBattleQuestions';
+
+/** The sludge lord reviews chapters one and two, so its set spans the backend and both frontend packs. */
+export const hedoroBattleSet: string[] = [...hedoroLaravel, ...hedoroReact, ...hedoroVue].map(({ id }) => id);
 
 // Language packs (docs/architecture/language-packs.md). Every question belongs to exactly one pack.
 export type PackId = 'laravel' | 'react' | 'vue' | 'laravel-inertia' | 'http-api';

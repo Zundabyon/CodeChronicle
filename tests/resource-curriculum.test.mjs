@@ -2,10 +2,10 @@ import {test,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});after(()=>server.close());
-const {resourceTrials}=await server.ssrLoadModule('/src/resourceQuestions.ts');
+const {resourceTrials}=await server.ssrLoadModule('/src/packs/laravel/resourceQuestions.ts');
 const {questions}=await server.ssrLoadModule('/src/content.ts');
 const {questReviewSteps}=await server.ssrLoadModule('/src/quests/review.ts');
-const {rangerBattleSets}=await server.ssrLoadModule('/src/rangerBattleQuestions.ts');
+const {rangerBattleSets}=await server.ssrLoadModule('/src/packs/laravel/rangerBattleQuestions.ts');
 test('resource lessons are registered, cover seven roles and separate practice from new board scenarios',()=>{
  assert.equal(resourceTrials.length,31);
  const steps=questReviewSteps('village-ledger'),ids=new Set(steps.map(s=>s.trigger.questionId));

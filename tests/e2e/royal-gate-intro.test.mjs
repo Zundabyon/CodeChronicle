@@ -33,7 +33,7 @@ async function press(page,keyName,times=1){for(let i=0;i<times;i++)await page.ke
 async function current(page,mod='clownBattleQuestions'){
   await page.locator('.question-card h3').waitFor();
   const prompt=await page.locator('.question-card h3').innerText(),options=await page.locator('.options button').allInnerTexts();
-  return page.evaluate(async ({prompt,options,mod})=>{const set=Object.values(await import(`/src/${mod}.ts`)).find(Array.isArray);
+  return page.evaluate(async ({prompt,options,mod})=>{const set=Object.values(await import(`/src/packs/laravel/${mod}.ts`)).find(Array.isArray);
     return set.find(q=>q.prompt===prompt&&options.some(text=>text.includes(q.options[0])));},{prompt,options,mod});
 }
 async function fight(page,mod){

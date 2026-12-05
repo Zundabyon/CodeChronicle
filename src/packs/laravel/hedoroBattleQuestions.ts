@@ -1,16 +1,16 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // 序幕「海底の古道」ボス、ヘドロの主・スパゲッティ戦。汚いコードを読み解く第一章・第二章の総復習。
 // Snippets are not executed. Format follows rangerBattleQuestions.ts (wrong option paired with its reason).
 type Wrong = [option: string, reason: string];
-let ordinal = 0;
 const reasons: Record<string, Record<string, string>> = {};
 const battle = (
   id: string, topic: Question['topic'], prompt: string, correct: string, wrongs: [Wrong, Wrong, Wrong],
   explanation: string, code: string, filename = 'ヘドロの主戦 / Laravel', extra: Partial<Question> = {},
 ): Question => {
   const options = [correct, ...wrongs.map(([option]) => option)];
-  const answer = ordinal++ % 4;
+  // The answer slot follows the question number, so splitting the set across packs keeps every slot.
+  const answer = (Number(id.slice(id.lastIndexOf('-') + 1)) - 1) % 4;
   options.splice(answer, 0, options.shift()!);
   reasons[id] = Object.fromEntries(wrongs);
   return {
@@ -19,7 +19,6 @@ const battle = (
     code, filename, ...extra,
   };
 };
-
 export const hedoroBattleQuestions: Question[] = [
   // 役割を見抜く
   battle('hedoro-1', 'laravel',
@@ -114,29 +113,6 @@ export const hedoroBattleQuestions: Question[] = [
     ],
     'resource では PUT/PATCH /lamps/{id} が update。このルート定義は destroy を割り当てていて、更新のつもりが削除になる。',
     "Route::get('/lamps',[LampController::class,'index']);Route::post('/lamps',[LampController::class,'store']);\nRoute::put('/lamps/{id}',[LampController::class,'destroy']); // ←ここ"),
-  // 第一章の基礎（フロント）
-  battle('hedoro-10', 'frontend',
-    'ボタンを押しても数字が増えない React のコード。直し方は？',
-    'count++ ではなく setCount(count + 1) で更新する',
-    [
-      ['useState をやめて let count = 0 にする', '普通の変数は変えても再描画されません。画面に反映するには state とその setter が必要です。'],
-      ['count を props で受け取る', 'props は親から渡される読み取り専用の値で、子が書き換えるものではありません。'],
-      ['onClick を onclick に書き換える', 'JSX のイベントは onClick と書きます。問題はイベント名ではなく、state の更新方法です。'],
-    ],
-    'state を直接 count++ で書き換えても React は再描画しない。setter の setCount で新しい値を渡す。',
-    'const [count,setCount]=useState(0)\nreturn <button onClick={()=>{count++}}>{count}</button>',
-    'ヘドロの主戦 / React', { track: 'react' }),
-  battle('hedoro-11', 'frontend',
-    '子コンポーネントが、親から受け取った title を書き換えようとしている。Vue で正しい考え方は？',
-    'props は読み取り専用なので、親に変更を伝えて親の値を変える',
-    [
-      ['props.title に直接代入すれば親の値も変わる', 'props は子から書き換えないものです。Vue は警告を出し、親の値も変わりません。'],
-      ['props を使わず子で title を ref で作り直せば親も変わる', '子で作った ref は子だけの値です。親の title とはつながりません。'],
-      ['defineProps を2回書けば書き換えられる', 'defineProps を何回書いても props は読み取り専用のままです。'],
-    ],
-    'props は親から子への一方向。子は emit で親に伝え、親が自分の state を変える。',
-    "<script setup>\nconst props=defineProps(['title'])\nfunction fix(){ props.title='直した' } // ???\n</script>",
-    'ヘドロの主戦 / Vue', { track: 'vue' }),
   // 混合：一見 update に見えて実は別ID
   battle('hedoro-12', 'laravel',
     'PATCH /items/22 で灯油の在庫を直したのに、薪の行が書き換わった。原因は？',
@@ -150,5 +126,4 @@ export const hedoroBattleQuestions: Question[] = [
     '// items: 22 灯油 / 23 薪。フォームの隠し値 id には 23 が残っていた\npublic function update(Request $r,$id){ $i=Item::findOrFail($r->id);\n  $i->stock=$r->stock; $i->save(); return back(); }'),
 ];
 
-export const hedoroBattleSet: string[] = hedoroBattleQuestions.map(({ id }) => id);
 export const hedoroBattleReasons: Record<string, Record<string, string>> = reasons;

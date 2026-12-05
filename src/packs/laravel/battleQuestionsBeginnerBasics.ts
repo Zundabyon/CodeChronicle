@@ -1,4 +1,4 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // Companion set for beginnerQuestions: one new code-free fundamental per original item.
 // Same helper shape; answer slots rotate so memorizing A is not enough.

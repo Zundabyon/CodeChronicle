@@ -14,7 +14,7 @@ const {moveEnemies,spawnEnemies}=await server.ssrLoadModule('/src/enemyMovement.
 const {bossStages,bossGuardHp,bossQuestion,bossQuestionById,bossCommandResult,bossStrike,bossGuardBroken}=await server.ssrLoadModule('/src/bossBattle.ts');
 
 const {selectQuestion,inputIsCorrect}=await server.ssrLoadModule('/src/questionSelection.ts');
-const {fillQuestions}=await server.ssrLoadModule('/src/fillQuestions.ts');
+const fillQuestions=(await server.ssrLoadModule('/src/content.ts')).questions.filter(q=>/^fill-/.test(q.id)&&q.kind.startsWith('fill-')&&!/^(battle|bf)/.test(q.id));
 
 test('every weapon must repair all three boss guards before victory',()=>{
   for (const damage of [1,2,3,6,100]) {

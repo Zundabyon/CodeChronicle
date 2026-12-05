@@ -1,8 +1,8 @@
 import type { Enemy } from '../content';
-import { rangerBattleSets } from '../rangerBattleQuestions';
-import { hedoroBattleSet } from '../hedoroBattleQuestions';
-import { clownBattleSet } from '../clownBattleQuestions';
-import { samuraiBattleSet } from '../samuraiBattleQuestions';
+import { rangerBattleSets } from '../packs/laravel/rangerBattleQuestions';
+import { hedoroBattleSet } from '../packs/classify';
+import { clownBattleSet } from '../packs/laravel/clownBattleQuestions';
+import { samuraiBattleSet } from '../packs/laravel/samuraiBattleQuestions';
 import { questions } from '../content';
 
 // Required story battles: each attempt draws `count` questions at random from the set; one correct answer is one point of damage.

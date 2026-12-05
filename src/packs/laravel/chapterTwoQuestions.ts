@@ -1,4 +1,4 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // Original teaching examples. Villager is an Eloquent model; snippets are not executed.
 export const chapterTwoQuestions: Question[] = [

@@ -1,4 +1,4 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // 第四章 四天王・機巧侍ステータス（仮）戦。HTTPステータスコードの読み分けと、Laravelの認可（abort・authorize・Gate・Policy）。
 // 柱は「401＝誰か分からない」「403＝誰か分かったうえで駄目」の区別。Snippets are not executed. Format follows clownBattleQuestions.ts.

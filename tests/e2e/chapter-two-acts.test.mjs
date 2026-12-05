@@ -30,7 +30,7 @@ async function advance(page){for(let i=0;i<80&&await page.locator('.dialogue-box
 async function talkToOrl(page){await page.locator('.world-viewport').focus();await page.keyboard.press('Enter');await page.locator('.dialogue-box').waitFor();}
 async function current(page){
   await page.locator('.question-card h3').waitFor();const prompt=await page.locator('.question-card h3').innerText();
-  return page.evaluate(async prompt=>{const {rangerBattleQuestions}=await import('/src/rangerBattleQuestions.ts');return rangerBattleQuestions.find(q=>q.prompt===prompt);},prompt);
+  return page.evaluate(async prompt=>{const {rangerBattleQuestions}=await import('/src/packs/laravel/rangerBattleQuestions.ts');return rangerBattleQuestions.find(q=>q.prompt===prompt);},prompt);
 }
 async function winBattle(page,count){
   for(let i=0;i<count;i++){

@@ -1,5 +1,5 @@
-import type { Question } from './content';
-import type { QuestStudy, ResourceAction, TableSnapshot } from './quests/studyTypes';
+import type { Question } from '../../content';
+import type { QuestStudy, ResourceAction, TableSnapshot } from '../../quests/studyTypes';
 
 // Original examples for Laravel's ordinary web Route::resource, not apiResource.
 // Controller snippets omit imports; Request, Villager and Post are configured classes.

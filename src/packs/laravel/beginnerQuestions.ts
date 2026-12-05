@@ -1,4 +1,4 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // Short, code-free fundamentals shared by every frontend/connection route.
 // Each item asks one thing; rotate answer slots so memorizing A is not enough.

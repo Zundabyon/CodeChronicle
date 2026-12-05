@@ -1,4 +1,4 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // 第四章導入「王都の関所街」四天王・道化師エヌコイールイーチ戦。第三章（1対多）のふり返りと、N+1問題・with によるEager Loading。
 // Snippets are not executed. Format follows hedoroBattleQuestions.ts (wrong option paired with its reason).

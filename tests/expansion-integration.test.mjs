@@ -8,7 +8,7 @@ const {worldMaps,reachableMapCells,eventAt,canEnemyOccupyMap,canWalkOnMap}=await
 const {mountainVillageGate,mountainVillageReturn}=await server.ssrLoadModule('/src/world/mountainVillage.ts');
 const {dungeonEntry,dungeonExit}=await server.ssrLoadModule('/src/world/caveLayout.ts');
 const {questions}=await server.ssrLoadModule('/src/content.ts');
-const {beginnerQuestions}=await server.ssrLoadModule('/src/beginnerQuestions.ts');
+const {beginnerQuestions}=await server.ssrLoadModule('/src/packs/laravel/beginnerQuestions.ts');
 const key=({x,y})=>`${x},${y}`;
 
 test('nearby village joins the existing cave road with a safe return and rest stop',()=>{

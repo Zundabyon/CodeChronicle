@@ -1,4 +1,4 @@
-import type { Question } from './content';
+import type { Question } from '../../content';
 
 // Original examples for Laravel's ordinary web Route::resource. Snippets are not executed.
 // Each wrong option is paired with its reason, so the reason key always matches the option text exactly.

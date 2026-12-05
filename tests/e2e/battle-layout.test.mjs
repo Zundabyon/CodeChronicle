@@ -56,7 +56,7 @@ for(const [width,height] of [[1366,768],[1280,720],[1440,900],[1470,800]]){
   test(`ranger battle fits and its next button shows at ${width}x${height}`,{timeout:60000},async t=>{
     const page=await rangerBattle(t,viewport);const m=await bottom(page);console.log(`${width}x${height} ranger`,m);fits(m,'ranger');
     const prompt=await page.locator('.question-card h3').innerText();
-    const q=await page.evaluate(async prompt=>{const {rangerBattleQuestions}=await import('/src/rangerBattleQuestions.ts');return rangerBattleQuestions.find(q=>q.prompt===prompt);},prompt);
+    const q=await page.evaluate(async prompt=>{const {rangerBattleQuestions}=await import('/src/packs/laravel/rangerBattleQuestions.ts');return rangerBattleQuestions.find(q=>q.prompt===prompt);},prompt);
     await page.locator('.options button').nth(await answerAt(page,'.options button',q)).click();const next=page.getByRole('button',{name:/次の問題へ/});await next.waitFor();
     const nb=await next.evaluate(el=>Math.round(el.getBoundingClientRect().bottom));console.log(`${width}x${height} next`,nb);assert.ok(nb<=height,`next button ends at ${nb} of ${height}`);
   });
