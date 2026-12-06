@@ -258,7 +258,8 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   const reloadForStory=useCallback((next:Save,then?:'chapter1'|'chapter2'):boolean=>{
     if(storyBackend(next.backend)===storyPackBackend)return false;
     if(!persistSave(next)){setToast('保存できなかったため、学習内容を切り替えられませんでした。');return true;}
-    try{if(then)sessionStorage.setItem(PENDING_START,then);}catch{/* the adventure still resumes from the title */}
+    // The save itself just succeeded, so the same storage holds the start mark.
+    try{if(then)localStorage.setItem(PENDING_START,then);}catch{/* the adventure still resumes from the title */}
     location.reload();return true;
   },[persistSave]);
   useEffect(() => {
@@ -278,8 +279,10 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   // Switching packs keeps the story, level and records; say so once so nothing looks lost.
   const changePacks=useCallback((change:{backend?:Backend;track?:Frontend;inertia?:boolean})=>{const s0=stateRef.current;if((change.backend??s0.backend)===s0.backend&&(change.track??s0.track)===s0.track&&(change.inertia??s0.inertia)===s0.inertia)return;// Switching to another story reloads the page, so it waits until no battle or conversation is in progress.
     if(storyBackend(change.backend??s0.backend)!==storyPackBackend&&(phaseRef.current==='battle'||dialogueRef.current)){setToast('戦闘や会話が終わってから、裏側を切り替えてください。');return;}
-    update(s=>({...s,...change}));setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');
-    reloadForStory(stateRef.current);},[update,reloadForStory]);
+    const next={...s0,...change};
+    // Another story is saved before anything changes on screen, so a failed save leaves the old settings intact.
+    if(storyBackend(next.backend)!==storyPackBackend){reloadForStory(next);return;}
+    update(()=>next);setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');},[update,reloadForStory]);
   useEffect(()=>{
     if(!dialogue)return;const line=dialogue.lines[dialogue.index];if(!line)return;
     const text=typeof line==='string'?line:line.text,speaker=typeof line==='string'?dialogue.speaker:line.speaker;
@@ -798,8 +801,8 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
       story:'rescued',completed:true,bossDefeated:true,magicUsed:true,defeated:['boss'],
       level:3,xp:24,hp:maxHp(3),mp:maxMp(3),gold:250,area:'town',pos:maps.town.entry,
     });
-    update(()=>next);
     if(reloadForStory(next,startChapter===2?'chapter2':'chapter1'))return;
+    update(()=>next);
     const positions=spawnEnemies(next.defeated);enemyPositionsRef.current=positions;setEnemyPositions(positions);
     setHasSave(true); setPhase('world');
     if(startChapter===2)startQuest('village-ledger');else playStory(wakingScene);
@@ -807,7 +810,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   // A fresh adventure that reloaded to load its story pack starts here, once.
   useEffect(()=>{
     let then:string|null=null;
-    try{then=sessionStorage.getItem(PENDING_START);sessionStorage.removeItem(PENDING_START);}catch{return;}
+    try{then=localStorage.getItem(PENDING_START);localStorage.removeItem(PENDING_START);}catch{return;}
     if(!then||!loaded.save)return;
     setHasSave(true);setPhase('world');
     if(then==='chapter2')startQuest('village-ledger');else playStory(wakingScene);

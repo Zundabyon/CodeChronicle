@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / aad4eb1 + current working tree",
+  "snapshot": "2026-12-06 / deb25cf + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -4088,7 +4088,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 104998,
+      "bytes": 105254,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
