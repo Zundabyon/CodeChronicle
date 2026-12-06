@@ -77,4 +77,3 @@ export const reasons: Record<string, Record<string, string>> = {
   ...rangerBattleReasons,
   ...samuraiBattleReasons,
 };
-export { bossHints } from './bossHints';

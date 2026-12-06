@@ -1,4 +1,5 @@
-import { roomNames } from '../packs/laravel/roomNames';
+import { storyPack } from '../packs/story';
+const { roomNames } = storyPack;
 import type { Area, Point } from '../content';
 import type { TerrainId, PropId } from './catalog';
 import { memoryDungeonLayouts } from './memoryDungeonLayouts';

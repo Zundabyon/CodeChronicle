@@ -28,3 +28,21 @@ export const guardianStages = [
     restored: '新しい設定が読み込まれた！ 最後の防御を崩し、知識の扉を開こう。',
   },
 ] as const;
+
+/** Grades a typed repair command; equivalent forms are recognized, and nothing is ever run. */
+export function gradeRepair(stage: number, input: string): { correct: boolean; reason: string } {
+  // Recognize explicit equivalent forms; this never runs shell commands.
+  const tokens = input.trim().split(/\s+/).map(token => token.replace(/^(['"])(.*)\1$/, '$2'));
+  if (tokens[0] === 'php') tokens.shift();
+  if (tokens[0] === './artisan') tokens[0] = 'artisan';
+  if (tokens.shift() !== 'artisan') return { correct: false, reason: 'Artisanで操作します。php artisan に続けてコマンドを入力しよう。' };
+  const args = tokens.filter(token => token !== '--no-interaction' && token !== '-n');
+  const valid = stage === 0 ? args.length === 2 && args[0] === 'make:controller' && args[1] === 'NoteController'
+    : stage === 1 ? args[0] === 'migrate' && args.slice(1).every(token => token === '--step')
+    : args.length === 1 && args[0] === 'config:clear';
+  if (valid) return { correct: true, reason: guardianStages[stage].restored };
+  const reason = stage === 0 ? '今回はNoteControllerの標準の雛形が必要です。名前・大文字小文字・生成方法を確認しよう。'
+    : stage === 1 ? '必要なのは未実行のマイグレーションの適用です。確認だけの操作や、テーブルを作り直す操作とは違います。'
+    : '設定キャッシュだけが対象です。データキャッシュの削除や、他のキャッシュも消す操作とは区別しよう。';
+  return { correct: false, reason };
+}

@@ -1,4 +1,5 @@
-import { chapterTwoLessons } from '../packs/laravel/chapterTwoLessons';
+import { storyPack } from '../packs/story';
+const { chapterTwoLessons } = storyPack;
 import { chapterTwoOpening, chapterTwoAttack, chapterTwoFound, chapterTwoEnding, chapterThreeDeparture, hedoroBeforeBattle, hedoroDefeated, royalGateHaven, clownBeforeBattle, clownDefeated, samuraiGateOpening, samuraiBeforeBattle, samuraiDefeated, fumiTalk, villagerTalk } from './chapterScenes';
 import type { QuestDefinition, QuestStates } from './types';
 export const questDefinitions:QuestDefinition[]=[

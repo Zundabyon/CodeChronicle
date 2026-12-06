@@ -1,6 +1,7 @@
 import type { Enemy, Question } from '../content';
 import { activePacks, type Backend, type ConceptId, type Frontend } from '../packs/classify';
-import { bossHints } from '../packs/laravel';
+import { storyPack, storyPackBackend } from '../packs/story';
+const { bossHints } = storyPack;
 import { questions } from '../content';
 
 // Required story battles: each attempt draws `count` questions at random from the set; one correct answer is one point of damage.
@@ -8,8 +9,6 @@ import { questions } from '../content';
 // Enemy ids double as sprite names (public/sprites/<id>-right.png).
 type RangerBattle = { enemy: Enemy; set: string[]; count: number; hint: string };
 const foe = (id: string, name: string, attackName: string): Enemy => ({ id, name, attackName, x: 0, y: 0, icon: '✦' });
-// shortcut: the only backend pack is laravel; read the chosen backend from the learning settings when a second one arrives.
-const backend = 'laravel';
 const story = (concept: ConceptId) => questions.filter(q => q.story && q.concept === concept).map(q => q.id);
 const boss = (id: string, name: string, attackName: string, concept: ConceptId, count: number): RangerBattle =>
   ({ enemy: foe(id, name, attackName), set: story(concept), count, hint: bossHints[concept] ?? '' });
@@ -21,7 +20,7 @@ export const rangerBattles: Record<string, RangerBattle> = {
   graphius: boss('graphius', '記録卿グラフィウス', '羽ペンの裁定', 'crud', 7),
   // Optional side boss: three hard backend questions; its bite takes almost half the hero's HP.
   'mimic-book': { enemy: foe('mimic-book', '人喰い図鑑ミミック', 'ページばさみ'), count: 3,
-    set: questions.filter(q => q.difficulty === 'advanced' && q.pack === backend && q.options).map(q => q.id), hint: bossHints.advanced ?? '' },
+    set: questions.filter(q => q.difficulty === 'advanced' && q.pack === storyPackBackend && q.options).map(q => q.id), hint: bossHints.advanced ?? '' },
   clown: boss('clown', '道化師エヌコイールイーチ', 'お一人様ずつご案内', 'n-plus-one', 7),
   samurai: boss('samurai', '機巧侍ステータス', '火縄砲・五〇〇', 'http-authz', 7),
   // The sludge lord reviews chapters one and two, frontend included: it draws from the backend and the chosen frontend.

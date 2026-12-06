@@ -1,4 +1,5 @@
-import { guideLines } from '../packs/laravel/guideLines';
+import { storyPack } from '../packs/story';
+const { guideLines } = storyPack;
 import type { Area } from '../content';
 import type { TerrainId } from './catalog';
 import type { WorldMapInput, CharacterPlacement, PropPlacement, MapEvent } from './maps';

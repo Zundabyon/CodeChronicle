@@ -5,7 +5,8 @@ import { QuestStudyPanel } from './quests/QuestStudyPanel';
 import type { QuestStudy } from './quests/studyTypes';
 import { memoryBattleQuestion } from './quests/memoryBattleQuestion';
 import { rangerBattles, drawSet } from './quests/rangerBattles';
-import { activePacks, hasInertia, storyReadyBackends, type Backend, type Frontend } from './packs/classify';
+import { activePacks, hasInertia, storyBackend, storyReadyBackends, type Backend, type Frontend } from './packs/classify';
+import { storyPackBackend } from './packs/story';
 import { fumiLine, villagerLines } from './quests/definitions';
 import './questLearning.css';
 import './chapterStart.css';
@@ -266,7 +267,9 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(''),3500); return () => clearTimeout(t); } },[toast]);
   const update = useCallback((fn: (s: Save) => Save) => { const next = fn(stateRef.current); stateRef.current = next; setSave(next); },[]);
   // Switching packs keeps the story, level and records; say so once so nothing looks lost.
-  const changePacks=useCallback((change:{backend?:Backend;track?:Frontend;inertia?:boolean})=>{const s0=stateRef.current;if((change.backend??s0.backend)===s0.backend&&(change.track??s0.track)===s0.track&&(change.inertia??s0.inertia)===s0.inertia)return;update(s=>({...s,...change}));setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');},[update]);
+  const changePacks=useCallback((change:{backend?:Backend;track?:Frontend;inertia?:boolean})=>{const s0=stateRef.current;if((change.backend??s0.backend)===s0.backend&&(change.track??s0.track)===s0.track&&(change.inertia??s0.inertia)===s0.inertia)return;update(s=>({...s,...change}));setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');
+    // The story pack is fixed when the game loads (packs/story.ts); a backend with another story reloads with the save kept.
+    if(storyBackend(change.backend??s0.backend)!==storyPackBackend){persistSave({...stateRef.current});location.reload();}},[update,persistSave]);
   useEffect(()=>{
     if(!dialogue)return;const line=dialogue.lines[dialogue.index];if(!line)return;
     const text=typeof line==='string'?line:line.text,speaker=typeof line==='string'?dialogue.speaker:line.speaker;

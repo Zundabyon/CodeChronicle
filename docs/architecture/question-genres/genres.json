@@ -1,0 +1,1400 @@
+{
+  "genres": [
+    {
+      "id": "project-cli",
+      "name": "プロジェクト構成とCLI",
+      "goal": "フレームワークの標準フォルダ配置と、雛形生成・一覧・ヘルプ・キャッシュ消去などの開発用コマンドを使い分けられる。"
+    },
+    {
+      "id": "mvc-roles",
+      "name": "MVCの役割分担",
+      "goal": "リクエストを受ける・データを扱う・画面を作るという仕事を、Controller・Model・Viewのどこに置くか判断できる。"
+    },
+    {
+      "id": "crud-concepts",
+      "name": "CRUDの概念",
+      "goal": "身近な操作をCreate・Read・Update・Deleteに分類し、それぞれで保存データがどう変わるかを説明できる。"
+    },
+    {
+      "id": "http-semantics",
+      "name": "HTTPメソッドとステータスコード",
+      "goal": "操作に合うHTTPメソッドを選び、2xx/3xx/4xx/5xxの代表的なステータスコードの意味と使いどころを判断できる。"
+    },
+    {
+      "id": "routing",
+      "name": "ルーティング",
+      "goal": "URLとHTTPメソッドを処理へ結び付け、ルートパラメータや名前付きルートからURL・リダイレクト先を組み立てられる。"
+    },
+    {
+      "id": "resource-actions",
+      "name": "リソースルートと7つのアクション",
+      "goal": "REST形式のリソースで、メソッドとパスの組から index/show/create/store/edit/update/destroy のどれが動くかを対応付けられる。"
+    },
+    {
+      "id": "views",
+      "name": "ビューとテンプレート",
+      "goal": "テンプレートにデータを埋め込み、エスケープ・繰り返し・フォーム部品を使って画面を組み立てられる。"
+    },
+    {
+      "id": "migrations",
+      "name": "マイグレーションとスキーマ",
+      "goal": "テーブル構造の変更をマイグレーションとして書き・適用・巻き戻しし、列の型やNULL許可、初期データ投入を選べる。"
+    },
+    {
+      "id": "model-basics",
+      "name": "モデルとORMの基本",
+      "goal": "モデルとテーブルの命名規約、一括代入できる属性や出力から隠す属性など、モデル定義の基本を説明できる。"
+    },
+    {
+      "id": "data-read",
+      "name": "取得（Read）とデータへの影響",
+      "goal": "条件・1件・並び替え・ページ分割の取得を書き分け、見つからない場合の404や、読み取りでDBが変わらないことを判断できる。"
+    },
+    {
+      "id": "data-create",
+      "name": "作成（Create）とデータへの影響",
+      "goal": "新規レコードを保存する処理を読み、保存の有無と件数の変化、フォーム表示と保存の違いを判断できる。"
+    },
+    {
+      "id": "data-update",
+      "name": "更新（Update）とデータへの影響",
+      "goal": "対象を1件に絞った更新を書き、条件漏れの一括更新や保存忘れによる結果の違いを判断できる。"
+    },
+    {
+      "id": "data-delete",
+      "name": "削除（Delete）とデータへの影響",
+      "goal": "対象を確かめてから1件だけ削除し、条件漏れの一括削除・取り消せない削除・論理削除と復元を区別できる。"
+    },
+    {
+      "id": "relations",
+      "name": "リレーション",
+      "goal": "1対多・多対1の関連を定義し、外部キーの置き場所と、関連をたどった結果の型（1件か複数か）を判断できる。"
+    },
+    {
+      "id": "query-efficiency",
+      "name": "N+1と問い合わせ効率",
+      "goal": "ループ内の関連読み込みによるN+1を問い合わせ回数で見抜き、事前読み込みや件数集計で減らせる。"
+    },
+    {
+      "id": "validation",
+      "name": "バリデーション",
+      "goal": "保存前に入力を検証する規則を選び、失敗時に保存されず入力へ戻る流れと、検証済みの値だけを使う理由を説明できる。"
+    },
+    {
+      "id": "authz",
+      "name": "認証と認可",
+      "goal": "ログインの有無（認証）と、その人が対象を操作してよいか（認可）を区別し、所有者確認やポリシー・ミドルウェアで拒否できる。"
+    },
+    {
+      "id": "security",
+      "name": "セキュリティと信頼境界",
+      "goal": "利用者が送る値を信用せず、所有者IDの付け替え・機密属性の出力・連続送信などを防ぐ書き方を選べる。"
+    },
+    {
+      "id": "transactions",
+      "name": "トランザクションと非同期処理",
+      "goal": "複数の保存を一体として成功・失敗させ、コミット後にだけ通知やジョブを動かす判断ができる。"
+    },
+    {
+      "id": "testing",
+      "name": "テストとテストデータ",
+      "goal": "テストの実行方法と、ファクトリなどのテスト用データの作り方を理解し、変更を自動で確かめられる。"
+    }
+  ],
+  "assignments": {
+    "l-b-cli": "project-cli",
+    "l-b-cli-2": "project-cli",
+    "l-b-cli-3": "project-cli",
+    "l-i-cli": "project-cli",
+    "l-i-cli-2": "project-cli",
+    "l-a-cli-2": "project-cli",
+    "l-a-cli-3": "project-cli",
+    "l-b-cli-4": "project-cli",
+    "l-b-cli-5": "project-cli",
+    "l-i-cli-4": "project-cli",
+    "l-i-cli-7": "project-cli",
+    "l-a-cli-4": "project-cli",
+    "bb2-model-folder": "project-cli",
+    "bb2-controller-folder": "project-cli",
+    "l-i-2": "migrations",
+    "l-i-cli-3": "migrations",
+    "l-a-cli": "migrations",
+    "l-b-cli-6": "migrations",
+    "l-i-cli-5": "migrations",
+    "l-i-cli-6": "migrations",
+    "l-b-9": "migrations",
+    "l-b-cli-7": "migrations",
+    "l-a-cli-7": "migrations",
+    "bf2-laravel-beginner-2": "migrations",
+    "bc2-l-i-2": "migrations",
+    "bmb2-l-b-9": "migrations",
+    "l-a-cli-5": "testing",
+    "l-a-cli-6": "testing",
+    "basics-mvc-name": "mvc-roles",
+    "basics-mvc-m": "mvc-roles",
+    "basics-mvc-v": "mvc-roles",
+    "basics-mvc-c": "mvc-roles",
+    "basics-mvc-model-notes": "mvc-roles",
+    "basics-mvc-view-list": "mvc-roles",
+    "basics-mvc-controller-request": "mvc-roles",
+    "basics-mvc-separation": "mvc-roles",
+    "basics-mvc-view-color": "mvc-roles",
+    "basics-mvc-model-not-db": "mvc-roles",
+    "basics-mvc-view-not-save": "mvc-roles",
+    "basics-mvc-library": "mvc-roles",
+    "l-b-4": "mvc-roles",
+    "bb2-mvc-flow": "mvc-roles",
+    "bb2-view-receives-data": "mvc-roles",
+    "bb2-controller-response": "mvc-roles",
+    "bb2-model-reuse": "mvc-roles",
+    "bb2-model-new-field": "mvc-roles",
+    "bb2-view-content": "mvc-roles",
+    "bb2-library-controller": "mvc-roles",
+    "l-b-2": "mvc-roles",
+    "l-b-5": "mvc-roles",
+    "bb2-blade-extension": "views",
+    "bmb2-l-b-4": "views",
+    "l-b-1": "routing",
+    "l-i-3": "routing",
+    "bc2-l-b-1": "routing",
+    "bc2-l-i-3": "routing",
+    "bmb2-l-b-7": "routing",
+    "fill-laravel-beginner-1": "routing",
+    "fill-laravel-beginner-2": "routing",
+    "bmi2-l-i-2": "routing",
+    "l-b-6": "resource-actions",
+    "l-i-4": "resource-actions",
+    "l-i-5": "resource-actions",
+    "l-i-7": "resource-actions",
+    "l-b-8": "resource-actions",
+    "bmb2-l-b-6": "resource-actions",
+    "bmb2-l-b-8": "resource-actions",
+    "bmi2-l-i-4": "resource-actions",
+    "resource-read-index-role": "resource-actions",
+    "resource-read-route": "resource-actions",
+    "resource-read-transfer": "resource-actions",
+    "resource-update-edit-role": "resource-actions",
+    "resource-update-edit-route": "resource-actions",
+    "resource-update-http": "resource-actions",
+    "resource-create-form-role": "resource-actions",
+    "resource-create-submit-route": "resource-actions",
+    "resource-create-transfer": "resource-actions",
+    "resource-delete-http": "resource-actions",
+    "resource-checkpoint-index": "resource-actions",
+    "resource-checkpoint-create": "resource-actions",
+    "resource-checkpoint-edit": "resource-actions",
+    "ranger-r-2": "resource-actions",
+    "ranger-r-3": "resource-actions",
+    "ranger-c-3": "resource-actions",
+    "ranger-c-5": "resource-actions",
+    "ranger-c-9": "resource-actions",
+    "ranger-u-3": "resource-actions",
+    "ranger-u-4": "resource-actions",
+    "ranger-u-8": "resource-actions",
+    "ranger-d-2": "resource-actions",
+    "ranger-d-4": "resource-actions",
+    "ranger-d-5": "resource-actions",
+    "ranger-d-8": "resource-actions",
+    "ranger-d-9": "resource-actions",
+    "graphius-2": "resource-actions",
+    "graphius-3": "resource-actions",
+    "graphius-6": "resource-actions",
+    "graphius-12": "resource-actions",
+    "hedoro-1": "resource-actions",
+    "hedoro-2": "resource-actions",
+    "hedoro-3": "resource-actions",
+    "hedoro-9": "resource-actions",
+    "basics-crud-name": "crud-concepts",
+    "basics-crud-c": "crud-concepts",
+    "basics-crud-r": "crud-concepts",
+    "basics-crud-u": "crud-concepts",
+    "basics-crud-d": "crud-concepts",
+    "basics-crud-create-post": "crud-concepts",
+    "basics-crud-read-detail": "crud-concepts",
+    "basics-crud-update-title": "crud-concepts",
+    "basics-crud-delete-note": "crud-concepts",
+    "basics-crud-read-list": "crud-concepts",
+    "basics-crud-create-villager": "crud-concepts",
+    "basics-crud-update-address": "crud-concepts",
+    "basics-crud-delete-book": "crud-concepts",
+    "basics-crud-not-create": "crud-concepts",
+    "basics-crud-same-record": "crud-concepts",
+    "basics-crud-no-change": "crud-concepts",
+    "basics-crud-delete-vs-update": "crud-concepts",
+    "basics-crud-form-not-save": "crud-concepts",
+    "basics-crud-todo-add": "crud-concepts",
+    "basics-crud-todo-done": "crud-concepts",
+    "bb2-crud-full-words": "crud-concepts",
+    "bb2-create-count": "crud-concepts",
+    "bb2-read-search": "crud-concepts",
+    "bb2-update-target": "crud-concepts",
+    "bb2-read-after-delete": "crud-concepts",
+    "bb2-crud-comment": "crud-concepts",
+    "bb2-crud-count": "crud-concepts",
+    "bb2-crud-avatar": "crud-concepts",
+    "bb2-crud-withdraw": "crud-concepts",
+    "bb2-crud-login-lookup": "crud-concepts",
+    "bb2-crud-order": "crud-concepts",
+    "bb2-crud-stock": "crud-concepts",
+    "bb2-crud-reservation": "crud-concepts",
+    "bb2-crud-bug-duplicate": "crud-concepts",
+    "bb2-read-vs-delete": "crud-concepts",
+    "bb2-crud-shrinks": "crud-concepts",
+    "bb2-crud-create-and-read": "crud-concepts",
+    "bb2-crud-edit-form": "crud-concepts",
+    "bb2-todo-clear-done": "crud-concepts",
+    "bb2-todo-deadline": "crud-concepts",
+    "basics-http-read": "http-semantics",
+    "basics-http-create": "http-semantics",
+    "basics-http-update": "http-semantics",
+    "basics-http-delete": "http-semantics",
+    "bb2-http-get-safe": "http-semantics",
+    "bb2-http-201": "http-semantics",
+    "bb2-http-put": "http-semantics",
+    "bb2-http-404": "http-semantics",
+    "l-b-7": "http-semantics",
+    "samurai-1": "http-semantics",
+    "samurai-2": "http-semantics",
+    "samurai-4": "http-semantics",
+    "samurai-5": "http-semantics",
+    "samurai-9": "http-semantics",
+    "samurai-10": "http-semantics",
+    "fill-laravel-intermediate-2": "http-semantics",
+    "ledger-read-filter": "data-read",
+    "ledger-read-id": "data-read",
+    "ledger-read-missing": "data-read",
+    "ledger-read-no-write": "data-read",
+    "resource-read-index-code": "data-read",
+    "resource-read-show-binding": "data-read",
+    "resource-read-not-found": "data-read",
+    "resource-checkpoint-show": "data-read",
+    "ranger-r-1": "data-read",
+    "ranger-r-4": "data-read",
+    "ranger-r-5": "data-read",
+    "ranger-r-6": "data-read",
+    "ranger-r-7": "data-read",
+    "ranger-r-8": "data-read",
+    "ranger-r-9": "data-read",
+    "ranger-r-10": "data-read",
+    "graphius-1": "data-read",
+    "graphius-8": "data-read",
+    "graphius-11": "data-read",
+    "hedoro-5": "data-read",
+    "l-a-3": "data-read",
+    "fill-laravel-intermediate-1": "data-read",
+    "bc2-l-b-2": "data-read",
+    "samurai-3": "data-read",
+    "l-i-8": "data-read",
+    "bmi2-l-i-5": "data-read",
+    "bf2-laravel-intermediate-1": "data-read",
+    "bmi2-l-i-1": "data-read",
+    "ledger-create-save": "data-create",
+    "ledger-create-unpersisted": "data-create",
+    "ledger-create-vs-schema": "data-create",
+    "resource-create-store-flow": "data-create",
+    "resource-create-redirect-only": "data-create",
+    "ranger-c-1": "data-create",
+    "ranger-c-8": "data-create",
+    "hedoro-7": "data-create",
+    "l-b-3": "validation",
+    "l-i-1": "validation",
+    "l-i-6": "validation",
+    "l-i-9": "validation",
+    "l-a-7": "validation",
+    "ledger-create-validate": "validation",
+    "resource-create-validation-scope": "validation",
+    "resource-update-validation": "validation",
+    "resource-checkpoint-store": "validation",
+    "ranger-c-2": "validation",
+    "ranger-c-4": "validation",
+    "ranger-c-6": "validation",
+    "ranger-c-7": "validation",
+    "ranger-c-10": "validation",
+    "graphius-9": "validation",
+    "hedoro-8": "validation",
+    "bc2-l-b-3": "validation",
+    "bmi2-l-i-3": "validation",
+    "bmi2-l-i-6": "validation",
+    "bf2-laravel-advanced-2": "validation",
+    "ledger-update-target": "data-update",
+    "ledger-update-save": "data-update",
+    "ledger-update-scope": "data-update",
+    "ledger-update-count": "data-update",
+    "resource-update-redirect": "data-update",
+    "resource-update-transfer": "data-update",
+    "resource-checkpoint-update": "data-update",
+    "ranger-u-1": "data-update",
+    "ranger-u-2": "data-update",
+    "ranger-u-5": "data-update",
+    "ranger-u-6": "data-update",
+    "ranger-u-7": "data-update",
+    "ranger-u-9": "data-update",
+    "ranger-u-10": "data-update",
+    "graphius-5": "data-update",
+    "graphius-10": "data-update",
+    "hedoro-4": "data-update",
+    "hedoro-12": "data-update",
+    "ledger-delete-target": "data-delete",
+    "ledger-delete-result": "data-delete",
+    "ledger-delete-preview": "data-delete",
+    "resource-delete-get-safe": "data-delete",
+    "resource-delete-authorization": "data-delete",
+    "resource-delete-redirect": "data-delete",
+    "resource-delete-confirmation": "data-delete",
+    "resource-delete-transfer": "data-delete",
+    "ranger-d-1": "data-delete",
+    "ranger-d-3": "data-delete",
+    "ranger-d-6": "data-delete",
+    "ranger-d-7": "data-delete",
+    "ranger-d-10": "data-delete",
+    "graphius-7": "data-delete",
+    "hedoro-6": "data-delete",
+    "l-a-9": "data-delete",
+    "fill-laravel-advanced-1": "data-delete",
+    "fill-laravel-advanced-2": "data-delete",
+    "bma2-l-6": "data-delete",
+    "bb2-model-table-name": "model-basics",
+    "bb2-model-is-table": "model-basics",
+    "bmb2-l-b-5": "model-basics",
+    "bf2-laravel-beginner-1": "model-basics",
+    "bc2-l-i-1": "model-basics",
+    "clown-1": "relations",
+    "clown-2": "relations",
+    "clown-3": "relations",
+    "clown-4": "relations",
+    "bma2-l-5": "relations",
+    "l-a-4": "query-efficiency",
+    "l-a-8": "query-efficiency",
+    "bma2-l-1": "query-efficiency",
+    "clown-5": "query-efficiency",
+    "clown-6": "query-efficiency",
+    "clown-7": "query-efficiency",
+    "clown-8": "query-efficiency",
+    "clown-9": "query-efficiency",
+    "clown-10": "query-efficiency",
+    "clown-11": "query-efficiency",
+    "clown-12": "query-efficiency",
+    "l-a-1": "authz",
+    "l-a-5": "authz",
+    "bma2-l-2": "authz",
+    "bf2-laravel-advanced-1": "authz",
+    "bc2-l-a-3": "authz",
+    "ledger-delete-transfer": "authz",
+    "resource-checkpoint-destroy": "authz",
+    "samurai-6": "authz",
+    "samurai-7": "authz",
+    "samurai-8": "authz",
+    "l-a-2": "security",
+    "bc2-l-a-1": "security",
+    "bc2-l-a-2": "security",
+    "bma2-l-4": "security",
+    "bf2-laravel-intermediate-2": "security",
+    "graphius-4": "security",
+    "l-a-6": "transactions",
+    "bma2-l-3": "transactions"
+  },
+  "counts": {
+    "project-cli": {
+      "total": 14,
+      "story": 0,
+      "regular": 14,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 2,
+          "cli": 5,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 4,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 3,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "mvc-roles": {
+      "total": 22,
+      "story": 0,
+      "regular": 22,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 22,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "crud-concepts": {
+      "total": 40,
+      "story": 0,
+      "regular": 40,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 40,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "http-semantics": {
+      "total": 16,
+      "story": 6,
+      "regular": 10,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 9,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 1
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "routing": {
+      "total": 8,
+      "story": 0,
+      "regular": 8,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 1,
+          "fill-input": 1
+        },
+        "intermediate": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "resource-actions": {
+      "total": 42,
+      "story": 21,
+      "regular": 21,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 8,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 13,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 21,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "views": {
+      "total": 2,
+      "story": 0,
+      "regular": 2,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 2,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "migrations": {
+      "total": 12,
+      "story": 0,
+      "regular": 12,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 2,
+          "cli": 2,
+          "fill-choice": 0,
+          "fill-input": 1
+        },
+        "intermediate": {
+          "choice": 2,
+          "cli": 3,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 2,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "model-basics": {
+      "total": 5,
+      "story": 0,
+      "regular": 5,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 1,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "data-read": {
+      "total": 28,
+      "story": 13,
+      "regular": 15,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 11,
+          "cli": 0,
+          "fill-choice": 2,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 13,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "data-create": {
+      "total": 8,
+      "story": 3,
+      "regular": 5,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 5,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "data-update": {
+      "total": 18,
+      "story": 11,
+      "regular": 7,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 7,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 11,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "data-delete": {
+      "total": 19,
+      "story": 7,
+      "regular": 12,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 8,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 2,
+          "cli": 0,
+          "fill-choice": 1,
+          "fill-input": 1
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 7,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "relations": {
+      "total": 5,
+      "story": 4,
+      "regular": 1,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "query-efficiency": {
+      "total": 11,
+      "story": 8,
+      "regular": 3,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 7,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "validation": {
+      "total": 20,
+      "story": 7,
+      "regular": 13,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 2,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 9,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 1
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 7,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "authz": {
+      "total": 10,
+      "story": 3,
+      "regular": 7,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 2,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 4,
+          "cli": 0,
+          "fill-choice": 1,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 3,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "security": {
+      "total": 6,
+      "story": 1,
+      "regular": 5,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 1
+        },
+        "advanced": {
+          "choice": 4,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 1,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "transactions": {
+      "total": 2,
+      "story": 0,
+      "regular": 2,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 2,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    },
+    "testing": {
+      "total": 2,
+      "story": 0,
+      "regular": 2,
+      "regularByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 2,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      },
+      "storyByDifficultyKind": {
+        "beginner": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "intermediate": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        },
+        "advanced": {
+          "choice": 0,
+          "cli": 0,
+          "fill-choice": 0,
+          "fill-input": 0
+        }
+      }
+    }
+  },
+  "railsTargets": {
+    "project-cli": {
+      "beginner": 6,
+      "intermediate": 6,
+      "advanced": 2
+    },
+    "mvc-roles": {
+      "beginner": 7,
+      "intermediate": 3,
+      "advanced": 2
+    },
+    "crud-concepts": {
+      "beginner": 12,
+      "intermediate": 3,
+      "advanced": 1
+    },
+    "http-semantics": {
+      "beginner": 7,
+      "intermediate": 5,
+      "advanced": 2
+    },
+    "routing": {
+      "beginner": 5,
+      "intermediate": 5,
+      "advanced": 3
+    },
+    "resource-actions": {
+      "beginner": 7,
+      "intermediate": 14,
+      "advanced": 3
+    },
+    "views": {
+      "beginner": 5,
+      "intermediate": 5,
+      "advanced": 2
+    },
+    "migrations": {
+      "beginner": 5,
+      "intermediate": 6,
+      "advanced": 3
+    },
+    "model-basics": {
+      "beginner": 4,
+      "intermediate": 5,
+      "advanced": 3
+    },
+    "data-read": {
+      "beginner": 4,
+      "intermediate": 12,
+      "advanced": 4
+    },
+    "data-create": {
+      "beginner": 4,
+      "intermediate": 9,
+      "advanced": 3
+    },
+    "data-update": {
+      "beginner": 4,
+      "intermediate": 9,
+      "advanced": 3
+    },
+    "data-delete": {
+      "beginner": 4,
+      "intermediate": 9,
+      "advanced": 3
+    },
+    "relations": {
+      "beginner": 4,
+      "intermediate": 7,
+      "advanced": 3
+    },
+    "query-efficiency": {
+      "beginner": 2,
+      "intermediate": 7,
+      "advanced": 5
+    },
+    "validation": {
+      "beginner": 4,
+      "intermediate": 9,
+      "advanced": 3
+    },
+    "authz": {
+      "beginner": 3,
+      "intermediate": 8,
+      "advanced": 5
+    },
+    "security": {
+      "beginner": 2,
+      "intermediate": 6,
+      "advanced": 5
+    },
+    "transactions": {
+      "beginner": 0,
+      "intermediate": 4,
+      "advanced": 4
+    },
+    "testing": {
+      "beginner": 2,
+      "intermediate": 5,
+      "advanced": 3
+    }
+  }
+}
