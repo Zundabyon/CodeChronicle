@@ -14,7 +14,7 @@ test('every question belongs to exactly one pack and ids never repeat across pac
   assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);
   for(const q of questions)assert.ok(packs.includes(q.pack),`${q.id}: ${q.pack}`);
   const count=Object.fromEntries(packs.map(p=>[p,questions.filter(q=>q.pack===p).length]));
-  assert.deepEqual(count,{laravel:290,rails:12,react:63,vue:63,'laravel-inertia':54,'http-api':54});
+  assert.deepEqual(count,{laravel:290,rails:277,react:63,vue:63,'laravel-inertia':54,'http-api':54});
 });
 
 test('the pack agrees with the legacy topic, track and inertia fields',()=>{
@@ -25,7 +25,7 @@ test('the pack agrees with the legacy topic, track and inertia fields',()=>{
 });
 
 test('story boss questions are exactly the ones the id prefixes used to mark',()=>{
-  assert.deepEqual(ids(questions.filter(q=>q.story)),ids(questions.filter(q=>/^(ranger|graphius|hedoro|clown|samurai)-/.test(q.id))));
+  assert.deepEqual(ids(legacyQuestions.filter(q=>q.story)),ids(legacyQuestions.filter(q=>/^(ranger|graphius|hedoro|clown|samurai)-/.test(q.id))));
 });
 
 test('place concepts pick the same questions as the old id prefixes',()=>{
@@ -94,5 +94,12 @@ test('rails, the first extra backend: ordinary battles draw Rails, bosses stay c
   }
   // Every Rails question carries a reason for each wrong option.
   const {wrongChoiceReason}=await server.ssrLoadModule('/src/wrongChoiceReasons.ts');
-  for(const q of questions.filter(q=>q.pack==='rails'))for(let i=0;i<4;i++)if(i!==q.answer)assert.ok(wrongChoiceReason(q,i),q.id);
+  for(const q of questions.filter(q=>q.pack==='rails'&&q.options))for(let i=0;i<4;i++)if(i!==q.answer)assert.ok(wrongChoiceReason(q,i),q.id);
+});
+
+test('the rails pack has enough boss questions for every story concept',async()=>{
+  const {rangerBattles}=await server.ssrLoadModule('/src/quests/rangerBattles.ts');
+  const concept={'ranger-read':'crud-read','ranger-create':'crud-create','ranger-update':'crud-update','ranger-delete':'crud-delete',graphius:'crud',hedoro:'crud-review',clown:'n-plus-one',samurai:'http-authz'};
+  for(const [boss,c] of Object.entries(concept))
+    assert.ok(questions.filter(q=>q.pack==='rails'&&q.story&&q.concept===c).length>=rangerBattles[boss].count,boss);
 });

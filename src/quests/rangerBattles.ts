@@ -9,7 +9,8 @@ import { questions } from '../content';
 // Enemy ids double as sprite names (public/sprites/<id>-right.png).
 type RangerBattle = { enemy: Enemy; set: string[]; count: number; hint: string };
 const foe = (id: string, name: string, attackName: string): Enemy => ({ id, name, attackName, x: 0, y: 0, icon: '✦' });
-const story = (concept: ConceptId) => questions.filter(q => q.story && q.concept === concept).map(q => q.id);
+// The story's backend supplies the boss questions; frontend packs add theirs (the sludge lord's review).
+const story = (concept: ConceptId) => questions.filter(q => q.story && q.concept === concept && (q.pack === storyPackBackend || q.topic === 'frontend')).map(q => q.id);
 const boss = (id: string, name: string, attackName: string, concept: ConceptId, count: number): RangerBattle =>
   ({ enemy: foe(id, name, attackName), set: story(concept), count, hint: bossHints[concept] ?? '' });
 export const rangerBattles: Record<string, RangerBattle> = {
