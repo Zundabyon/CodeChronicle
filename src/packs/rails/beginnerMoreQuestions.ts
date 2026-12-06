@@ -92,11 +92,11 @@ export const beginnerMoreQuestions: Question[] = [
      ['空白が自動で取り除かれて "" で保存される', '検証は値を書き換えません。空白は残ったまま、検証に失敗します。'],
      ['例外が起きて止まる', 'save は検証に失敗すると false を返すだけです。例外を起こすのは save! です。']],
     'presence: true は nil、空文字 ""、空白だけの "   " をすべて「空」として拒む。'),
-  q('rails-e-13', 'validation', 'モデルに書いた検証（validates）が実行されるのはいつ？', 'save・create・update で保存しようとしたとき（と valid? を呼んだとき）',
+  q('rails-e-13', 'validation', 'モデルに書いた検証（validates）が実行されるのはいつ？', 'save・create・update で保存しようとしたとき',
     [['Quest.new で作った瞬間', 'new は値を入れた入れ物を作るだけです。検証は保存しようとしたときに動きます。'],
      ['find でデータベースから読み出したとき', '読み出しでは検証しません。すでに保存されている値は、そのまま読めます。'],
      ['bin/rails db:migrate を実行したとき', 'マイグレーションはテーブルの形を変えるもので、モデルの検証は動きません。']],
-    '検証は保存の直前に動き、失敗すれば保存しない。valid? は検証だけを実行して true / false を返す。'),
+    '検証は save・create・update で保存する直前に動き、失敗すれば保存しない。ほかに valid? を呼んだときも動き、検証だけを実行して true / false を返す。'),
   q('rails-e-14', 'validation', 'validates :title, :reward, presence: true の1行が確かめることは？', 'title と reward の両方が空でないこと',
     [['title か reward のどちらか一方が入っていること', '並べた項目は、1つずつ同じ検証を受けます。どちらかが空なら失敗します。'],
      ['title だけが空でないこと', ':reward も検証の対象です。並べた項目すべてに presence がかかります。'],
@@ -199,7 +199,7 @@ export const beginnerMoreQuestions: Question[] = [
 <p>依頼は全部で <%= @quests.size %> 件</p>`, 'app/views/quests/index.html.erb', '<%',
     [['<%=', '<%= は結果を画面に出します。each の結果（依頼の集まり）まで、一覧のあとに文字として出てしまいます。'],
      ['<%#', '<%# はコメントです。each の行が実行されず、残った <% end %> と対応が取れなくなります。'],
-     ['<%==', '<%== はエスケープせずに結果を出す書き方です。出力しない行には使いません。']],
+     ['<%==', '<%== はエスケープせずに出すので、each の結果（集まり）が文字として出てしまいます。']],
     '<% %> は Ruby を実行するだけで、画面には出さない。each・if・end の行は <% %>、表示したい値は <%= %> で書く。'),
   fc('rails-e-32', 'views', '依頼ごとに、詳細ページ（GET /quests/:id）へのリンクを出す。①に入るのは？',
 `<h1>依頼の一覧</h1>
@@ -271,7 +271,7 @@ export const beginnerMoreQuestions: Question[] = [
 end`, 'config/routes.rb', 'resources',
     [['resource', '単数の resource は「1つしかないもの」用です。一覧の index も、:id の入ったパスも作りません。'],
      ['get', 'get は1つの GET ルートを書くメソッドです。POST・PATCH・DELETE のルートはできません。'],
-     ['namespace', 'namespace は URL の前に /quests/ を付けてルートをまとめる入れ物です。アクションへのルートは作りません。']],
+     ['namespace', 'namespace は URL の前に /quests/ を付けてルートをまとめる入れ物で、アクションへのルートは作りません。ブロックなしで書くとエラーになります。']],
     'resources :quests は7つのアクションへのルートと、quests_path・quest_path などの名前付きルートをまとめて作る。'),
   fc('rails-e-36', 'routing', 'routes.rb に resources :quests がある。詳細ページから、一覧（GET /quests）へ戻るリンクを作る。①に入るのは？',
 `<h1><%= @quest.title %></h1>
@@ -312,7 +312,7 @@ end`, 'config/routes.rb', 'resources',
   end
 end`, 'app/controllers/quests_controller.rb', 'before_action',
     [['after_action', 'after_action はアクションのあとに動きます。show の中では、まだ @quest が用意されていません。'],
-     ['skip_before_action', 'skip_before_action は、登録済みの before_action を止める指定です。set_quest は呼ばれません。'],
+     ['skip_before_action', 'skip_before_action は登録済みの before_action を外す指定です。set_quest はまだ登録されていないので、外そうとした時点でエラーになります。'],
      ['helper_method', 'helper_method はコントローラのメソッドをビューから呼べるようにするだけで、アクションの前に自動では呼びません。']],
     'before_action はアクションの前に指定したメソッドを呼ぶ。同じ準備を各アクションに書かずに1か所にまとめられ、only: で対象のアクションを絞れる。'),
   fc('rails-e-38', 'data-create', '保存に成功したら、登録した依頼の詳細ページへ移る。①に入るのは？',
@@ -386,7 +386,7 @@ end`, 'app/models/villager.rb と quest.rb', 'has_many',
   validates :reward, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 end
 
-# Quest.new(title: "", reward: 10).save
+# Quest.new(title: "", reward: 10, villager: rio).save
 # => false（題名が空なので保存されない）`, 'app/models/quest.rb', 'presence',
     [['uniqueness', 'uniqueness はほかの依頼と同じ題名を禁じる検証です。空の題名でも、ほかに空の題名がなければ通ります。'],
      ['confirmation', 'confirmation は確認用の欄（title_confirmation）と一致するかを見る検証で、空かどうかは確かめません。'],
@@ -428,7 +428,7 @@ end`, 'db/migrate/20261206120000_create_quests.rb', 'create_table',
     params.require(:quest).【①】(:title, :reward)
   end
 end`, 'app/controllers/quests_controller.rb', 'permit',
-    [['require', 'require は中身を取り出すもので、項目を許可しません。2つの名前を渡すと値の並びが返り、Quest.new に渡せません。'],
+    [['require', 'require は1つの名前（か名前の配列）を受け取り、その中身を取り出すものです。このように2つの名前を並べると、引数の数が合わないエラーになります。項目の許可もしません。'],
      ['slice', 'slice は項目を選び出すだけで「許可済み」の印が付きません。Quest.new に渡すと ForbiddenAttributesError になります。'],
      ['fetch', 'fetch は1つの項目の値を取り出すもので、2つ目の引数は見つからないときの代わりの値です。許可はしません。']],
     'Strong Parameters：require(:quest) で quest の中身を取り出し、permit で受け取ってよい項目だけを残す。送られてきた is_admin のような項目は捨てられる。Rails 8 では params.expect(quest: [:title, :reward]) とも書ける。'),
@@ -511,7 +511,7 @@ class VillagersController < ApplicationController
     redirect_to villagers_path, status: :see_other
   end
 end`, 'app/models/villager.rb と villagers_controller.rb', 'destroy',
-    [['delete', 'delete は SQL で村人の行を消すだけで、dependent: :destroy もコールバックも動きません。依頼が残ります。'],
+    [['delete', 'delete は SQL で村人の行を消すだけで、dependent: :destroy もコールバックも動きません。依頼は消えずに残ります（外部キー制約があれば、データベースのエラーで村人も消せません）。'],
      ['destroy_all', 'destroy_all は集まりに使うメソッドです。1人の村人には呼べません。'],
      ['remove', 'Active Record のモデルに remove というメソッドはありません。']],
     'destroy はコールバックと dependent の設定を動かしてから消す。dependent: :destroy なら、村人の依頼も1件ずつ destroy される。'),

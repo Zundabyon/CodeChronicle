@@ -53,7 +53,7 @@ end`, 'app/controllers/villagers_controller.rb', 'missing',
      ['none', 'where のあとに none は書けません。Villager.none は常に空の一覧を返すもので、関連の有無で絞りません。']],
     'where.missing(:quests) は LEFT OUTER JOIN して quests.id IS NULL の村人、つまり依頼が1件もない村人に絞る。反対に where.associated(:quests) は関連がある村人に絞る（JOIN するので distinct で重複を除いている）。'),
 
-  fc('rails-f-2', 'data-read', 'intermediate', 'ランクが S の依頼と、急ぎ（urgent が true）の依頼を、どちらか一方でも満たせば一覧に出したい。①に入るのは？',
+  fc('rails-f-2', 'data-read', 'intermediate', 'Rails 8 の認証ジェネレータを使っている。ランクが S の依頼と、急ぎ（urgent が true）の依頼を、どちらか一方でも満たせば一覧に出したい。①に入るのは？',
 `class QuestsController < ApplicationController
   allow_unauthenticated_access only: :featured
 
@@ -98,7 +98,7 @@ end`, 'app/controllers/quests_controller.rb', 'build',
      ['find_or_create_by', '同じ値の依頼があれば作らずに取り出し、なければ保存します。新しい依頼を作る処理になりません。']],
     'Current.user.quests.build は user_id を入れた新しい依頼をメモリ上に作るだけ（関連の new と同じ）。保存は save に任せ、true / false で分岐する。'),
 
-  fc('rails-f-4', 'data-update', 'intermediate', '依頼の詳細を開くたびに、閲覧数 views_count を1増やしてデータベースに書きたい。検証やコールバックは要らない。①に入るのは？',
+  fc('rails-f-4', 'data-update', 'intermediate', 'Rails 8 の認証ジェネレータを使っている。依頼の詳細を開くたびに、閲覧数 views_count を1増やしてデータベースに書きたい。検証やコールバックは要らない。①に入るのは？',
 `class QuestsController < ApplicationController
   allow_unauthenticated_access only: :show
   before_action :set_quest, only: :show
@@ -329,12 +329,12 @@ end
 # すでにある依頼の status は書き換わらない`, 'db/migrate/20260501000000_change_status_default_on_quests.rb', 'from: nil, to: "open"',
     [['"open"', '新しい値だけでは、戻すときの元の値が分かりません。change の中では戻せない（IrreversibleMigration）マイグレーションになります。'],
      ['default: "open"', 'change_column_default の3つ目は「新しい初期値」か「from と to のそろったハッシュ」です。default: のハッシュは from / to として読まれず、"open" を初期値にする意図どおりになりません。'],
-     ['to: "open"', 'from がないと元の値が分からず、ロールバックで戻せません。']],
+     ['to: "open"', 'from がないとハッシュ全体が新しい初期値として扱われ、"open" にもならず、ロールバックでも戻せません。']],
     'change_column_default は from: と to: の両方を書くと、ロールバックで from に戻せる。新しい値だけだと戻し方が分からない。'),
 
   fc('rails-f-15', 'routing', 'intermediate', 'ログイン中の自分のプロフィールを /profile で表示・編集する。URL に番号（:id）は付けない。①に入るのは？',
 `Rails.application.routes.draw do
-  resource :session
+  resources :guilds
   resources :quests
 
   # GET   /profile       → profiles#show
@@ -478,8 +478,8 @@ end
 # app/views/admin/reports/show.html.erb
 # <% @rank_counts.each do |rank, count| %>
 #   <p><%= rank %> ランク：<%= count %> 件</p>
-# <% end %>`, 'app/controllers/admin/reports_controller.rb', ['group'],
-    'group(:rank).count は SQL の GROUP BY rank で数え、ランクをキー・件数を値にしたハッシュを返す。全件を Ruby に読んで数えるより速い。'),
+# <% end %>`, 'app/controllers/admin/reports_controller.rb', ['group', 'regroup'],
+    'group(:rank).count は SQL の GROUP BY rank で数え、ランクをキー・件数を値にしたハッシュを返す。全件を Ruby に読んで数えるより速い。regroup（Rails 7.1 以降、それまでの group を置き換える）でもここでは同じ結果になる。'),
 
   fi('rails-f-24', 'data-read', 'intermediate', '完了した依頼の報酬 reward の合計を、データベースで計算して1つの数で受け取りたい。①に入るメソッド名を書いてください。',
 `class Admin::ReportsController < ApplicationController
@@ -513,8 +513,8 @@ end
 
   <%= form.text_field :title %>
   <%= form.submit %>
-<% end %>`, 'app/views/quests/_form.html.erb', ['full_messages'],
-    'errors.full_messages は、項目名を付けたエラー文の配列を返す。errors.any? で失敗の有無、errors.count で件数が分かる。'),
+<% end %>`, 'app/views/quests/_form.html.erb', ['full_messages', 'to_a'],
+    'errors.full_messages は、項目名を付けたエラー文の配列を返す。errors.to_a は同じ働きの別名。errors.any? で失敗の有無、errors.count で件数が分かる。'),
 
   fi('rails-f-26', 'testing', 'intermediate', '期限 deadline を過ぎた依頼は expired? が true になる。テストの結果が実行した日で変わらないよう、時刻を 2026年5月2日に固定して確かめたい。①に入るメソッド名を書いてください。',
 `require "test_helper"
@@ -587,9 +587,9 @@ end
 
 # 実行
 #   bin/rails quests:close_done`, 'lib/tasks/quests.rake', 'in_batches',
-    [['find_in_batches', '1000件ずつの「配列」を渡します。配列には update_all がないので NoMethodError になります。'],
-     ['find_each', '1件ずつのオブジェクトを渡します。1件の依頼に update_all はなく、読み込みも避けられません。'],
-     ['each_slice', '全件をいったん読み込んでから配列に分けます。メモリを使ううえ、配列に update_all はありません。']],
+    [['find_in_batches', '件数の指定は of: ではなく batch_size: なので、このままだと ArgumentError になります。batch_size: に直しても、渡されるのは「配列」で、配列には update_all がありません。'],
+     ['find_each', '件数の指定は of: ではなく batch_size: なので、このままだと ArgumentError になります。直しても1件ずつのオブジェクトを読み込み、1件の依頼に update_all はありません。'],
+     ['each_slice', '件数を引数でそのまま受け取ります（of: は使えません）。しかも全件を読み込んでから配列に分け、配列には update_all がありません。']],
     'in_batches は主キーの範囲で区切った「関係（Relation）」を渡すので、batch.update_all で1000件ずつ SQL だけで書き換えられる。検証・コールバックを通したいなら find_each で1件ずつ update する（そのぶん遅い）。'),
 
   fc('rails-f-30', 'transactions', 'advanced', '依頼の残り枠 slots を確かめてから1減らし、応募記録も作る。2人が同時に応募しても、枠を超えて受け付けたくない。検証も通したいので update_counters だけでは足りない（PostgreSQL）。①に入るのは？',
@@ -602,7 +602,7 @@ end
 
       if quest.slots.positive?
         quest.update!(slots: quest.slots - 1)
-        quest.entries.create!(villager: Current.user)
+        quest.entries.create!(user: Current.user)
         accepted = true
       end
     end
@@ -620,7 +620,7 @@ end`, 'app/controllers/entries_controller.rb', 'lock',
     'Quest.lock.find は SELECT ... FOR UPDATE で行をロックし、トランザクションが終わるまで、ほかの人は同じ行のロックを待つ。読んでから書くまでの割り込みを防げる。1件をすでに持っているなら quest.with_lock do ... end でも同じことができる。ロック中は相手を待たせるので、ブロックは短く保つ。'),
 
   fc('rails-f-31', 'transactions', 'advanced', '依頼の編集画面を開いたまま、長い時間がたってから保存することがある。2人の編集で、先の人の変更が黙って上書きされるのを防ぎ、衝突したら知らせたい。編集のあいだ行をロックし続けるのは避けたい。①に入る列名は？',
-`class AddLockVersionToQuests < ActiveRecord::Migration[7.1]
+`class AddOptimisticLockingToQuests < ActiveRecord::Migration[7.1]
   def change
     add_column :quests, :【①】, :integer, default: 0, null: false
   end
@@ -633,7 +633,7 @@ end
 # 2人が同じ版を開いて、あとから保存した人は
 #   @quest.update(quest_params)
 #   # => ActiveRecord::StaleObjectError`,
-    'db/migrate/20260504000000_add_lock_version_to_quests.rb', 'lock_version',
+    'db/migrate/20260504000000_add_optimistic_locking_to_quests.rb', 'lock_version',
     [['version', 'ただの version という列は、Rails の楽観的ロックとしては扱われません。衝突しても上書きされます。'],
      ['locked_at', '日時の列を足すだけで、Rails は衝突を確かめません。'],
      ['revision', 'Rails が自動で見る列名ではありません。数を増やす処理も衝突の検出も起きません。']],
@@ -689,7 +689,7 @@ end
      ['allow_nil: true', '報酬が nil なら検証を飛ばすので、公開のときにも報酬なしで通ってしまいます。']],
     'on: に独自の名前（コンテキスト）を付けた検証は、save(context: :publish) や valid?(:publish) のときだけ動く。状態の列がなくても、呼ぶ側で検証の場面を選べる。状態を列で持つなら if: で条件にする方法もある。'),
 
-  fc('rails-f-34', 'security', 'advanced', '題名の部分一致検索。値は ? で渡しているので SQL インジェクションは防げている。ただ、検索語に % や _ を入れると何にでも一致してしまう。「100%」はそのままの文字として探したい。①に入るのは？',
+  fc('rails-f-34', 'security', 'advanced', 'Rails 8 の認証ジェネレータを使っている。題名の部分一致検索。値は ? で渡しているので SQL インジェクションは防げている。ただ、検索語に % や _ を入れると何にでも一致してしまう。「100%」はそのままの文字として探したい（PostgreSQL）。①に入るのは？',
 `class QuestsController < ApplicationController
   allow_unauthenticated_access only: :index
 
@@ -818,7 +818,7 @@ end
     'disable_ddl_transaction! を書いたマイグレーションは、トランザクションで包まれずに動く。algorithm: :concurrently で表を止めずにインデックスを作れるが、失敗時に自動で戻らないので、1つのマイグレーションにはこの作業だけを入れる。'),
 
   fi('rails-f-41', 'migrations', 'advanced', '既存の依頼に reward が NULL の行がある。NULL を 0 に置き換えてから、reward を NOT NULL にしたい。1行で書く、①に入るメソッド名を書いてください。',
-`class MakeRewardNotNullOnQuests < ActiveRecord::Migration[7.1]
+`class TightenRewardOnQuests < ActiveRecord::Migration[7.1]
   def change
     【①】 :quests, :reward, false, 0
   end
@@ -830,10 +830,10 @@ end
 #   reward: 10, 0, 25, 0（NOT NULL 制約つき）
 #
 # 4つ目の 0 は「今ある NULL を何で埋めるか」で、
-# 列の初期値（default）にはならない。`, 'db/migrate/20260506000000_make_reward_not_null_on_quests.rb', ['change_column_null'],
+# 列の初期値（default）にはならない。`, 'db/migrate/20260506000000_tighten_reward_on_quests.rb', ['change_column_null'],
     'change_column_null の4つ目の値は、制約を付ける前に今ある NULL を埋める値。列の初期値は変わらないので、新しい行のために change_column_default も考える。大きな表では埋める UPDATE が重くなる点にも注意。'),
 
-  fi('rails-f-42', 'data-update', 'advanced', '毎朝届く在庫の表（1万行）を取り込む。同じ code の品物があれば書き換え、なければ追加したい。速さを優先し、検証やコールバックは不要（code には一意インデックスあり）。①に入るメソッド名を書いてください。',
+  fi('rails-f-42', 'data-update', 'advanced', '毎朝届く在庫の表（1万行）を取り込む。同じ code の品物があれば書き換え、なければ追加したい。速さを優先し、検証やコールバックは不要（code には一意インデックスあり、PostgreSQL）。①に入るメソッド名を書いてください。',
 `# lib/tasks/items.rake
 require "csv"
 
@@ -852,7 +852,7 @@ end
 # 実行後：A01（stock 5）、A02（stock 0）、A03（stock 7）`, 'lib/tasks/items.rake', ['upsert_all'],
     'upsert_all は、一意インデックスで重なる行は書き換え、なければ追加する SQL をまとめて送る。検証・コールバックは動かないので、正しさは DB の制約で守る。追加だけなら insert_all を使う。'),
 
-  fi('rails-f-43', 'data-read', 'advanced', 'Rails 8 の認証ジェネレータを使っている。ログインしていない人には、依頼の一覧を空で見せる。ビューでは @quests.order(...) や @quests.sum(:reward) を呼ぶので、配列ではなく関係（Relation）のままにしたい。データベースへの問い合わせもしたくない。①に入るメソッド名を書いてください。',
+  fi('rails-f-43', 'data-read', 'advanced', 'Rails 8 の認証ジェネレータを使っている。ログインしていない人には、依頼の一覧を空で見せる。このあと @quests.order(...) や @quests.sum(:reward) を呼ぶので、配列ではなく関係（Relation）のままにしたい。データベースへの問い合わせもしたくない。①に入るメソッド名を書いてください。',
 `class MyQuestsController < ApplicationController
   allow_unauthenticated_access only: :index
 

@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / b2ef1e2 + current working tree",
+  "snapshot": "2026-12-06 / 146a9dc + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -4600,7 +4600,7 @@
     },
     {
       "path": "seed.game.sql",
-      "bytes": 2689605,
+      "bytes": 2690727,
       "suffix": ".sql",
       "group": "状態・保存",
       "role": "状態・保存に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6820,7 +6820,7 @@
     },
     {
       "path": "src/packs/rails/beginnerMoreQuestions.ts",
-      "bytes": 48454,
+      "bytes": 48827,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6868,7 +6868,7 @@
     },
     {
       "path": "src/packs/rails/fillMoreQuestions.ts",
-      "bytes": 59467,
+      "bytes": 60135,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
