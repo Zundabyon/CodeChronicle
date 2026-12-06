@@ -4,6 +4,8 @@ import { tagPack, type ConceptId } from '../classify';
 import { coreQuestions, coreReasons } from './coreQuestions';
 import { basicsQuestions, basicsReasons, basicsGenres } from './basicsQuestions';
 import { dataQuestions, dataReasons, dataGenres } from './dataQuestions';
+import { beginnerMoreQuestions, beginnerMoreReasons, beginnerMoreGenres } from './beginnerMoreQuestions';
+import { fillMoreQuestions, fillMoreReasons, fillMoreGenres } from './fillMoreQuestions';
 import { rangerBattleQuestions, rangerBattleReasons, rangerBattleSets } from './rangerBattleQuestions';
 import { hedoroBattleQuestions, hedoroBattleReasons } from './hedoroBattleQuestions';
 import { clownBattleQuestions, clownBattleReasons, clownBattleSet } from './clownBattleQuestions';
@@ -20,12 +22,14 @@ const firstQuestions: Record<string, ConceptId> = {
   'rails-b-3': 'crud-read', 'rails-i-1': 'crud-create', 'rails-i-3': 'crud-update', 'rails-a-3': 'crud-delete',
   'rails-i-2': 'relations-one-to-many', 'rails-a-1': 'n-plus-one', 'rails-a-4': 'http-authz', 'rails-b-1': 'project-basics', 'rails-b-4': 'project-basics',
 };
-const genres: Record<string, string> = { ...basicsGenres, ...dataGenres, ...chapterTwoGenres };
+const genres: Record<string, string> = { ...basicsGenres, ...dataGenres, ...chapterTwoGenres, ...beginnerMoreGenres, ...fillMoreGenres };
 
 export const questions: Question[] = tagPack('rails', [
   ...coreQuestions,
   ...basicsQuestions,
   ...dataQuestions,
+  ...beginnerMoreQuestions,
+  ...fillMoreQuestions,
   ...chapterTwoQuestions,
   ...rangerBattleQuestions,
   ...hedoroBattleQuestions,
@@ -41,5 +45,5 @@ export const questions: Question[] = tagPack('rails', [
 });
 
 export const reasons: Record<string, Record<string, string>> = {
-  ...coreReasons, ...basicsReasons, ...dataReasons, ...chapterTwoReasons, ...rangerBattleReasons, ...hedoroBattleReasons, ...clownBattleReasons, ...samuraiBattleReasons,
+  ...coreReasons, ...basicsReasons, ...dataReasons, ...chapterTwoReasons, ...beginnerMoreReasons, ...fillMoreReasons, ...rangerBattleReasons, ...hedoroBattleReasons, ...clownBattleReasons, ...samuraiBattleReasons,
 };

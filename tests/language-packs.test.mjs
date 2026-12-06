@@ -14,7 +14,7 @@ test('every question belongs to exactly one pack and ids never repeat across pac
   assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);
   for(const q of questions)assert.ok(packs.includes(q.pack),`${q.id}: ${q.pack}`);
   const count=Object.fromEntries(packs.map(p=>[p,questions.filter(q=>q.pack===p).length]));
-  assert.deepEqual(count,{laravel:290,rails:320,react:63,vue:63,'laravel-inertia':54,'http-api':54});
+  assert.deepEqual(count,{laravel:290,rails:417,react:63,vue:63,'laravel-inertia':54,'http-api':54});
 });
 
 test('the pack agrees with the legacy topic, track and inertia fields',()=>{
