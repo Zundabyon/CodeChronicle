@@ -16,6 +16,6 @@
 
 D1の投入が失敗すればサイト公開へ進まない。問題集は内容から版を決め、過去の版を保持する既存のSQLを使用する。同じ版の再投入で複製や公開時刻の更新をしない。マイグレーションは適用済みなら再適用しない。将来のスキーマ変更は旧版サイトとの互換性を保つ必要がある。公開後の照合失敗はActionsを失敗にするが、自動ロールバックは行わない。
 
-自動公開の結果は[Actions](https://github.com/Zundabyon/CodeChronicle/actions)の「Cloudflare CI/CD」で確認する。GitHub Pagesのworkflowとは別。サイトを手動で照合する場合は`npm run build:staging`の後に`npm run check:deployed`。再ビルドした版と公開版が異なると照合は失敗する。
+自動公開の結果は[Actions](https://github.com/Zundabyon/CodeChronicle/actions)の「Cloudflare CI/CD」で確認する。GitHub Pages は 2026-12-06 から使わない（workflow は削除済み）。サイトを手動で照合する場合は`npm run build:staging`の後に`npm run check:deployed`。再ビルドした版と公開版が異なると照合は失敗する。
 
 タイトルの動きが見えない場合は「背景の動き：入」を確認。端末のモーション軽減設定中は停止する。現在の演出はランタンと門の紋様の発光で、全景や人物を動かすものではない。共通部品は`npm run dev:motion`で確認できる。

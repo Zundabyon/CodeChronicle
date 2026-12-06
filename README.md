@@ -12,7 +12,6 @@ SFC時代のRPGが大好きで、画面や操作の雰囲気を参考にして�
 
 **▶ [ROAD OF ENGINEERを遊ぶ（Cloudflare版・おすすめ）](https://codechronicle-staging.metappi-dev.workers.dev/)**
 
-- 予備の公開先：[GitHub Pages版](https://zundabyon.github.io/CodeChronicle/)（問題はゲームに同梱した版を使います）
 - PCのブラウザで遊べます。インストールや登録は不要です。
 - 冒険はブラウザに自動保存されます。
 
