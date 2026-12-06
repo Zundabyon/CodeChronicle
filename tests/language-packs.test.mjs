@@ -140,3 +140,10 @@ test('beginners never type an answer in ordinary battles; typed fill-ins start a
   const kinds=new Set();for(let i=0;i<500;i++)kinds.add(memoryBattleQuestion(questions,{backend:'rails',difficulty:'intermediate',track:'react',inertia:true,answered:[]},'f1').kind);
   assert.ok(kinds.has('fill-input'),'intermediate still types');
 });
+
+test('every question carries a genre from the genre maps',async()=>{
+  const fs=await import('node:fs');
+  const ids=new Set(['genres.json','frontend-genres.json'].flatMap(f=>JSON.parse(fs.readFileSync('docs/architecture/question-genres/'+f,'utf8')).genres.map(g=>g.id)));
+  const missing=questions.filter(q=>!q.genre).map(q=>q.id),unknown=questions.filter(q=>q.genre&&!ids.has(q.genre)).map(q=>q.id+':'+q.genre);
+  assert.deepEqual(missing,[]);assert.deepEqual(unknown,[]);
+});

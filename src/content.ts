@@ -18,6 +18,8 @@ export type Question = {
   /** Language pack (docs/architecture/language-packs.md); filled in by withPack. */
   pack?: PackId;
   concept?: ConceptId;
+  /** Genre of the question (docs/architecture/question-genres.md); every question has one. */
+  genre?: string;
   /** Drawn only by its story boss battle. */
   story?: boolean;
   inertia?: boolean;

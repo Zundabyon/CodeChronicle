@@ -1,6 +1,7 @@
 // Laravel × Inertia（つなぎこみ） の言語パック（docs/architecture/language-packs.md）。
 import type { Question } from '../../content';
 import { tagPack } from '../classify';
+import genreMap from '../../../docs/architecture/question-genres/frontend-genres.json';
 import { coreQuestions } from './coreQuestions';
 import { moreQuestions } from './moreQuestions';
 import { fillQuestions } from './fillQuestions';
@@ -24,7 +25,7 @@ export const questions: Question[] = tagPack('laravel-inertia', [
   ...battleQuestionsCore,
   ...battleQuestionsMoreIntermediate,
   ...battleQuestionsMoreBeginner,
-]);
+], { genres: genreMap.assignments as Record<string, string> });
 
 // Wrong-choice reasons, matched by exact option text.
 export const reasons: Record<string, Record<string, string>> = {

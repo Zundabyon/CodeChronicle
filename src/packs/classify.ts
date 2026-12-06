@@ -6,12 +6,14 @@ export type PackId = 'laravel' | 'rails' | 'react' | 'vue' | 'laravel-inertia' |
 export type ConceptId = 'project-basics' | 'crud-read' | 'crud-create' | 'crud-update' | 'crud-delete' | 'crud' | 'crud-review' | 'relations-one-to-many' | 'n-plus-one' | 'http-authz';
 
 /** How a pack marks its questions: story boss sets by concept, and the concept of its other lessons. */
-export type PackTags = { story?: [ids: string[], concept: ConceptId][]; lesson?: (id: string) => ConceptId | undefined };
-export function tagPack(pack: PackId, questions: Question[], { story = [], lesson }: PackTags = {}): Question[] {
+/** genres: question id → genre id (docs/architecture/question-genres.md). */
+export type PackTags = { story?: [ids: string[], concept: ConceptId][]; lesson?: (id: string) => ConceptId | undefined; genres?: Record<string, string> };
+export function tagPack(pack: PackId, questions: Question[], { story = [], lesson, genres = {} }: PackTags = {}): Question[] {
   const boss = new Map(story.flatMap(([ids, concept]) => ids.map(id => [id, concept] as const)));
   return questions.map(q => {
     const concept = boss.get(q.id) ?? lesson?.(q.id);
-    return { ...q, pack, ...(concept ? { concept } : {}), ...(boss.has(q.id) ? { story: true } : {}) };
+    const genre = genres[q.id];
+    return { ...q, pack, ...(genre ? { genre } : {}), ...(concept ? { concept } : {}), ...(boss.has(q.id) ? { story: true } : {}) };
   });
 }
 

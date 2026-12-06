@@ -171,3 +171,16 @@ grilling で合意した、問題の形式と難易度の構造。図にした�
 - **遊ぶ中での使い方**：通常の戦闘は変えない。復習で、はしごの段の問題を間違えたら、一段下を先に出してから戻る。習熟で難易度を超えて上がる仕組みは、はしごがそろってから検討。
 - **見直し**：通常の敵用の問題だけ、難易度を新しい定義で付け直す（ボス戦の問題は難易度を見ずに出すので触らない）。付け直し後、各パック・各難易度の最低数（4択30問以上、穴埋めは形式ごとに10問以上）を補い、テストで守る。
 - **進め方**：①全問題に genre ②難易度の付け直し ③最低数の補充 ④裏側のはしご20本 ⑤復習で一段下から。各段階でレビュー・テスト・公開まで済ませる。
+
+## 画面側とつなぎこみのジャンル（2026-12-06）
+
+React・Vue・Inertia・API の234問に付けたジャンル。データは [frontend-genres.json](question-genres/frontend-genres.json)。新しい型12個と、裏側の型4個（validation、http-semantics、authz、security）を使う。
+
+| 種類 | ジャンル |
+| --- | --- |
+| 画面側（React と Vue で共有） | components-and-templates、props-and-events、state-and-reactivity、derived-values、rendering-and-lists、events-and-forms、effects-and-lifecycle |
+| つなぎこみ | page-props-and-shared-data、page-navigation、form-submission（Inertia）、api-requests-and-responses、async-and-concurrency |
+
+偏り：components-and-templates は初級だけ、derived-values と effects-and-lifecycle は初級がない。はしごを組むときにこの3つは段が欠ける。
+
+全問題が genre を持つことは `tests/language-packs.test.mjs` で確かめる。

@@ -11,7 +11,7 @@ test('resource lessons are registered, cover seven roles and separate practice f
  const steps=questReviewSteps('village-ledger'),ids=new Set(steps.map(s=>s.trigger.questionId));
  for(const trial of resourceTrials){
    // The board capstone was replaced by the final battle; its questions stay in the catalog.
-   const q=trial.question;assert.equal(ids.has(q.id),trial.unit!=='checkpoint');const {pack,concept,story,...plain}=questions.find(item=>item.id===q.id);assert.equal(pack,'laravel');assert.deepEqual(plain,q);
+   const q=trial.question;assert.equal(ids.has(q.id),trial.unit!=='checkpoint');const {pack,concept,story,genre,...plain}=questions.find(item=>item.id===q.id);assert.equal(pack,'laravel');assert.deepEqual(plain,q);
    assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert.equal(q.options[q.answer],q.reveal);
    assert.ok(q.explanation.length);assert.ok(trial.study.objective);assert.ok(trial.study.result);
    if(trial.unit==='checkpoint'){assert.equal(trial.study.mode,'checkpoint');assert.equal(trial.study.before.columns.includes('title'),true);}

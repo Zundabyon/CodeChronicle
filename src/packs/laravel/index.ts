@@ -1,6 +1,7 @@
 // Laravel（裏側） の言語パック（docs/architecture/language-packs.md）。
 import type { Question } from '../../content';
 import { tagPack, type ConceptId } from '../classify';
+import genreMap from '../../../docs/architecture/question-genres/genres.json';
 import { coreQuestions } from './coreQuestions';
 import { beginnerQuestions } from './beginnerQuestions';
 import { chapterTwoQuestions } from './chapterTwoQuestions';
@@ -61,6 +62,7 @@ export const questions: Question[] = tagPack('laravel', [
     [clownBattleSet, 'n-plus-one'], [samuraiBattleSet, 'http-authz'],
   ],
   lesson,
+  genres: genreMap.assignments as Record<string, string>,
 });
 
 // Wrong-choice reasons, matched by exact option text.

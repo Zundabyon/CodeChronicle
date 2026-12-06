@@ -12,7 +12,7 @@ export function parseQuestionCatalog(value: unknown): QuestionCatalog {
   for (const q of value.questions) {
     if (!object(q) || !text(q.id) || ids.has(q.id) || !['beginner', 'intermediate', 'advanced'].includes(String(q.difficulty)) || !['frontend', 'laravel', 'rails', 'connection'].includes(String(q.topic)) || !['choice', 'cli', 'fill-choice', 'fill-input'].includes(String(q.kind)) || !text(q.prompt) || !text(q.reveal) || !text(q.explanation)) throw new Error('Invalid question');
     ids.add(q.id);
-    if ((q.track !== undefined && q.track !== 'react' && q.track !== 'vue') || (q.inertia !== undefined && typeof q.inertia !== 'boolean') || (q.filename !== undefined && !text(q.filename)) || (q.code !== undefined && !text(q.code)) || !['laravel', 'rails', 'react', 'vue', 'laravel-inertia', 'http-api'].includes(String(q.pack)) || (q.concept !== undefined && !text(q.concept)) || (q.story !== undefined && q.story !== true)) throw new Error('Invalid question metadata');
+    if ((q.track !== undefined && q.track !== 'react' && q.track !== 'vue') || (q.inertia !== undefined && typeof q.inertia !== 'boolean') || (q.filename !== undefined && !text(q.filename)) || (q.code !== undefined && !text(q.code)) || !['laravel', 'rails', 'react', 'vue', 'laravel-inertia', 'http-api'].includes(String(q.pack)) || (q.concept !== undefined && !text(q.concept)) || (q.genre !== undefined && !text(q.genre)) || (q.story !== undefined && q.story !== true)) throw new Error('Invalid question metadata');
     if (q.kind === 'choice' || q.kind === 'fill-choice') {
       if (!strings(q.options) || q.options.length !== 4 || new Set(q.options).size !== 4 || !Number.isInteger(q.answer) || Number(q.answer) < 0 || Number(q.answer) > 3 || q.accepted !== undefined) throw new Error('Invalid choice question');
     } else if (!strings(q.accepted) || q.options !== undefined || q.answer !== undefined) throw new Error('Invalid input question');
@@ -31,7 +31,7 @@ export function compatibleCatalog(value: unknown, version: string, expected: Que
   const byId = new Map(catalog.questions.map(q => [q.id, q]));
   for (const q of expected) {
     const actual = byId.get(q.id);
-    if (!actual || (['kind', 'difficulty', 'topic', 'track', 'inertia', 'pack', 'concept', 'story'] as const).some(key => actual[key] !== q[key])) throw new Error('Incompatible question');
+    if (!actual || (['kind', 'difficulty', 'topic', 'track', 'inertia', 'pack', 'concept', 'story', 'genre'] as const).some(key => actual[key] !== q[key])) throw new Error('Incompatible question');
   }
   return catalog;
 }
