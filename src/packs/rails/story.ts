@@ -5,4 +5,4 @@ export { tablets } from './tablets';
 export { guideLines } from './guideLines';
 export { roomNames } from './roomNames';
 export { chapterTwoLessons } from './chapterTwoLessons';
-export const tabletImages = false; // shortcut: Rails tablet diagrams are not drawn yet; tablets show text only until they arrive.
+export const tabletImages = true;

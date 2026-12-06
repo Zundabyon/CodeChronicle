@@ -123,3 +123,10 @@ test('the rails story pack mirrors laravel: same tablets, same chapter two steps
   for(const key of Object.keys(laravel.guideLines))assert.ok(rails.guideLines[key],key);
   for(const key of ['c','r','u','d'])assert.equal(rails.roomNames[key].length,laravel.roomNames[key].length);
 });
+
+test('the rails pack has a diagram for every tablet the laravel pack illustrates',async()=>{
+  const fs=await import('node:fs');
+  const laravel=fs.readdirSync('public/lessons/laravel').filter(f=>f.endsWith('.png')).sort();
+  assert.deepEqual(fs.readdirSync('public/lessons/rails').filter(f=>f.endsWith('.png')).sort(),laravel);
+  const rails=await server.ssrLoadModule('/src/packs/rails/story.ts');assert.equal(rails.tabletImages,true);
+});
