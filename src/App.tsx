@@ -85,6 +85,7 @@ const maxHp = (level: number) => 20 + (level - 1) * 5;
 const maxMp = (level: number) => 3 + Math.floor((level - 1) / 2);
 const rollDamage = (minimum: number, maximum: number) => minimum + Math.floor(Math.random() * (maximum - minimum + 1));
 // Frontend packs a learner can pick; the backend is laravel for now (docs/architecture/language-packs.md).
+const PENDING_START='road-of-engineer-pending-start';
 const frontendChoices:[Frontend,string][]=[['react','React + TypeScript'],['vue','Vue + TypeScript'],['none','なし（裏側だけ）']];
 const backendChoices:[Backend,string][]=[['laravel','Laravel'],['rails','Ruby on Rails']];
 const backendName=(backend:Backend)=>backend==='rails'?'Rails':'Laravel';
@@ -246,12 +247,20 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   const pathTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const walkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const attackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const persistSave=useCallback((current:Save)=>{
+  const persistSave=useCallback((current:Save):boolean=>{
     try {
       const savedAt=Date.now();localStorage.setItem(STORAGE,JSON.stringify({...current,lastSavedAt:savedAt}));
-      setLastSavedAt(savedAt);setSaveFailed(false);
-    } catch {setSaveFailed(true);}
+      setLastSavedAt(savedAt);setSaveFailed(false);return true;
+    } catch {setSaveFailed(true);return false;}
   },[]);
+  // The story pack is fixed when the game loads (packs/story.ts). A save whose backend tells another story is kept and the page reloads;
+  // `then` (a fresh adventure's start) runs after the reload. Returns true when a reload is under way.
+  const reloadForStory=useCallback((next:Save,then?:'chapter1'|'chapter2'):boolean=>{
+    if(storyBackend(next.backend)===storyPackBackend)return false;
+    if(!persistSave(next)){setToast('保存できなかったため、学習内容を切り替えられませんでした。');return true;}
+    try{if(then)sessionStorage.setItem(PENDING_START,then);}catch{/* the adventure still resumes from the title */}
+    location.reload();return true;
+  },[persistSave]);
   useEffect(() => {
     stateRef.current = save;
     if(hasSave&&phaseRef.current!=='title')persistSave(save);
@@ -267,9 +276,10 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(''),3500); return () => clearTimeout(t); } },[toast]);
   const update = useCallback((fn: (s: Save) => Save) => { const next = fn(stateRef.current); stateRef.current = next; setSave(next); },[]);
   // Switching packs keeps the story, level and records; say so once so nothing looks lost.
-  const changePacks=useCallback((change:{backend?:Backend;track?:Frontend;inertia?:boolean})=>{const s0=stateRef.current;if((change.backend??s0.backend)===s0.backend&&(change.track??s0.track)===s0.track&&(change.inertia??s0.inertia)===s0.inertia)return;update(s=>({...s,...change}));setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');
-    // The story pack is fixed when the game loads (packs/story.ts); a backend with another story reloads with the save kept.
-    if(storyBackend(change.backend??s0.backend)!==storyPackBackend){persistSave({...stateRef.current});location.reload();}},[update,persistSave]);
+  const changePacks=useCallback((change:{backend?:Backend;track?:Frontend;inertia?:boolean})=>{const s0=stateRef.current;if((change.backend??s0.backend)===s0.backend&&(change.track??s0.track)===s0.track&&(change.inertia??s0.inertia)===s0.inertia)return;// Switching to another story reloads the page, so it waits until no battle or conversation is in progress.
+    if(storyBackend(change.backend??s0.backend)!==storyPackBackend&&(phaseRef.current==='battle'||dialogueRef.current)){setToast('戦闘や会話が終わってから、裏側を切り替えてください。');return;}
+    update(s=>({...s,...change}));setToast('学習内容を切り替えました。物語の進み・レベル・記録はそのままです。');
+    reloadForStory(stateRef.current);},[update,reloadForStory]);
   useEffect(()=>{
     if(!dialogue)return;const line=dialogue.lines[dialogue.index];if(!line)return;
     const text=typeof line==='string'?line:line.text,speaker=typeof line==='string'?dialogue.speaker:line.speaker;
@@ -754,6 +764,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
     try {localStorage.setItem(STORAGE,JSON.stringify(restored));}
     catch {setToast('復元できませんでした。今の冒険は変更していません。');return;}
     update(()=>restored);setHasSave(true);setLastSavedAt(restored.lastSavedAt);setSaveFailed(false);
+    if(reloadForStory(restored))return;
     const positions=spawnEnemies(restored.defeated);enemyPositionsRef.current=positions;setEnemyPositions(positions);
     npcTalkCounts.current={};setToast('前の冒険を復元しました。「続きから始める」で再開できます。');
   };
@@ -767,6 +778,7 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
     setLearningSession({active:false,answers:[]});stopPath();update(()=>restored);setHasSave(true);setLastSavedAt(restored.lastSavedAt);setSaveFailed(false);setSaveNotice('');
     const positions=spawnEnemies(restored.defeated);enemyPositionsRef.current=positions;setEnemyPositions(positions);npcTalkCounts.current={};
     setDialogue(null);dialogueRef.current=null;setWorldMenu(null);setShowSettings(false);setLibraryShelf(null);setInventoryOpen(false);setShopType(null);setBattle(null);setPhase('title');
+    if(reloadForStory(restored))return null;
     setToast('読み込みました。「続きから始める」で再開できます。');return null;
   };
   const startNew = (chapter:1|2|null=null) => { const previous=stateRef.current;
@@ -787,10 +799,19 @@ export function App({questionBank=bundledQuestions}:{questionBank?:Question[]} =
       level:3,xp:24,hp:maxHp(3),mp:maxMp(3),gold:250,area:'town',pos:maps.town.entry,
     });
     update(()=>next);
+    if(reloadForStory(next,startChapter===2?'chapter2':'chapter1'))return;
     const positions=spawnEnemies(next.defeated);enemyPositionsRef.current=positions;setEnemyPositions(positions);
     setHasSave(true); setPhase('world');
     if(startChapter===2)startQuest('village-ledger');else playStory(wakingScene);
   };
+  // A fresh adventure that reloaded to load its story pack starts here, once.
+  useEffect(()=>{
+    let then:string|null=null;
+    try{then=sessionStorage.getItem(PENDING_START);sessionStorage.removeItem(PENDING_START);}catch{return;}
+    if(!then||!loaded.save)return;
+    setHasSave(true);setPhase('world');
+    if(then==='chapter2')startQuest('village-ledger');else playStory(wakingScene);
+  },[]);
   const startReview = (q: Question) => { const enemy: Enemy={id:'review',name:'リトライシャドウ',attackName:'記憶のささやき',x:0,y:0,icon:'♧'}; startBattle(enemy,true,q); };
   const related=battle?.answered?relatedBook(battle.question.id):null;
   const schedule=reviewSchedule(save.learningRecords,reviewNow);

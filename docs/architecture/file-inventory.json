@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / a10db38 + current working tree",
+  "snapshot": "2026-12-06 / aad4eb1 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -4088,7 +4088,7 @@
     },
     {
       "path": "src/App.tsx",
-      "bytes": 103517,
+      "bytes": 104998,
       "suffix": ".tsx",
       "group": "ゲーム進行",
       "role": "画面Phase、セーブ、会話、移動、戦闘、採点後の報酬・復習・イベントを統合する中心。現状は状態・UI・処理が同居する。",
@@ -5015,7 +5015,7 @@
     },
     {
       "path": "src/TabletGallery.tsx",
-      "bytes": 2154,
+      "bytes": 2233,
       "suffix": ".tsx",
       "group": "ゲームルール",
       "role": "ゲームルールに関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5420,7 +5420,7 @@
     },
     {
       "path": "src/bossBattle.ts",
-      "bytes": 1443,
+      "bytes": 1467,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "3段階のボス復旧問題、CLI専用判定、防御段階の進行を定義する。コマンドは実行しない。",

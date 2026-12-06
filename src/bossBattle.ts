@@ -8,7 +8,7 @@ export const bossStages = storyPack.guardianStages;
 
 export function bossQuestion(stage: number, difficulty: Difficulty): Question {
   const data = bossStages[stage];
-  return { id: `guardian-repair-${stage}-${difficulty}`, difficulty, topic: storyPackBackend, kind: 'cli',
+  return { id: `guardian-repair-${stage}-${difficulty}`, difficulty, topic: storyPackBackend, pack: storyPackBackend, kind: 'cli',
     prompt: data.prompt, code: data.code, reveal: data.reveal, accepted: [data.reveal], explanation: data.explanation };
 }
 

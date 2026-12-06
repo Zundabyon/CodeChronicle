@@ -16,12 +16,12 @@ export function TabletGallery({ readBooks, onClose }: { readBooks: string[]; onC
       <ul>{ids.map(id => {
         const read = isLessonRead(readBooks, id);
         return <li key={id}><button disabled={!read} aria-current={open === id} onClick={() => setOpen(id)}>
-          {read ? <img loading="lazy" src={`${import.meta.env.BASE_URL}${lessonImage(id)}`} alt="" /> : <span className="locked">？</span>}
+          {!read ? <span className="locked">？</span> : lessonImage(id) ? <img loading="lazy" src={`${import.meta.env.BASE_URL}${lessonImage(id)}`} alt="" /> : <span className="locked">📜</span>}
           <small>{read ? dungeonLessons[id].title.replace(/^(ふり返り|石板)：/, '') : 'まだ読んでいない'}</small>
         </button></li>;
       })}</ul>
       {lesson && open ? <article>
-        <img src={`${import.meta.env.BASE_URL}${lessonImage(open)}`} alt={`${lesson.title}の図解`} />
+        {lessonImage(open)&&<img src={`${import.meta.env.BASE_URL}${lessonImage(open)}`} alt={`${lesson.title}の図解`} />}
         <h3>{lesson.title}</h3>
         {lesson.lines.map(line => <p key={line}>{line}</p>)}
       </article> : <article className="empty"><p>ダンジョンで石板を調べると、ここに並びます。</p></article>}
