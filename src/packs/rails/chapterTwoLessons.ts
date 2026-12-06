@@ -153,7 +153,7 @@ lesson('ledger-read-no-write', 'intermediate', 'data-read', checkpointIntro,
    ['東通りの2行が新しく追加される', 'save や create がないので、行は増えません。'],
    ['3行とも住所が東通りに変わる', 'update がないので、住所は書き換わりません。']],
   'where と to_a は読み取りの条件と取得だけを行う。行を消すには destroy、増やすには save や create、住所を変えるには update が必要。検索結果とDB本体を区別しよう。',
-  `${ledgerCode}villagers = Villager.where(address: "東通り").to_a`);
+  `${ledgerCode}villagers = Villager.where(address: "東通り").to_a  # to_a は結果を配列にするだけ`);
 lesson('resource-read-transfer', 'intermediate', 'resource-actions', checkpointIntro,
   study('新しい題材でも一覧と詳細を判断する', 'show', '赤い鉱石の在庫3が表示される。どの在庫も変わらない。', material, material),
   '倉庫アプリの routes.rb に resources :materials がある。一覧から「赤い鉱石」（id=42）の詳細を開く。標準のリクエストとアクションは？', 'GET /materials/42 → show',
@@ -213,7 +213,7 @@ lesson('resource-create-store-flow', 'intermediate', 'data-create',
   [['一覧へ移動するだけで、新しい行は保存されない', 'redirect_to の前に @villager.save があり、成功しているので保存されます。'],
    ['既存の全員がソラに書き換わる', 'Villager.new で新しいモデルを作っています。既存の行を書き換える処理はありません。'],
    ['ソラが1行追加され、既存の3行は消える', 'destroy などの削除の処理はありません。既存の3行は残ります。']],
-  '許可した入力で新しいモデルを作り、save が成功したら redirect_to で一覧への移動を返す。保存と画面移動は別の仕事で、どちらもこのコードにある。既存行の更新や削除はない。',
+  '許可した入力で新しいモデルを作り、save が成功したら redirect_to で一覧への移動を返す。保存と画面移動は別の仕事で、どちらもこのコードにある。既存行の更新や削除はない。入力を絞る villager_params は、Rails 8 では params.expect(villager: [:name, :address]) とも書く。',
   `class VillagersController < ApplicationController
   def create
     @villager = Villager.new(villager_params)
@@ -254,7 +254,7 @@ lesson('resource-create-validation-scope', 'intermediate', 'security',
   [['name・address・is_admin の全部', 'permit に書いていないキーは取り除かれます。送られてきたものが全部残るわけではありません。'],
    ['is_admin だけ', 'permit に書いたのは name と address です。is_admin は残りません。'],
    ['id だけが自動で入る', 'permit が id を自動で足すことはありません。']],
-  'params.require(:villager).permit(:name, :address) は、許可した name と address だけを残す（strong parameters）。permit に書いていない is_admin は取り除かれ、Villager.new(villager_params) に渡っても使われない。',
+  'params.require(:villager).permit(:name, :address) は、許可した name と address だけを残す（strong parameters）。permit に書いていない is_admin は取り除かれ、Villager.new(villager_params) に渡っても使われない。Rails 8 では params.expect(villager: [:name, :address]) とも書く。',
   `class VillagersController < ApplicationController
   private
 
@@ -495,7 +495,7 @@ lesson('resource-delete-redirect', 'intermediate', 'data-delete',
   def destroy
     @villager = Villager.find(params[:id])
     @villager.destroy
-    redirect_to villagers_path
+    redirect_to villagers_path, status: :see_other
   end
 end`, controller);
 lesson('ledger-delete-preview', 'intermediate', 'data-delete',
@@ -510,10 +510,10 @@ lesson('ledger-delete-preview', 'intermediate', 'data-delete',
 lesson('resource-delete-confirmation', 'intermediate', 'data-delete',
   '詳細画面に削除ボタンを置くことはできる。だが、画面で確かめることと、サーバーで消すことは別の仕事じゃ。',
   study('確認画面を見たこととサーバーで削除を実行することを区別する', 'destroy', '照合のあと削除する。確認画面を見ただけの時点では3行とも残る。', duplicate),
-  'show の画面で id=8 が誤登録だと確かめた。その1件だけを削除するために、次に必要な流れは？', '照合した id=8 を DELETE /villagers/8 で送り、サーバーの destroy でその1件だけを削除する',
-  [['show を表示した時点で削除済みと扱う', 'show は読み取りだけです。DBの行はまだ残っています。'],
-   ['画面で行を隠すだけで、DBも削除済みと扱う', '画面から隠してもDBの行は変わりません。'],
-   ['名前が同じ行をすべて削除してから対象を照合する', '照合する前に消すと、正しい id=7 も失います。']],
+  'show の画面で id=8 が誤登録だと確かめた。その1件だけを削除するために、次に必要な流れは？', 'id=8 を DELETE で送り、destroy でその1件だけを消す',
+  [['show を開いた時点で削除済みと扱う', 'show は読み取りだけです。DBの行はまだ残っています。'],
+   ['画面で行を隠し、DBも消えたと扱う', '画面から隠してもDBの行は変わりません。'],
+   ['同じ名前の行を全部消してから照合する', '照合する前に消すと、正しい id=7 も失います。']],
   '確かめるのは読み取り。実際に消すには、照合した対象の番号を DELETE で送り、サーバーの destroy でその1件だけを削除する。画面から隠すだけではDBは変わらず、同名の一括削除では正しい行も失う。');
 lesson('resource-delete-transfer', 'intermediate', 'data-delete', checkpointIntro,
   study('別題材の削除でも主キーと対象の範囲を確認する', 'destroy', '指定した不要な登録だけが消える。ほかの鉱石の在庫は守られる。', material,

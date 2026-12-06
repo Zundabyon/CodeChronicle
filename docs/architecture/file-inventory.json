@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / e846a69 + current working tree",
+  "snapshot": "2026-12-06 / a10db38 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -4049,7 +4049,7 @@
     },
     {
       "path": "seed.game.sql",
-      "bytes": 2362991,
+      "bytes": 2363351,
       "suffix": ".sql",
       "group": "状態・保存",
       "role": "状態・保存に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6277,7 +6277,7 @@
     },
     {
       "path": "src/packs/rails/chapterTwoLessons.ts",
-      "bytes": 57772,
+      "bytes": 57940,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6373,7 +6373,7 @@
     },
     {
       "path": "src/packs/rails/tablets.ts",
-      "bytes": 31527,
+      "bytes": 31450,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
