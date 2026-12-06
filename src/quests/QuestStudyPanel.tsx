@@ -15,6 +15,6 @@ export function QuestStudyPanel({study,answered,correct}:{study:QuestStudy;answe
       {study.after&&<StudyTable table={study.after} label="操作後のDBの状態（教材例）"/>}
       <p>{study.result}</p>
     </div>}
-    <small>表とコードは学習用の例です。実際の PHP 実行や DB 接続は行いません。</small>
+    <small>表とコードは学習用の例です。実際のプログラム実行や DB 接続は行いません。</small>
   </section>;
 }

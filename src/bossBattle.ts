@@ -1,5 +1,5 @@
 import type { Difficulty, Question } from './content';
-import { storyPack } from './packs/story';
+import { storyPack, storyPackBackend } from './packs/story';
 
 // Each successful repair opens only its own guard. Weapon damage cannot skip repairs.
 export const bossGuardHp = 3;
@@ -8,7 +8,7 @@ export const bossStages = storyPack.guardianStages;
 
 export function bossQuestion(stage: number, difficulty: Difficulty): Question {
   const data = bossStages[stage];
-  return { id: `guardian-repair-${stage}-${difficulty}`, difficulty, topic: 'laravel', kind: 'cli',
+  return { id: `guardian-repair-${stage}-${difficulty}`, difficulty, topic: storyPackBackend, kind: 'cli',
     prompt: data.prompt, code: data.code, reveal: data.reveal, accepted: [data.reveal], explanation: data.explanation };
 }
 

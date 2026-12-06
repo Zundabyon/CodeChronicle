@@ -8,6 +8,7 @@ import { rangerBattleQuestions, rangerBattleReasons, rangerBattleSets } from './
 import { hedoroBattleQuestions, hedoroBattleReasons } from './hedoroBattleQuestions';
 import { clownBattleQuestions, clownBattleReasons, clownBattleSet } from './clownBattleQuestions';
 import { samuraiBattleQuestions, samuraiBattleReasons, samuraiBattleSet } from './samuraiBattleQuestions';
+import { chapterTwoQuestions, chapterTwoReasons, chapterTwoGenres } from './chapterTwoLessons';
 
 // Ordinary questions review a place's concept by their genre (the CRUD dungeons, the undersea road, the royal gate).
 const genreConcept: Record<string, ConceptId> = {
@@ -19,12 +20,13 @@ const firstQuestions: Record<string, ConceptId> = {
   'rails-b-3': 'crud-read', 'rails-i-1': 'crud-create', 'rails-i-3': 'crud-update', 'rails-a-3': 'crud-delete',
   'rails-i-2': 'relations-one-to-many', 'rails-a-1': 'n-plus-one', 'rails-a-4': 'http-authz', 'rails-b-1': 'project-basics', 'rails-b-4': 'project-basics',
 };
-const genres: Record<string, string> = { ...basicsGenres, ...dataGenres };
+const genres: Record<string, string> = { ...basicsGenres, ...dataGenres, ...chapterTwoGenres };
 
 export const questions: Question[] = tagPack('rails', [
   ...coreQuestions,
   ...basicsQuestions,
   ...dataQuestions,
+  ...chapterTwoQuestions,
   ...rangerBattleQuestions,
   ...hedoroBattleQuestions,
   ...clownBattleQuestions,
@@ -39,5 +41,5 @@ export const questions: Question[] = tagPack('rails', [
 });
 
 export const reasons: Record<string, Record<string, string>> = {
-  ...coreReasons, ...basicsReasons, ...dataReasons, ...rangerBattleReasons, ...hedoroBattleReasons, ...clownBattleReasons, ...samuraiBattleReasons,
+  ...coreReasons, ...basicsReasons, ...dataReasons, ...chapterTwoReasons, ...rangerBattleReasons, ...hedoroBattleReasons, ...clownBattleReasons, ...samuraiBattleReasons,
 };

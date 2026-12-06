@@ -5,3 +5,4 @@ export { tablets } from './tablets';
 export { guideLines } from './guideLines';
 export { roomNames } from './roomNames';
 export { chapterTwoLessons } from './chapterTwoLessons';
+export const tabletImages = true;

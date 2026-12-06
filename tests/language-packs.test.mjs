@@ -14,7 +14,7 @@ test('every question belongs to exactly one pack and ids never repeat across pac
   assert.equal(new Set(questions.map(q=>q.id)).size,questions.length);
   for(const q of questions)assert.ok(packs.includes(q.pack),`${q.id}: ${q.pack}`);
   const count=Object.fromEntries(packs.map(p=>[p,questions.filter(q=>q.pack===p).length]));
-  assert.deepEqual(count,{laravel:290,rails:277,react:63,vue:63,'laravel-inertia':54,'http-api':54});
+  assert.deepEqual(count,{laravel:290,rails:320,react:63,vue:63,'laravel-inertia':54,'http-api':54});
 });
 
 test('the pack agrees with the legacy topic, track and inertia fields',()=>{
@@ -76,7 +76,7 @@ test('every tablet image lives under its pack and exists',async()=>{
   for(const image of images){assert.match(image,/^lessons\/laravel\//);assert.ok(fs.existsSync('public/'+image),image);}
 });
 
-test('rails, the first extra backend: ordinary battles draw Rails, bosses stay complete with Laravel',async()=>{
+test('rails, the first extra backend: ordinary battles draw Rails, bosses stay complete with the story pack loaded with the game',async()=>{
   const {selectQuestion}=await server.ssrLoadModule('/src/questionSelection.ts');
   const {rangerBattles,drawSet}=await server.ssrLoadModule('/src/quests/rangerBattles.ts');
   const {memoryBattleQuestion}=await server.ssrLoadModule('/src/quests/memoryBattleQuestion.ts');
@@ -110,4 +110,16 @@ test('the rails guardian grades bin/rails commands and their equivalents, never 
   for(const input of ['bin/rails generate controller NotesController','php artisan make:controller NoteController','bin/rails generate model Note'])assert.ok(!gradeRepair(0,input).correct,input);
   assert.ok(gradeRepair(1,'bin/rails db:migrate').correct);assert.ok(!gradeRepair(1,'bin/rails db:migrate:status').correct);
   assert.ok(gradeRepair(2,'bin/rails restart').correct);assert.ok(!gradeRepair(2,'bin/rails tmp:clear').correct);
+});
+
+test('the rails story pack mirrors laravel: same tablets, same chapter two steps asking Rails questions',async()=>{
+  const laravel=await server.ssrLoadModule('/src/packs/laravel/story.ts');
+  const rails=await server.ssrLoadModule('/src/packs/rails/story.ts');
+  assert.deepEqual(Object.keys(rails.tablets).sort(),Object.keys(laravel.tablets).sort());
+  assert.deepEqual(rails.chapterTwoLessons.map(s=>s.id),laravel.chapterTwoLessons.map(s=>s.id),'step ids stay, so saves keep their progress');
+  const byId=new Map(questions.map(q=>[q.id,q]));
+  for(const step of rails.chapterTwoLessons.filter(s=>s.trigger.type==='question-answered'))assert.equal(byId.get(step.trigger.questionId)?.pack,'rails',step.id);
+  assert.equal(rails.guardianStages.length,laravel.guardianStages.length);
+  for(const key of Object.keys(laravel.guideLines))assert.ok(rails.guideLines[key],key);
+  for(const key of ['c','r','u','d'])assert.equal(rails.roomNames[key].length,laravel.roomNames[key].length);
 });

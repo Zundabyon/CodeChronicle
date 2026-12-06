@@ -86,7 +86,7 @@ const maxMp = (level: number) => 3 + Math.floor((level - 1) / 2);
 const rollDamage = (minimum: number, maximum: number) => minimum + Math.floor(Math.random() * (maximum - minimum + 1));
 // Frontend packs a learner can pick; the backend is laravel for now (docs/architecture/language-packs.md).
 const frontendChoices:[Frontend,string][]=[['react','React + TypeScript'],['vue','Vue + TypeScript'],['none','なし（裏側だけ）']];
-const backendChoices:[Backend,string][]=[['laravel','Laravel'],['rails','Ruby on Rails（お試し）']];
+const backendChoices:[Backend,string][]=[['laravel','Laravel'],['rails','Ruby on Rails']];
 const backendName=(backend:Backend)=>backend==='rails'?'Rails':'Laravel';
 // A backend that is not story-ready still gets complete boss battles: they use Laravel.
 const backendNote=(backend:Backend)=>storyReadyBackends.includes(backend)?'':'お試し版：通常の戦闘と復習で出ます。物語のボス戦・石板はLaravelのままです。';

@@ -20,7 +20,7 @@ export type Frontend = 'react' | 'vue' | 'none';
 /** Backend packs a learner can pick. */
 export type Backend = 'laravel' | 'rails';
 /** Backends whose questions cover every concept the story asks for. The others serve ordinary battles and review only. */
-export const storyReadyBackends: readonly Backend[] = ['laravel'];
+export const storyReadyBackends: readonly Backend[] = ['laravel', 'rails'];
 /** The backend the story's bosses, tablets and lessons use: the chosen one if it is story-ready, else laravel. */
 export const storyBackend = (backend: Backend = 'laravel'): Backend => storyReadyBackends.includes(backend) ? backend : 'laravel';
 /** Inertia connects laravel to a frontend here; other backends connect through the shared HTTP API pack. */

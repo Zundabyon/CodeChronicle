@@ -31,7 +31,8 @@ const byId = new Map<string, Question>(questions.map(q => [q.id, q]));
 /** Questions for one attempt: a Fisher-Yates shuffle of the set, cut to the battle's count. Only the learner's packs are drawn. */
 export const drawSet = ({ set, count }: RangerBattle, learning?: { backend?: Backend; track: Frontend; inertia: boolean }) => {
   // Bosses draw from the story's backend, so a backend that is not story-ready still meets complete boss battles.
-  const packs = learning && activePacks(learning, { story: true });
+  // The boss sets were built from the story pack loaded with the game, so draw against that backend.
+  const packs = learning && activePacks({ ...learning, backend: storyPackBackend }, { story: true });
   const order = set.filter(id => { const pack = byId.get(id)?.pack; return !packs || !pack || packs.includes(pack); });
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   return order.slice(0, count);

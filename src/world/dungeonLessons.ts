@@ -2,7 +2,7 @@
 // placements come from the dungeon layouts (docs/production/chapter-two-act1-dungeon-request.md).
 export type DungeonLesson={title:string;lines:string[]};
 import { storyPack, storyPackBackend } from '../packs/story';
-const { tablets } = storyPack;
+const { tablets, tabletImages } = storyPack;
 const L=(title:string,...lines:string[]):DungeonLesson=>({title,lines});
 // Signboards belong to the world; tablets come from the backend pack (docs/architecture/language-packs.md).
 export const dungeonLessons:Record<string,DungeonLesson>={
@@ -27,7 +27,7 @@ export const lessonReadId=(id:string)=>'lesson:'+id;
 export const isLessonRead=(readBooks:string[],id:string)=>readBooks.includes(lessonReadId(id));
 export const lessonReadIds=()=>Object.keys(dungeonLessons).map(lessonReadId);
 // Every tablet comes with a diagram (public/lessons/<pack>/<id>-960x600.png) and can be reread in the gallery.
-export const lessonImage=(id:string)=>/^([rcud]-|undersea-review-)/.test(id)&&dungeonLessons[id]?`lessons/${storyPackBackend}/${id}-960x600.png`:undefined;
+export const lessonImage=(id:string)=>tabletImages&&/^([rcud]-|undersea-review-)/.test(id)&&dungeonLessons[id]?`lessons/${storyPackBackend}/${id}-960x600.png`:undefined;
 export const galleryGroups:[string,string[]][]=[['読解の書庫','r-'],['創生の工房','c-'],['改変の回廊','u-'],['忘却の墓所','d-'],['海底の古道','undersea-review-']]
   .map(([name,prefix])=>[name,Object.keys(dungeonLessons).filter(id=>id.startsWith(prefix))]);
 export const galleryLessons=galleryGroups.flatMap(([,ids])=>ids);
