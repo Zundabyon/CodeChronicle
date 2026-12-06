@@ -1,6 +1,6 @@
 ---
 name: agent-coordination
-description: CodeChronicleでClaudeを進行役、Codexを画像生成担当としてOrca経由で連携し、依頼・質問回答・成果物返却・組み込みを進める。画像が必要な開発や両エージェントの連携依頼で使う。単独で完結する通常の相談では担当を起動しない。
+description: ROAD OF ENGINEER（旧CodeChronicle）でClaudeを進行役、Codexを画像生成担当としてOrca経由で連携し、依頼・質問回答・成果物返却・組み込みを進める。画像が必要な開発や両エージェントの連携依頼で使う。単独で完結する通常の相談では担当を起動しない。
 ---
 
 # ClaudeとCodexの連携

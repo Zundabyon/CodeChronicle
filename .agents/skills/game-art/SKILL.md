@@ -1,9 +1,9 @@
 ---
 name: game-art
-description: CodeChronicleの地形・建物・小物・人物・敵・背景の画像を、用途別の共通仕様と対象の固有設定を組み合わせて生成・差し替え・品質レビューする。マップ・会話・戦闘の実表示を確認する。資料用画像やゲーム以外の画像生成には使わない。
+description: ROAD OF ENGINEER（旧CodeChronicle）の地形・建物・小物・人物・敵・背景の画像を、用途別の共通仕様と対象の固有設定を組み合わせて生成・差し替え・品質レビューする。マップ・会話・戦闘の実表示を確認する。資料用画像やゲーム以外の画像生成には使わない。
 ---
 
-# CodeChronicleのゲーム素材
+# ROAD OF ENGINEERのゲーム素材
 
 制作の判断と組み込みを担当する。共通の美術基準は [art-direction](../../../docs/art-direction.md)、用途・登録先・対応状況の入口は [制作案内](../../../docs/production/index.md) を参照する。細かく可愛いSFC時代のRPGという方向性を既存の実画面と揃える。
 

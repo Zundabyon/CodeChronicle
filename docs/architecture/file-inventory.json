@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / 4a4eeca + current working tree",
+  "snapshot": "2026-12-06 / 5e30d27 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 817,
+  "count": 818,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -22,7 +22,7 @@
     "会話・操作": 6,
     "作問の仕組み": 5,
     "保存・復元": 4,
-    "制作・運用": 137,
+    "制作・運用": 138,
     "動き・演出": 8,
     "図書館": 5,
     "地図・移動": 3,
@@ -87,13 +87,13 @@
     "operations": {
       "label": "制作・運用",
       "guide": "docs/production/operations.md",
-      "count": 166
+      "count": 167
     }
   },
   "files": [
     {
       "path": ".agents/skills/agent-coordination/SKILL.md",
-      "bytes": 4256,
+      "bytes": 4281,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -101,7 +101,7 @@
     },
     {
       "path": ".agents/skills/cast-roundtable/SKILL.md",
-      "bytes": 7897,
+      "bytes": 7922,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -125,7 +125,7 @@
     },
     {
       "path": ".agents/skills/game-art/SKILL.md",
-      "bytes": 5425,
+      "bytes": 5453,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -149,7 +149,7 @@
     },
     {
       "path": ".agents/skills/project-guide/SKILL.md",
-      "bytes": 2567,
+      "bytes": 2595,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -165,7 +165,7 @@
     },
     {
       "path": ".agents/skills/question-author/SKILL.md",
-      "bytes": 6762,
+      "bytes": 6790,
       "suffix": ".md",
       "group": "作問の仕組み",
       "role": "作問手順・入力の公平さ・誤答の根拠・難易度・検証・円卓連携の管理元。",
@@ -189,7 +189,7 @@
     },
     {
       "path": ".agents/skills/roundtable/SKILL.md",
-      "bytes": 5082,
+      "bytes": 5107,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する作業手順・担当設定。用途と登録先はジャンル案内を参照。",
@@ -237,7 +237,7 @@
     },
     {
       "path": ".github/workflows/deploy-cloudflare.yml",
-      "bytes": 1790,
+      "bytes": 2163,
       "suffix": ".yml",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -245,7 +245,7 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 84,
+      "bytes": 95,
       "suffix": "",
       "group": "設定",
       "role": "node_modules、dist、tsbuildinfo、OSメタデータを管理対象から除外する。",
@@ -253,7 +253,7 @@
     },
     {
       "path": "CLAUDE.md",
-      "bytes": 3711,
+      "bytes": 3737,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -261,7 +261,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 10569,
+      "bytes": 10636,
       "suffix": ".md",
       "group": "説明資料",
       "role": "起動方法、遊び方、素材・マップ・問題の追加方法を説明する。",
@@ -573,7 +573,7 @@
     },
     {
       "path": "docs/learning/cloudflare-cicd.md",
-      "bytes": 2630,
+      "bytes": 2631,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -797,7 +797,7 @@
     },
     {
       "path": "docs/production/index.md",
-      "bytes": 5525,
+      "bytes": 5528,
       "suffix": ".md",
       "group": "制作・運用",
       "role": "制作・運用に関する制作規約・記録。用途と登録先はジャンル案内を参照。",
@@ -981,7 +981,7 @@
     },
     {
       "path": "docs/question-authoring.md",
-      "bytes": 853,
+      "bytes": 856,
       "suffix": ".md",
       "group": "作問の仕組み",
       "role": "人向けの入口。作問Skillと形式資料への参照、呼び出し例のみを置く。",
@@ -4528,7 +4528,7 @@
     },
     {
       "path": "scripts/bgm-designer.html",
-      "bytes": 286,
+      "bytes": 289,
       "suffix": ".html",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -4544,7 +4544,7 @@
     },
     {
       "path": "scripts/check-cloudflare-deployment.mjs",
-      "bytes": 2224,
+      "bytes": 2219,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -4576,7 +4576,7 @@
     },
     {
       "path": "scripts/object-motion-harness.html",
-      "bytes": 298,
+      "bytes": 301,
       "suffix": ".html",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -4584,7 +4584,7 @@
     },
     {
       "path": "scripts/production-inventory.mjs",
-      "bytes": 9275,
+      "bytes": 9298,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -4592,7 +4592,7 @@
     },
     {
       "path": "scripts/sfx-designer.html",
-      "bytes": 286,
+      "bytes": 289,
       "suffix": ".html",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -5591,7 +5591,7 @@
     },
     {
       "path": "src/TitleScreen.tsx",
-      "bytes": 3933,
+      "bytes": 4317,
       "suffix": ".tsx",
       "group": "画面・表現・操作",
       "role": "画面・表現・操作に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7610,7 +7610,7 @@
     },
     {
       "path": "src/style.css",
-      "bytes": 31169,
+      "bytes": 31172,
       "suffix": ".css",
       "group": "表示スタイル",
       "role": "アプリ全体の画面・レイアウトと共通表現のCSS。",
@@ -7627,7 +7627,7 @@
     },
     {
       "path": "src/titleScreen.css",
-      "bytes": 6231,
+      "bytes": 6420,
       "suffix": ".css",
       "group": "画面・表現・操作",
       "role": "画面・表現・操作に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -8133,7 +8133,7 @@
     },
     {
       "path": "tests/e2e/adventure.test.mjs",
-      "bytes": 13917,
+      "bytes": 13920,
       "suffix": ".mjs",
       "group": "検証",
       "role": "ブラウザで宝箱、本、通常戦、復習、セーブ・再開、クエストなどを確認する。",
@@ -8460,8 +8460,16 @@
       "genre": "operations"
     },
     {
+      "path": "wrangler.moved.jsonc",
+      "bytes": 601,
+      "suffix": ".jsonc",
+      "group": "制作・運用",
+      "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "operations"
+    },
+    {
       "path": "wrangler.staging.jsonc",
-      "bytes": 482,
+      "bytes": 477,
       "suffix": ".jsonc",
       "group": "制作・運用",
       "role": "制作・運用に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",

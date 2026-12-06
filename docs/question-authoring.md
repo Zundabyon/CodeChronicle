@@ -1,4 +1,4 @@
-# CodeChronicle 問題作成
+# ROAD OF ENGINEER 問題作成
 
 作問ルールは [question-author Skill](../.agents/skills/question-author/SKILL.md) に集約しています。
 形式・採点・出題条件・登録先の詳細は [参照資料](../.agents/skills/question-author/references/question-formats.md) を確認してください。

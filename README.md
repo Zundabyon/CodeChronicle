@@ -1,6 +1,6 @@
 # ROAD OF ENGINEER 〜忘却の剣と、知識の扉〜
 
-旧名：コードクロニクル（CodeChronicle）。リポジトリ名・公開URL・セーブデータの保存名は旧名のまま。
+旧名：コードクロニクル（CodeChronicle）。2026-12-06 にリポジトリ名（Zundabyon/RoadOfEngineer）と公開URLも新しい名前へ移した。旧URLには引っ越しの案内を出している。
 
 ![ROAD OF ENGINEERのタイトル背景：灯りのともる町と知識の扉へ向かう冒険者](public/title/knowledge-journey-v1.png)
 
@@ -10,7 +10,7 @@ SFC時代のRPGが大好きで、画面や操作の雰囲気を参考にして�
 
 ## 今すぐ遊ぶ
 
-**▶ [ROAD OF ENGINEERを遊ぶ（Cloudflare版・おすすめ）](https://codechronicle-staging.metappi-dev.workers.dev/)**
+**▶ [ROAD OF ENGINEERを遊ぶ（Cloudflare版・おすすめ）](https://road-of-engineer.metappi-dev.workers.dev/)**
 
 - PCのブラウザで遊べます。インストールや登録は不要です。
 - 冒険はブラウザに自動保存されます。
@@ -131,7 +131,7 @@ npm run test:e2e         # ブラウザでの動作確認（Chrome等が必要�
 
 冒険はブラウザの`localStorage`へ自動保存します。クラウドセーブ・端末同期は未対応です。別のURLや端末へ移るときは、タイトルの「冒険の管理」からJSONを書き出し・取り込みして引き継ぎます。
 
-公開先は[Cloudflare版](https://codechronicle-staging.metappi-dev.workers.dev/)。438問をD1から取得します。問題の制作原稿はGitで管理し、D1を配信先として使います。
+公開先は[Cloudflare版](https://road-of-engineer.metappi-dev.workers.dev/)。438問をD1から取得します。問題の制作原稿はGitで管理し、D1を配信先として使います。
 
 `main`へのpushで[Cloudflare CI/CD](.github/workflows/deploy-cloudflare.yml)がテスト・型チェック・タイトルのブラウザ検証を実行し、成功後に問題集生成 → D1更新 → サイト公開 → 配信ファイル・問題集の照合まで進みます。PRでは検証のみ。初回はGitHubのActions secretsに`CLOUDFLARE_API_TOKEN`の登録が必要です（[設定手順](docs/learning/cloudflare-cicd.md)）。GitHub Pagesの既存公開も継続しますが、D1を使う公開先はCloudflare版です。
 

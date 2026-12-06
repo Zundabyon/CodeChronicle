@@ -1,9 +1,9 @@
 ---
 name: question-author
-description: CodeChronicleの学習問題を作成・追加・改善・レビューする。4択、コード穴埋め選択・入力、CLIの形式と採点に沿い、正解の一意性、入力の公平さ、誤答の質、難易度を確認する。ゲーム全体の設計変更や公開作業には使わない。
+description: ROAD OF ENGINEER（旧CodeChronicle）の学習問題を作成・追加・改善・レビューする。4択、コード穴埋め選択・入力、CLIの形式と採点に沿い、正解の一意性、入力の公平さ、誤答の質、難易度を確認する。ゲーム全体の設計変更や公開作業には使わない。
 ---
 
-# CodeChronicleの問題作成
+# ROAD OF ENGINEERの問題作成
 
 アプリ全体の分類・用途・登録先の入口は [制作案内](../../../docs/production/index.md) の「教材・学習」を参照する。
 

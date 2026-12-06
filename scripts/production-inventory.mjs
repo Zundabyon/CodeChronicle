@@ -59,7 +59,7 @@ function classify(path){
   if(path==='docs/quests.md')return 'narrative';
   if(/^docs\/(question-authoring|chapter-two-learning)\./.test(path))return 'learning';
   if(/^(docs|tests|scripts|output|\.agents|\.codex|\.claude|\.github)\//.test(path))return 'operations';
-  if(['README.md','CLAUDE.md','.gitignore','.gitattributes','package.json','package-lock.json','index.html','tsconfig.json','vite.config.ts','wrangler.staging.jsonc'].includes(path))return 'operations';
+  if(['README.md','CLAUDE.md','.gitignore','.gitattributes','package.json','package-lock.json','index.html','tsconfig.json','vite.config.ts','wrangler.staging.jsonc','wrangler.moved.jsonc'].includes(path))return 'operations';
 }
 const args=process.argv.slice(2);
 if(args.some(arg=>!['--write','--check'].includes(arg))||args.length>1){console.error('Usage: node scripts/production-inventory.mjs [--check|--write]');process.exit(2);}

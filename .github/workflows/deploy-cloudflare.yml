@@ -59,4 +59,7 @@ jobs:
       - run: npx wrangler d1 migrations apply codechronicle-staging --remote --config wrangler.staging.jsonc
       - run: npx wrangler d1 execute codechronicle-staging --remote --file seed.game.sql --config wrangler.staging.jsonc
       - run: npx wrangler deploy --config wrangler.staging.jsonc
+      # shortcut: the previous address (codechronicle-staging) keeps serving the game with a moving notice so players can export their saves; remove once nobody plays there.
+      - run: VITE_MOVED_TO=https://road-of-engineer.metappi-dev.workers.dev/ npx vite build --base=/ --mode staging --outDir dist-moved
+      - run: npx wrangler deploy --config wrangler.moved.jsonc
       - run: npm run check:deployed

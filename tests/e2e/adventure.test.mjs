@@ -92,7 +92,7 @@ test('command menu opens labelled world and town maps without moving the player'
     await dialog.getByRole('status').filter({hasText:name+'への案内'}).waitFor();
     assert.ok((await dialog.locator('polyline').first().getAttribute('points')).split(' ').length>1);
   }
-  await page.screenshot({path:'/private/tmp/codechronicle-crud-world-map.png'});
+  await page.screenshot({path:'/private/tmp/road-of-engineer-crud-world-map.png'});
   await dialog.locator('.travel-map-place-list').getByRole('button',{name:/石灯の村/}).click();
   await dialog.getByRole('status').filter({hasText:'石灯の村への案内'}).waitFor();
   assert.ok((await dialog.locator('polyline').first().getAttribute('points')).split(' ').length>1);

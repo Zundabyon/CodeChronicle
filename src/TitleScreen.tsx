@@ -5,6 +5,8 @@ import {titleArtwork,titleLights} from './titleMotion';
 
 type Props={hasSave:boolean;onNew:()=>void;onResume:()=>void;resume:ReactNode;management:ReactNode};
 
+// The old address (the previous Worker) is built with VITE_MOVED_TO and points players to the new one.
+const movedTo:string|undefined=import.meta.env.VITE_MOVED_TO;
 export function TitleScreen({hasSave,onNew,onResume,resume,management}:Props){
   const dialog=useRef<HTMLDialogElement>(null);
   const artwork=useRef<HTMLDivElement>(null);
@@ -28,6 +30,7 @@ export function TitleScreen({hasSave,onNew,onResume,resume,management}:Props){
         <h1>ROAD OF ENGINEER</h1>
         <h2>〜忘却の剣と、知識の扉〜</h2>
         <p className="title-copy">知識が失われた世界で、<br/>もう一度、魔法を取り戻す。</p>
+        {movedTo&&<p className="title-moved" role="status">引っ越しました：<a href={movedTo}>{movedTo}</a><br/>セーブは「冒険の管理」から書き出し、新しい場所で読み込めます。</p>}
       </header>
       <section className="title-adventure" aria-label="冒険を始める">
         {hasSave&&resume}

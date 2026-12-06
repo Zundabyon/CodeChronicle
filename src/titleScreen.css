@@ -62,3 +62,5 @@ body:has(.title-journey){min-width:0}
  .title-footer{margin-top:24px}
 }
 @media(prefers-reduced-motion:reduce){.title-journey .title-menu button{transition:none}}
+.title-moved{margin:0 0 10px;padding:7px 10px;border:1px solid #e8c88a;background:#2a2238e6;color:#f2e7cc;font-size:12px;line-height:1.6}
+.title-moved a{color:#ffd27a;word-break:break-all}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {setTimeout} from 'node:timers/promises';
 
-const origin='https://codechronicle-staging.metappi-dev.workers.dev';
+const origin='https://road-of-engineer.metappi-dev.workers.dev';
 const localHtml=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 const assets=[...localHtml.matchAll(/(?:src|href)="(\/assets\/[^" ]+\.(?:js|css))"/g)].map(match=>match[1]);
 assert.ok(assets.length>=2,'Build staging before verifying deployment');
