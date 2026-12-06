@@ -103,3 +103,11 @@ test('the rails pack has enough boss questions for every story concept',async()=
   for(const [boss,c] of Object.entries(concept))
     assert.ok(questions.filter(q=>q.pack==='rails'&&q.story&&q.concept===c).length>=rangerBattles[boss].count,boss);
 });
+
+test('the rails guardian grades bin/rails commands and their equivalents, never running them',async()=>{
+  const {gradeRepair}=await server.ssrLoadModule('/src/packs/rails/guardianStages.ts');
+  for(const input of ['bin/rails generate controller Notes','rails g controller notes','./bin/rails generate controller Notes'])assert.ok(gradeRepair(0,input).correct,input);
+  for(const input of ['bin/rails generate controller NotesController','php artisan make:controller NoteController','bin/rails generate model Note'])assert.ok(!gradeRepair(0,input).correct,input);
+  assert.ok(gradeRepair(1,'bin/rails db:migrate').correct);assert.ok(!gradeRepair(1,'bin/rails db:migrate:status').correct);
+  assert.ok(gradeRepair(2,'bin/rails restart').correct);assert.ok(!gradeRepair(2,'bin/rails tmp:clear').correct);
+});

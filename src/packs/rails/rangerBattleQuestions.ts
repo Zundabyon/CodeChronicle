@@ -193,7 +193,7 @@ export const rangerBattleQuestions: Question[] = [
     'validates :nights, numericality: { only_integer: true, greater_than_or_equal_to: 1 }',
     [
       ['validates :nights, presence: true', 'presence は空でないことしか確かめません。整数かどうかは見ないので、0 や小数が通ってしまいます。'],
-      ['validates :nights, length: { minimum: 1 }', 'length は文字の長さを確かめる規則です。「たくさん」は1文字以上なので通ります。'],
+      ['validates :nights, length: { minimum: 1 }', 'length は文字数の規則で、数かどうかは確かめません。「たくさん」は1文字以上なので通ります。'],
       ['validates :nights, numericality: { only_integer: true }, allow_nil: true', 'allow_nil は空を許します。泊数のない予約がまた作られ、0泊も止められません。'],
     ],
     'numericality は数として読めない値（「たくさん」など）と空を止め、only_integer で小数を、greater_than_or_equal_to: 1 で0以下を止める。allow_nil を付けると空が素通りする。',
@@ -214,12 +214,12 @@ export const rangerBattleQuestions: Question[] = [
     [
       ['redirect_to new_reservation_path', 'リダイレクトすると新しいリクエストになり、@reservation に入っていた入力とエラーが消えます。'],
       ['render :new', 'Rails 7 の Turbo は、フォーム送信への応答が 200 のままだと画面を描き直しません。失敗を表す422を付けます。'],
-      ['redirect_to @reservation', '保存に失敗した予約には id がなく、詳細画面の行き先を作れません。成功したときの書き方です。'],
+      ['redirect_to @reservation', '保存できなかった予約は詳細のURLにならず、一覧 /reservations へ移ります。新しいリクエストになるので、入力とエラーも消えます。'],
     ],
     '失敗したら同じリクエストの中で render :new し、@reservation の入力と errors をそのまま表示する。状態コードは 422（:unprocessable_entity。新しい Rack では :unprocessable_content とも書く）。成功したときだけ redirect_to で別の画面へ移る。',
     `${innTable}\n\nif @reservation.save\n  redirect_to @reservation\nelse\n  # ここは？\nend`),
   battle('rails-ranger-c-10',
-    '成功時に redirect_to ではなく render :show で詳細を返していた。旅人が表示後にブラウザを再読み込みし、再送信を承諾すると？',
+    'Turbo を使わない普通のフォーム送信で、成功時に redirect_to ではなく render :show で詳細を返していた。旅人が表示後にブラウザを再読み込みし、再送信を承諾すると？',
     'POST /reservations がもう一度送られ、同じ予約がもう1件増える',
     [
       ['GET /reservations/7 を開き直すだけで、予約は増えない', 'render は URL を変えません。ブラウザに残っている最後のリクエストは POST なので、再読み込みはそれを送り直します。'],
@@ -265,7 +265,7 @@ export const rangerBattleQuestions: Question[] = [
     [
       ['PATCH /items/21 → update', '21番は小麦の行です。update で送ると小麦が塩に塗り替えられ、ヌリエと同じ被害になります。'],
       ['GET /items/new → new', 'new は入力欄を開く段階です。もう入力し終えて送信するので create です。'],
-      ['PATCH /items/23 → update', '23番は薪の行です。まだない品目を既存の行へ上書きすると、薪の記録が失われます。'],
+      ['PUT /items → update', '番号なしの PUT /items は resources の標準ルートにありません。update は番号付きで既存の行を書き換えるもので、新しい行を加えるのは POST /items の create です。'],
     ],
     'まだない行を加えるのは create。既存の行を書き換える update とは使い分ける。直す操作を学んだ後でも、新しい品目を既存の行へ上書きしない。'),
   battle('rails-ranger-u-5',
@@ -543,11 +543,11 @@ export const rangerBattleQuestions: Question[] = [
     'グラフィウスが応答の書き方をばらばらに混ぜた。Rails 7 の雛形どおりの組み合わせは？',
     '保存成功は redirect_to、検証失敗は render と422、削除後は redirect_to と303',
     [
-      ['保存成功は render :show、検証失敗は redirect_to、削除後は render :index', '成功後に render すると再読み込みで POST が送り直され、失敗時に redirect_to すると入力とエラーが消えます。'],
+      ['保存成功は render :show、検証失敗は redirect_to、削除後は render :index', '成功後に render すると（Turbo を使わない場合）再読み込みで POST が送り直され、失敗時に redirect_to すると入力とエラーが消えます。'],
       ['保存成功は redirect_to、検証失敗は redirect_to と422、削除後は render :index と200', 'リダイレクトは3xxで、422とは組み合わせません。削除後も一覧へ redirect_to で移すのが雛形の形です。'],
-      ['保存成功は redirect_to と303、検証失敗は render と200、削除後は redirect_to と404', '失敗時に200を返すと Turbo が画面を描き直しません。404は「見つからない」で、削除の成功には使いません。'],
+      ['作成成功は redirect_to と303、検証失敗は render と200、削除後は redirect_to と404', '作成成功の redirect_to は雛形では302です。失敗時に200を返すと Turbo が画面を描き直しません。404は「見つからない」で、削除の成功には使いません。'],
     ],
-    '成功したら redirect_to で別の画面へ GET させ（作成・更新は302、削除は303 See Other）、検証に失敗したら render でフォームを出し直して 422 を返す。どの応答でDBが変わったかは、その前の save・update・destroy の結果で決まる。',
+    '成功したら redirect_to で別の画面へ GET させる（雛形では作成は302、更新と削除は303 See Other）。検証に失敗したら render でフォームを出し直して 422 を返す。どの応答でDBが変わったかは、その前の save・update・destroy の結果で決まる。',
     postTable, final),
 ];
 

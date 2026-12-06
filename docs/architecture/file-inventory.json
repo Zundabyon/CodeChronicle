@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / f2e350e + current working tree",
+  "snapshot": "2026-12-06 / 46ea925 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -10,7 +10,7 @@
     ],
     "status": "Historical source/reference hints retained; not recomputed by this classification tool. Verify against current source."
   },
-  "count": 741,
+  "count": 746,
   "groups": {
     "アイテム": 3,
     "クエスト": 7,
@@ -32,7 +32,7 @@
     "戦闘表示": 11,
     "探索画面": 7,
     "教材・共通データ": 1,
-    "教材・学習": 150,
+    "教材・学習": 155,
     "検証": 14,
     "物語": 1,
     "物語・進行": 20,
@@ -68,7 +68,7 @@
     "learning": {
       "label": "教材・学習",
       "guide": "docs/production/learning.md",
-      "count": 171
+      "count": 176
     },
     "gameplay": {
       "label": "ゲームルール",
@@ -4049,7 +4049,7 @@
     },
     {
       "path": "seed.game.sql",
-      "bytes": 2211243,
+      "bytes": 2218479,
       "suffix": ".sql",
       "group": "状態・保存",
       "role": "状態・保存に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6261,7 +6261,15 @@
     },
     {
       "path": "src/packs/rails/basicsQuestions.ts",
-      "bytes": 66400,
+      "bytes": 67538,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/rails/bossHints.ts",
+      "bytes": 1716,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6269,7 +6277,7 @@
     },
     {
       "path": "src/packs/rails/clownBattleQuestions.ts",
-      "bytes": 15083,
+      "bytes": 15520,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6285,7 +6293,23 @@
     },
     {
       "path": "src/packs/rails/dataQuestions.ts",
-      "bytes": 90610,
+      "bytes": 92383,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/rails/guardianStages.ts",
+      "bytes": 4913,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/rails/guideLines.ts",
+      "bytes": 1947,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6293,7 +6317,7 @@
     },
     {
       "path": "src/packs/rails/hedoroBattleQuestions.ts",
-      "bytes": 12089,
+      "bytes": 12124,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6309,7 +6333,15 @@
     },
     {
       "path": "src/packs/rails/rangerBattleQuestions.ts",
-      "bytes": 62458,
+      "bytes": 62766,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/rails/roomNames.ts",
+      "bytes": 816,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -6317,7 +6349,15 @@
     },
     {
       "path": "src/packs/rails/samuraiBattleQuestions.ts",
-      "bytes": 12492,
+      "bytes": 12567,
+      "suffix": ".ts",
+      "group": "教材・学習",
+      "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
+      "genre": "learning"
+    },
+    {
+      "path": "src/packs/rails/tablets.ts",
+      "bytes": 31527,
       "suffix": ".ts",
       "group": "教材・学習",
       "role": "教材・学習に関する定義・処理・運用ファイル。用途と登録先はジャンル案内を参照。",
@@ -7670,7 +7710,7 @@
     },
     {
       "path": "tests/language-packs.test.mjs",
-      "bytes": 6723,
+      "bytes": 7531,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
