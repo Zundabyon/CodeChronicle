@@ -32,7 +32,7 @@ const bottom=page=>page.evaluate(()=>{const els=[document.querySelector('.questi
   return {bottom:Math.round(Math.max(...els.map(el=>el.getBoundingClientRect().bottom))),h:innerHeight,page:document.scrollingElement.scrollHeight};});
 const fits=(m,label)=>{assert.ok(m.bottom<=m.h,`${label} ends at ${m.bottom} of ${m.h}`);if(m.h>=720)assert.ok(m.page<=m.h,`${label} page scrolls to ${m.page} of ${m.h}`);};
 async function reviewBattle(t,viewport,id){
-  const page=await open(t,viewport,{area:'town',pos:{x:13,y:16},story:'legacy',name:'確認',wrong:[id]});
+  const page=await open(t,viewport,{area:'town',pos:{x:13,y:16},story:'legacy',name:'確認',wrong:[id],backend:id.startsWith('rails-')?'rails':'laravel'});
   await page.getByRole('button',{name:/コマンド/}).click();await page.getByRole('button',{name:/きょうかい/}).click();await page.getByRole('button',{name:/復習の部屋へ入る/}).click();
   await page.getByRole('button',{name:/答えを見ずに再挑戦/}).click();await page.locator('.question-card h3').waitFor();return page;
 }

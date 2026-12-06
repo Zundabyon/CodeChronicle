@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / 520af97 + current working tree",
+  "snapshot": "2026-12-06 / e846a69 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -7598,7 +7598,7 @@
     },
     {
       "path": "tests/e2e/battle-layout.test.mjs",
-      "bytes": 6685,
+      "bytes": 6735,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
