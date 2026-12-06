@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-06 / 4a022d8 + current working tree",
+  "snapshot": "2026-12-06 / ba03bf0 + current working tree",
   "scope": "git cached and untracked non-ignored existing files; generated architecture HTML and inventory itself excluded",
   "detailSnapshot": {
     "snapshot": "2026-10-30 / 396cc64 + untracked authoring files",
@@ -181,7 +181,7 @@
     },
     {
       "path": ".agents/skills/question-author/references/question-formats.md",
-      "bytes": 6050,
+      "bytes": 6195,
       "suffix": ".md",
       "group": "作問の仕組み",
       "role": "4形式の契約、フィルタ、CLIの別判定、登録先とテスト制約をまとめる。",
@@ -7140,7 +7140,7 @@
     },
     {
       "path": "src/questionSelection.ts",
-      "bytes": 3630,
+      "bytes": 3821,
       "suffix": ".ts",
       "group": "学習・採点",
       "role": "学習設定で候補を絞り、未回答と形式の重みに基づき抽選する。一般の入力判定も担当する。",
@@ -8277,7 +8277,7 @@
     },
     {
       "path": "tests/language-packs.test.mjs",
-      "bytes": 8990,
+      "bytes": 9835,
       "suffix": ".mjs",
       "group": "制作・運用",
       "role": "制作・運用に関する検証。用途と登録先はジャンル案内を参照。",
@@ -8413,7 +8413,7 @@
     },
     {
       "path": "tests/world.test.mjs",
-      "bytes": 12382,
+      "bytes": 12407,
       "suffix": ".mjs",
       "group": "検証",
       "role": "ボス採点・旧世界との互換・素材分類・穴埋め形式・出題の抽選を検証する。",

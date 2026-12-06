@@ -130,3 +130,13 @@ test('the rails pack has a diagram for every tablet the laravel pack illustrates
   assert.deepEqual(fs.readdirSync('public/lessons/rails').filter(f=>f.endsWith('.png')).sort(),laravel);
   const rails=await server.ssrLoadModule('/src/packs/rails/story.ts');assert.equal(rails.tabletImages,true);
 });
+
+test('beginners never type an answer in ordinary battles; typed fill-ins start at intermediate',async()=>{
+  const {memoryBattleQuestion}=await server.ssrLoadModule('/src/quests/memoryBattleQuestion.ts');
+  for(const backend of ['laravel','rails'])for(const enemy of ['f1','memory-c-enemy-1','undersea-1','royal-1'])for(let i=0;i<300;i++){
+    const q=memoryBattleQuestion(questions,{backend,difficulty:'beginner',track:'react',inertia:true,answered:[]},enemy,()=>((i*7919+13)%1000)/1000);
+    assert.ok(q.kind==='choice'||q.kind==='fill-choice',`${backend} ${enemy} ${q.id} ${q.kind}`);
+  }
+  const kinds=new Set();for(let i=0;i<500;i++)kinds.add(memoryBattleQuestion(questions,{backend:'rails',difficulty:'intermediate',track:'react',inertia:true,answered:[]},'f1').kind);
+  assert.ok(kinds.has('fill-input'),'intermediate still types');
+});

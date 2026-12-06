@@ -168,8 +168,8 @@ test('every learning route and difficulty has both fill formats with one blank',
   }
 });
 
-test('selection weights formats 50/25/25 and preserves route and unanswered priority',()=>{
-  const save={difficulty:'beginner',track:'react',inertia:true,answered:[]};
+test('selection weights formats 50/25/25 from intermediate up and preserves route and unanswered priority',()=>{
+  const save={difficulty:'intermediate',track:'react',inertia:true,answered:[]};
   const eligible=questions.filter(q=>q.difficulty===save.difficulty&&(!q.track||q.track===save.track)&&(q.inertia===undefined||q.inertia===save.inertia)&&q.kind!=='cli');
   const counts={choice:0,'fill-choice':0,'fill-input':0};
   for(let i=0;i<100;i++) {

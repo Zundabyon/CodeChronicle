@@ -15,7 +15,9 @@ export function selectQuestion(questions: Question[], save: Learning, random = M
   // Story-boss sets stay out of the general pool, but a theme drawn from such a set (royal-gate townsfolk) may use it.
   const story = (q: Question) => !!q.story, mixed = questions.some(q => !story(q));
   const packs = activePacks(save);
-  const pool = questions.filter(q => q.difficulty === save.difficulty && (!q.pack || packs.includes(q.pack)) && q.kind !== 'cli' && !(mixed && story(q)) && (!onlyChoice || q.kind === 'choice'));
+  // Beginners pick from options; typed answers (fill-input) start at intermediate.
+  const typed = (q: Question) => q.kind === 'cli' || (q.kind === 'fill-input' && save.difficulty === 'beginner');
+  const pool = questions.filter(q => q.difficulty === save.difficulty && (!q.pack || packs.includes(q.pack)) && !typed(q) && !(mixed && story(q)) && (!onlyChoice || q.kind === 'choice'));
   if (!pool.length) throw new Error('学習設定に対応する問題がありません。');
   const unseen = pool.filter(q => !save.answered.includes(q.id));
   const candidates = unseen.length ? unseen : pool;
